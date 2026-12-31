@@ -1,5 +1,6 @@
 <?php
 
+use App\Support\OpenApi\ApiKeySecurityStrategy;
 use Dedoc\Scramble\OpenApiVersion;
 
 return [
@@ -188,7 +189,7 @@ return [
 
     'extensions' => [],
 
-    'security_strategy' => App\Support\OpenApi\ApiKeySecurityStrategy::class,
+    'security_strategy' => ApiKeySecurityStrategy::class,
 
     /*
      * Automatically document API security (OpenAPI `security` / `securitySchemes`) based on route
