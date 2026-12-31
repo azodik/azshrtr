@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B6E6E">
+    <meta name="theme-color" content="#0F766E">
     <meta name="robots" content="noindex, nofollow">
     <title>@yield('title', 'azshrtr')</title>
-    <meta name="description" content="@yield('meta_description', 'Azshrtr API explorer')">
+    <meta name="description" content="@yield('meta_description', 'Azshrtr')">
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
     <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml">
     @stack('head')

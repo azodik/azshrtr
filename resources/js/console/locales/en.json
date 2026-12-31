@@ -117,6 +117,8 @@
     "console.user_menu.settings": "Settings",
     "console.shell.open_navigation": "Open navigation",
     "console.shell.sign_out": "Sign out",
+    "console.shell.docs": "Documentation",
+    "console.shell.api_reference": "API reference",
     "console.shell.create_org.title": "Create organization",
     "console.shell.create_org.description": "New workspaces start on Free. Free usage is shared across all Free orgs you own; Pro is billed per organization.",
     "console.shell.create_org.name_label": "Name",

@@ -9,9 +9,7 @@ import { mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const BASE = process.env.AZSHRTR_URL ?? 'https://azshrtr.test';
-const EMAIL = process.env.AZSHRTR_DEMO_EMAIL ?? 'demo@azshrtr.test';
-const PASSWORD = process.env.AZSHRTR_DEMO_PASSWORD ?? 'password';
+const BASE = process.env.AZSHRTR_URL ?? 'http://127.0.0.1:8000';
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = join(ROOT, 'public/images/demo');
 const TMP = join(ROOT, 'storage/app/demo-frames');
@@ -103,10 +101,7 @@ async function main() {
     });
     const page = await context.newPage();
 
-    await page.goto(`${BASE}/console/login`, { waitUntil: 'networkidle' });
-    await page.getByLabel(/email/i).fill(EMAIL);
-    await page.getByLabel(/^password$/i).fill(PASSWORD);
-    await page.getByRole('button', { name: /sign in/i }).click();
+    await page.goto(`${BASE}/console/demo`, { waitUntil: 'networkidle' });
     await page.waitForURL(/\/console\/[0-9a-f-]{36}/i, { timeout: 20000 });
     const orgId = page.url().match(/\/console\/([0-9a-f-]{36})/i)?.[1];
     if (!orgId) {
@@ -118,8 +113,12 @@ async function main() {
     await captureTheme(page, 'dark', orgId);
     await browser.close();
 
-    buildGif('light');
-    buildGif('dark');
+    if (spawnSync('ffmpeg', ['-version']).status === 0) {
+        buildGif('light');
+        buildGif('dark');
+    } else {
+        console.warn('ffmpeg not found — skipping GIF generation (PNG frames kept in storage/app/demo-frames).');
+    }
 
     // Keep a still hero frame for each mode
     run('cp', [join(TMP, 'light', '00-01-overview.png'), join(OUT, 'console-overview-light.png')]);

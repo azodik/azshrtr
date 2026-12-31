@@ -31,9 +31,9 @@
     "file": "assets/dm-sans-700-normal-DvUfVpUG.woff2",
     "src": "_dm-sans-700-normal-DvUfVpUG.woff2"
   },
-  "_fonts-DagH8vuw.css": {
-    "file": "assets/fonts-DagH8vuw.css",
-    "src": "_fonts-DagH8vuw.css"
+  "_fonts-B7_PF1-q.css": {
+    "file": "assets/fonts-B7_PF1-q.css",
+    "src": "_fonts-B7_PF1-q.css"
   },
   "_syne-500-normal-DR6mUQpY.woff": {
     "file": "assets/syne-500-normal-DR6mUQpY.woff",
@@ -68,7 +68,7 @@
     "src": "_syne-800-normal-EehdNYzx.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-C4JlOV1-.css",
+    "file": "assets/app-DjSgELcq.css",
     "name": "app",
     "names": [
       "app.css"
@@ -77,13 +77,13 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BW02pqB4.js",
+    "file": "assets/app-5lGr4Ky7.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
   },
   "resources/js/console/main.tsx": {
-    "file": "assets/main-mKRR_Sp4.js",
+    "file": "assets/main-CLCLz8fs.js",
     "name": "main",
     "src": "resources/js/console/main.tsx",
     "isEntry": true,

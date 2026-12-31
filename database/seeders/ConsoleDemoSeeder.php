@@ -39,8 +39,8 @@ class ConsoleDemoSeeder extends Seeder
 
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
-            $this->command?->warn('ConsoleDemoSeeder skipped outside local/testing.');
+        if (! app()->environment(['local', 'testing']) && ! config('azshrtr.demo.enabled')) {
+            $this->command?->warn('ConsoleDemoSeeder skipped outside local/testing. Enable AZSHRTR_DEMO_ENABLED to seed in production.');
 
             return;
         }

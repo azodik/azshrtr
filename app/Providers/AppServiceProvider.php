@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,8 @@ class AppServiceProvider extends ServiceProvider
                 URL::forceScheme($scheme);
             }
         }
+
+        Gate::define('viewApiDocs', static fn (): bool => true);
 
         ResetPassword::createUrlUsing(function (mixed $notifiable, string $token): string {
             $email = $notifiable instanceof User ? $notifiable->email : '';

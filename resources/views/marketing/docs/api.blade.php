@@ -1,7 +1,7 @@
 @extends('layouts.docs')
 
 @section('title', 'API — azshrtr docs')
-@section('meta_description', 'Azshrtr REST API v1 with Bearer API keys, OpenAPI, and Stoplight explorer.')
+@section('meta_description', 'Azshrtr REST API v1 with Bearer API keys, usage tracing, OpenAPI, and Scramble reference.')
 
 @section('docs')
     <p>
@@ -17,15 +17,16 @@ Authorization: Bearer az_test_…</code></pre>
         The console UI login is separate from this machine API.
     </p>
 
-    <h2 class="mt-10">OpenAPI &amp; explorer</h2>
+    <h2 class="mt-10">API reference &amp; explorers</h2>
     <ul class="mt-3 list-disc space-y-2 pl-5">
         <li>
-            Spec:
-            <a href="{{ asset('openapi.yaml') }}" class="text-teal underline-offset-2 hover:underline">/openapi.yaml</a>
+            Full API reference (generated with Scramble, try requests with your key):
+            <a href="{{ route('scramble.docs.ui') }}" class="text-teal underline-offset-2 hover:underline">{{ route('scramble.docs.ui') }}</a>
         </li>
         <li>
-            Interactive explorer (Stoplight Elements) — authenticate with your API key:
-            <a href="{{ route('docs.show', ['page' => 'api-explorer']) }}" class="text-teal underline-offset-2 hover:underline">/docs/api-explorer</a>
+            Machine-readable spec:
+            <a href="{{ route('scramble.docs.document') }}" class="text-teal underline-offset-2 hover:underline">/docs/api.json</a>
+            · <a href="{{ asset('openapi.yaml') }}" class="text-teal underline-offset-2 hover:underline">/openapi.yaml</a>
         </li>
     </ul>
 
@@ -40,6 +41,17 @@ Authorization: Bearer az_test_…</code></pre>
         <li><code class="text-sm">GET /api/v1/links/{id}/clicks</code> — analytics</li>
         <li><code class="text-sm">POST /api/v1/webhooks/dodo</code> — billing webhooks</li>
         <li><code class="text-sm">GET /api/v1/health</code> — liveness</li>
+    </ul>
+
+    <h2 class="mt-10">Request tracing &amp; usage</h2>
+    <p class="mt-3">
+        Every <code class="text-sm">/api/v1</code> request receives an <code class="text-sm">X-Request-Id</code> response header and a persisted trace.
+        Each trace records organization, API key, method, path, route name, status, latency, response size, billable flag, IP, and user agent.
+    </p>
+    <ul class="mt-3 list-disc space-y-2 pl-5">
+        <li><code class="text-sm">GET /api/v1/organizations/{orgId}/api-request-logs</code> — filterable request traces (method, status, status class, key, path, request ID, billable)</li>
+        <li><code class="text-sm">GET /api/v1/organizations/{orgId}/api-request-logs/metrics</code> — requests, billable requests, error rate, average latency, response bytes</li>
+        <li><code class="text-sm">GET /api/v1/organizations/{orgId}/api-request-logs/export</code> — CSV or JSON export</li>
     </ul>
 
     <h2 class="mt-10">Scopes</h2>
@@ -64,7 +76,7 @@ Authorization: Bearer az_test_…</code></pre>
         Additional organization resources are documented in OpenAPI under
         <code class="rounded bg-fog px-1.5 py-0.5 text-sm">/api/v1/organizations/{organizationId}/…</code>
         (links, QR, domains, members, API keys, billing, import/export, audit).
-        Use a Bearer API key in the explorer.
+        Use a Bearer API key in the API reference explorer.
     </p>
 
     <h2 class="mt-10">Tests</h2>

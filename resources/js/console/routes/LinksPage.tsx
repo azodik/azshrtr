@@ -2,6 +2,7 @@ import { Link2 } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { SelectableCard } from '@/components/cards/SelectableCard';
 import { EmptyState } from '@/components/EmptyState';
 import { ListControls } from '@/components/ListControls';
 import { ListSkeleton } from '@/components/ListSkeleton';
@@ -12,8 +13,10 @@ import { SelectAllHeader, SelectableListRow } from '@/components/SelectableListR
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ViewModeToggle } from '@/components/ViewModeToggle';
 import { useListState } from '@/hooks/useListState';
 import { useSelection } from '@/hooks/useSelection';
+import { useViewMode } from '@/hooks/useViewMode';
 import { useI18n } from '@/i18n/useI18n';
 import { ApiError, apiDelete, apiGet, apiPost } from '@/lib/api';
 import { downloadFromApi } from '@/lib/download';
@@ -54,6 +57,7 @@ export function LinksPage() {
     const [downloading, setDownloading] = useState(false);
     const rowIds = useMemo(() => (links ?? []).map((link) => link.id), [links]);
     const selection = useSelection(rowIds);
+    const [viewMode, setViewMode] = useViewMode('links');
 
     useEffect(() => {
         if (!orgId) return;
@@ -236,6 +240,7 @@ export function LinksPage() {
                         onApply={list.applyFilters}
                         onClear={list.clearFilters}
                         searchPlaceholder={t('console.links.search_placeholder')}
+                        trailing={<ViewModeToggle mode={viewMode} onChange={setViewMode} />}
                         sortOptions={[
                             { value: 'created_at', label: t('common.sort.created_at') },
                             { value: 'code', label: t('common.sort.code') },
@@ -266,7 +271,76 @@ export function LinksPage() {
                         />
                     ) : null}
 
-                    {!loading && hasRows ? (
+                    {!loading && hasRows && viewMode === 'grid' ? (
+                        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {links.map((link) => {
+                                const short = link.short_url ?? absoluteShortUrl(link.code);
+                                return (
+                                    <SelectableCard
+                                        key={link.id}
+                                        to={`/${orgId}/links/${link.id}`}
+                                        withCheckbox
+                                        selected={selection.isSelected(link.id)}
+                                        onToggleSelect={() => selection.toggle(link.id)}
+                                        title={
+                                            <a
+                                                href={short}
+                                                className="hover:underline"
+                                                target="_blank"
+                                                rel="noreferrer"
+                                            >
+                                                /{link.code}
+                                            </a>
+                                        }
+                                        subtitle={link.destination_url}
+                                        badge={
+                                            <>
+                                                <span className="rounded-md bg-fog px-1.5 py-0.5 text-xs tabular-nums text-ink-soft">
+                                                    {t(
+                                                        link.click_count === 1
+                                                            ? 'console.links.clicks_one'
+                                                            : 'console.links.clicks_other',
+                                                        { count: link.click_count },
+                                                    )}
+                                                </span>
+                                                {link.title ? (
+                                                    <span className="truncate text-xs text-ink-soft">
+                                                        {link.title}
+                                                    </span>
+                                                ) : null}
+                                            </>
+                                        }
+                                        meta={`${t('console.links.created', { when: formatWhen(link.created_at) })}`}
+                                        actions={[
+                                            {
+                                                key: 'view',
+                                                label: t('common.view'),
+                                                to: `/${orgId}/links/${link.id}`,
+                                            },
+                                            {
+                                                key: 'copy',
+                                                label: t('console.links.copy'),
+                                                onSelect: () => void onCopy(link),
+                                            },
+                                            {
+                                                key: 'qr',
+                                                label: t('console.links.qr'),
+                                                to: `/${orgId}/qr?link=${link.id}`,
+                                            },
+                                            {
+                                                key: 'delete',
+                                                label: t('console.links.delete'),
+                                                destructive: true,
+                                                onSelect: () => setDeleteIds([link.id]),
+                                            },
+                                        ]}
+                                    />
+                                );
+                            })}
+                        </div>
+                    ) : null}
+
+                    {!loading && hasRows && viewMode === 'list' ? (
                         <>
                             <div className="overflow-hidden console-panel">
                                 <SelectAllHeader

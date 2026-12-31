@@ -26,7 +26,13 @@ Route::redirect('/legal/terms', '/terms');
 
 Route::prefix('docs')->name('docs.')->group(function (): void {
     Route::get('/', [DocsController::class, 'index'])->name('index');
-    Route::get('/{page}', [DocsController::class, 'show'])->name('show');
+    Route::get('/search.json', [DocsController::class, 'search'])->name('search');
+    Route::get('/{page}', [DocsController::class, 'show'])
+        ->where('page', implode('|', array_map(
+            static fn (string $slug): string => preg_quote($slug, '/'),
+            array_keys(DocsController::pages()),
+        )))
+        ->name('show');
 });
 
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');

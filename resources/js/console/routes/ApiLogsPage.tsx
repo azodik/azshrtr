@@ -28,12 +28,24 @@ import { useActiveOrg } from '@/workspace/useActiveOrg';
 
 type LogRow = {
     id: number;
+    request_id?: string | null;
     method: string;
     path: string;
     status: number;
     latency_ms: number;
+    response_bytes?: number;
+    billable?: boolean;
     created_at: string;
     api_key?: { id: string; name: string; prefix: string; last_four: string } | null;
+};
+
+type LogMetrics = {
+    requests: number;
+    billable_requests: number;
+    error_requests: number;
+    error_rate: number;
+    average_latency_ms: number;
+    total_response_bytes: number;
 };
 
 const METHOD_OPTIONS = [
@@ -71,6 +83,7 @@ export function ApiLogsPage() {
     const [methodsApplied, setMethodsApplied] = useState<string[]>([]);
     const [statusesApplied, setStatusesApplied] = useState<string[]>([]);
     const [downloading, setDownloading] = useState(false);
+    const [metrics, setMetrics] = useState<LogMetrics | null>(null);
 
     const statusOptions = useMemo<MultiSelectOption[]>(
         () =>
@@ -89,11 +102,18 @@ export function ApiLogsPage() {
             methods: methodsApplied.length > 0 ? methodsApplied : undefined,
             statuses: statusesApplied.length > 0 ? statusesApplied : undefined,
         });
-        void apiGet<Paginated<LogRow>>(`/api/v1/organizations/${orgId}/api-request-logs${qs}`)
-            .then((d) => {
+        void apiGet<Paginated<LogRow>>(`/api/v1/organizations/${orgId}/api-request-logs${qs}`).then(
+            (d) => {
                 if (cancelled) return;
                 setRows(d.data ?? []);
                 setMeta(metaFromPaginated(d));
+            },
+        );
+        void apiGet<{ metrics: LogMetrics }>(
+            `/api/v1/organizations/${orgId}/api-request-logs/metrics${qs}`,
+        )
+            .then((d) => {
+                if (!cancelled) setMetrics(d.metrics);
             })
             .finally(() => {
                 if (!cancelled) setLoading(false);
@@ -174,6 +194,26 @@ export function ApiLogsPage() {
                     </>
                 }
             />
+
+            {metrics ? (
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {[
+                        { label: 'Requests', value: metrics.requests.toLocaleString() },
+                        { label: 'Billable', value: metrics.billable_requests.toLocaleString() },
+                        { label: 'Error rate', value: `${metrics.error_rate}%` },
+                        { label: 'Avg latency', value: `${metrics.average_latency_ms} ms` },
+                    ].map((card) => (
+                        <div key={card.label} className="console-panel px-4 py-3">
+                            <p className="text-xs font-medium tracking-wide text-ink-soft/70 uppercase">
+                                {card.label}
+                            </p>
+                            <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
+                                {card.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            ) : null}
 
             <ListControls
                 state={list.draft}

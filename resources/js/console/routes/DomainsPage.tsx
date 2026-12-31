@@ -2,6 +2,7 @@ import { Share2 } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { SelectableCard } from '@/components/cards/SelectableCard';
 import { EmptyState } from '@/components/EmptyState';
 import { ListControls } from '@/components/ListControls';
 import { ListSkeleton } from '@/components/ListSkeleton';
@@ -12,8 +13,10 @@ import { SelectAllHeader, SelectableListRow } from '@/components/SelectableListR
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ViewModeToggle } from '@/components/ViewModeToggle';
 import { useListState } from '@/hooks/useListState';
 import { useSelection } from '@/hooks/useSelection';
+import { useViewMode } from '@/hooks/useViewMode';
 import { useI18n } from '@/i18n/useI18n';
 import { ApiError, apiDelete, apiGet, apiPost } from '@/lib/api';
 import { downloadFromApi } from '@/lib/download';
@@ -52,6 +55,7 @@ export function DomainsPage() {
     const [downloading, setDownloading] = useState(false);
     const rowIds = useMemo(() => (domains ?? []).map((d) => d.id), [domains]);
     const selection = useSelection(rowIds);
+    const [viewMode, setViewMode] = useViewMode('domains');
 
     useEffect(() => {
         if (!orgId) return;
@@ -198,6 +202,7 @@ export function DomainsPage() {
                         onApply={list.applyFilters}
                         onClear={list.clearFilters}
                         searchPlaceholder={t('console.domains.search_placeholder')}
+                        trailing={<ViewModeToggle mode={viewMode} onChange={setViewMode} />}
                         sortOptions={[
                             { value: 'created_at', label: t('common.sort.created_at') },
                             { value: 'hostname', label: t('common.sort.hostname') },
@@ -227,7 +232,47 @@ export function DomainsPage() {
                         />
                     ) : null}
 
-                    {!loading && hasRows ? (
+                    {!loading && hasRows && viewMode === 'grid' ? (
+                        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {domains.map((d) => (
+                                <SelectableCard
+                                    key={d.id}
+                                    to={`/${orgId}/domains/${d.id}`}
+                                    withCheckbox
+                                    selected={selection.isSelected(d.id)}
+                                    onToggleSelect={() => selection.toggle(d.id)}
+                                    title={d.hostname}
+                                    subtitle={
+                                        d.verified_at
+                                            ? t('console.domains.verified')
+                                            : t('console.domains.awaiting_dns')
+                                    }
+                                    meta={
+                                        <span>
+                                            {d.verified_at
+                                                ? t('console.domains.ready_to_use')
+                                                : d.status}
+                                        </span>
+                                    }
+                                    actions={[
+                                        {
+                                            key: 'view',
+                                            label: t('common.view'),
+                                            to: `/${orgId}/domains/${d.id}`,
+                                        },
+                                        {
+                                            key: 'delete',
+                                            label: t('console.domains.remove'),
+                                            destructive: true,
+                                            onSelect: () => setDeleteIds([d.id]),
+                                        },
+                                    ]}
+                                />
+                            ))}
+                        </div>
+                    ) : null}
+
+                    {!loading && hasRows && viewMode === 'list' ? (
                         <>
                             <div className="overflow-hidden console-panel">
                                 <SelectAllHeader

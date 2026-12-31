@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\ApiRequestLog;
 use App\Services\ApiKeys\ApiKeyService;
 use App\Services\Usage\UsageTracker;
 use Closure;
@@ -43,21 +42,9 @@ class AuthenticateApiKey
         $request->attributes->set('api_key', $apiKey);
         $request->attributes->set('api_organization', $apiKey->organization);
 
-        $started = microtime(true);
         $response = $next($request);
-        $latency = (int) ((microtime(true) - $started) * 1000);
 
         $this->usage->incrementApiCalls($apiKey->organization);
-
-        ApiRequestLog::query()->create([
-            'organization_id' => $apiKey->organization_id,
-            'api_key_id' => $apiKey->id,
-            'method' => $request->method(),
-            'path' => '/'.$request->path(),
-            'status' => $response->getStatusCode(),
-            'latency_ms' => $latency,
-            'created_at' => now(),
-        ]);
 
         return $response;
     }

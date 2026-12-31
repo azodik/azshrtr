@@ -7,17 +7,21 @@ import 'react-day-picker/style.css';
 
 export type CalendarProps = ComponentProps<typeof DayPicker>;
 
+function CalendarChevron({
+    orientation,
+    className: chevronClassName,
+    ...chevronProps
+}: ComponentProps<typeof ChevronLeft> & { orientation?: string }) {
+    const Icon = orientation === 'left' ? ChevronLeft : ChevronRight;
+    return <Icon className={cn('size-4', chevronClassName)} {...chevronProps} />;
+}
+
 export function Calendar({ className, showOutsideDays = true, ...props }: CalendarProps) {
     return (
         <DayPicker
             showOutsideDays={showOutsideDays}
             className={cn('az-calendar', className)}
-            components={{
-                Chevron: ({ orientation, className: chevronClassName, ...chevronProps }) => {
-                    const Icon = orientation === 'left' ? ChevronLeft : ChevronRight;
-                    return <Icon className={cn('size-4', chevronClassName)} {...chevronProps} />;
-                },
-            }}
+            components={{ Chevron: CalendarChevron }}
             {...props}
         />
     );

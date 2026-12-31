@@ -63,6 +63,8 @@
     "console.nav.settings": "Ajustes",
     "console.shell.open_navigation": "Abrir navegación",
     "console.shell.sign_out": "Cerrar sesión",
+    "console.shell.docs": "Documentación",
+    "console.shell.api_reference": "Referencia de la API",
     "console.shell.create_org.title": "Crear organización",
     "console.shell.create_org.description": "Los espacios de trabajo nuevos empiezan en el plan Free. El uso del plan Free se comparte entre todas las organizaciones Free que tengas; Pro se factura por organización.",
     "console.shell.create_org.name_label": "Nombre",

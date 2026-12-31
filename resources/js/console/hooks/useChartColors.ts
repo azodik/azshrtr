@@ -17,10 +17,10 @@ export function useChartColors(): ChartColors {
     const { resolved } = useTheme();
 
     return useMemo(() => {
-        const teal = cssColor('--color-teal', '#0b6e6e');
+        const teal = cssColor('--color-teal', '#0f766e');
         const tealBright = cssColor('--color-teal-bright', '#0f8a8a');
         const tealDeep = cssColor('--color-teal-deep', '#085454');
-        const mint = cssColor('--color-mint', '#8fd4ce');
+        const mint = cssColor('--color-mint', '#14b8a6');
         const inkSoft = cssColor('--color-ink-soft', '#3a4a45');
         const mist = cssColor('--color-mist', '#a8c9c5');
         const paper = cssColor('--color-paper-elevated', '#f7fcfb');

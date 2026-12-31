@@ -35,18 +35,20 @@ class OpenApiAndDocsTest extends TestCase
     #[Test]
     public function api_docs_and_explorer_pages_render(): void
     {
-        $this->get('/docs/api')
+        $this->get('/docs/api-guide')
             ->assertOk()
             ->assertSee('OpenAPI', false)
-            ->assertSee('/docs/api-explorer', false);
+            ->assertSee('/docs/api', false);
 
-        $this->get('/docs/api-explorer')
+        $this->get('/docs/api-explorer')->assertNotFound();
+
+        $this->get('/docs/api')
             ->assertOk()
-            ->assertSee('elements-api', false)
-            ->assertSee('/openapi.yaml', false)
-            ->assertSee('@stoplight/elements', false)
-            ->assertDontSee('mkt-footer-dark', false)
-            ->assertDontSee('aria-label="Primary"', false);
+            ->assertSee('Azshrtr API reference', false);
+
+        $this->get('/docs/search.json?q=install')
+            ->assertOk()
+            ->assertJsonStructure(['results' => [['slug', 'title', 'url', 'snippet']]]);
     }
 
     #[Test]

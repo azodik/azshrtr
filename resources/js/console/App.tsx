@@ -17,6 +17,7 @@ import { AuditDetailPage } from '@/routes/AuditDetailPage';
 import { AuditPage } from '@/routes/AuditPage';
 import { BillingPage } from '@/routes/BillingPage';
 import { ClaimPage } from '@/routes/ClaimPage';
+import { DemoLoginPage } from '@/routes/DemoLoginPage';
 import { DomainDetailPage } from '@/routes/DomainDetailPage';
 import { DomainsPage } from '@/routes/DomainsPage';
 import { ForgotPasswordPage } from '@/routes/ForgotPasswordPage';
@@ -67,6 +68,7 @@ export function App() {
                 <ThemeSync />
                 <ThemeToaster />
                 <Routes>
+                    <Route path="/demo" element={<DemoLoginPage />} />
                     <Route
                         path="/login"
                         element={

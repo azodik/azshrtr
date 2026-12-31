@@ -48,7 +48,7 @@ export function applyResolvedTheme(resolved: ResolvedTheme): void {
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-        meta.setAttribute('content', resolved === 'dark' ? '#0c1413' : '#0B6E6E');
+        meta.setAttribute('content', resolved === 'dark' ? '#0b1116' : '#0F766E');
     }
 }
 
