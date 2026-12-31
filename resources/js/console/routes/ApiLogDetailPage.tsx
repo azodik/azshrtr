@@ -15,6 +15,10 @@ type ApiLogDetail = {
     status: number;
     latency_ms: number;
     created_at: string;
+    request_id?: string | null;
+    route_name?: string | null;
+    response_bytes?: number;
+    billable?: boolean;
     ip_address?: string | null;
     user_agent?: string | null;
     api_key?: { id: string; name: string; prefix: string; last_four: string } | null;
@@ -74,6 +78,20 @@ export function ApiLogDetailPage() {
                               last_four: log.api_key.last_four,
                           })
                         : t('common.em_dash')}
+                </p>
+                <p>
+                    <span className="text-ink-soft">Request ID: </span>
+                    <span className="font-mono text-xs">
+                        {log.request_id ?? t('common.em_dash')}
+                    </span>
+                </p>
+                <p>
+                    <span className="text-ink-soft">Response size: </span>
+                    {log.response_bytes != null ? `${log.response_bytes} B` : t('common.em_dash')}
+                </p>
+                <p>
+                    <span className="text-ink-soft">Billable: </span>
+                    {log.billable ? 'Yes' : 'No'}
                 </p>
                 <p className="text-ink-soft">
                     {t('common.detail.created')} {formatWhen(log.created_at)}

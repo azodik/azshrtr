@@ -13,7 +13,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B6E6E">
+    <meta name="theme-color" content="#0F766E">
     <meta name="robots" content="noindex, nofollow">
     <meta name="color-scheme" content="dark">
     <title>{{ $status }} — {{ $title }} · azshrtr</title>
@@ -23,12 +23,12 @@
     <link href="https://fonts.bunny.net/css?family=dm-sans:400,500,600|syne:600,700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --teal: #0b6e6e;
+            --teal: #0f766e;
             --teal-deep: #085454;
-            --mint: #8fd4ce;
+            --mint: #14b8a6;
             --paper: #f7fcfb;
             --ink-soft: rgba(247, 252, 251, 0.72);
-            --canvas: #0c1413;
+            --canvas: #0b1116;
         }
         * { box-sizing: border-box; }
         body {

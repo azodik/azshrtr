@@ -63,6 +63,8 @@
     "console.nav.settings": "Paramètres",
     "console.shell.open_navigation": "Ouvrir la navigation",
     "console.shell.sign_out": "Se déconnecter",
+    "console.shell.docs": "Documentation",
+    "console.shell.api_reference": "Référence de l’API",
     "console.shell.create_org.title": "Créer une organisation",
     "console.shell.create_org.description": "Les nouveaux espaces de travail démarrent en Free. L’usage Free est mutualisé entre toutes vos organisations Free ; Pro est facturé par organisation.",
     "console.shell.create_org.name_label": "Nom",

@@ -14,7 +14,7 @@
     <ul class="list-disc space-y-1 pl-5">
         <li>PHP 8.5+ with extensions: <code class="rounded bg-fog px-1.5 py-0.5 text-sm">pdo_mysql</code> / MariaDB, <code class="rounded bg-fog px-1.5 py-0.5 text-sm">mbstring</code>, <code class="rounded bg-fog px-1.5 py-0.5 text-sm">openssl</code>, <code class="rounded bg-fog px-1.5 py-0.5 text-sm">tokenizer</code>, <code class="rounded bg-fog px-1.5 py-0.5 text-sm">json</code>, <code class="rounded bg-fog px-1.5 py-0.5 text-sm">ctype</code>, <code class="rounded bg-fog px-1.5 py-0.5 text-sm">bcmath</code></li>
         <li>Composer 2</li>
-        <li>Node.js 24+</li>
+        <li>Node.js 26+</li>
         <li>MariaDB 10.11+ (or MySQL-compatible). SQLite is OK for local demo / PHPUnit only.</li>
         <li>Redis — optional (VPS / Docker)</li>
     </ul>
@@ -143,7 +143,23 @@ docker compose up --build</code></pre>
         </table>
     </div>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">First account</h2>
+    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Demo account</h2>
+    <p>
+        To explore the console without creating data, enable the read-only demo account and seed it:
+    </p>
+    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm text-ink"><code># .env
+AZSHRTR_DEMO_ENABLED=true
+
+php artisan db:seed --class=ConsoleDemoSeeder
+# or during setup:
+php artisan azshrtr:setup --with-demo</code></pre>
+    <p>
+        Sign in with <code class="rounded bg-fog px-1.5 py-0.5 text-sm">demo@azshrtr.com</code> / <code class="rounded bg-fog px-1.5 py-0.5 text-sm">password</code>
+        or press <strong class="font-medium text-ink">Explore the live demo</strong> on the console login screen.
+        The demo account can read everything but every write request is blocked.
+    </p>
+
+<h2 class="font-display pt-6 text-xl font-semibold text-ink">First account</h2>
     <p>
         Open <code class="rounded bg-fog px-1.5 py-0.5 text-sm">/console/register</code>.
         Registration creates your user and a personal organization (owner) on the Free plan.
@@ -185,7 +201,7 @@ npm run build
         <li>Env reference: <a href="{{ route('docs.show', ['page' => 'configuration']) }}" class="mkt-link">Configuration</a></li>
         <li>Cloud billing: <a href="{{ route('docs.show', ['page' => 'billing']) }}" class="mkt-link">Billing</a> · <code class="rounded bg-fog px-1.5 py-0.5 text-sm">php artisan setup:dodo</code></li>
         <li>Custom short domains: <a href="{{ route('docs.show', ['page' => 'custom-domains']) }}" class="mkt-link">Custom domains</a></li>
-        <li>API keys: <a href="{{ route('docs.show', ['page' => 'api']) }}" class="mkt-link">API</a></li>
+        <li>API keys: <a href="{{ route('docs.show', ['page' => 'api-guide']) }}" class="mkt-link">API</a></li>
     </ul>
 
     <h2 class="font-display pt-6 text-xl font-semibold text-ink">Verify the install</h2>

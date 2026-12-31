@@ -30,6 +30,7 @@ Route::prefix('v1')->group(function (): void {
     Route::middleware('web')->group(function (): void {
         Route::post('/auth/register', [AuthController::class, 'register']);
         Route::post('/auth/login', [AuthController::class, 'login']);
+        Route::post('/auth/demo', [AuthController::class, 'demoLogin'])->middleware('throttle:10,1');
         Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword']);
         Route::post('/auth/reset-password', [AuthController::class, 'resetPassword']);
         Route::post('/auth/email/verify', [AuthController::class, 'verifyEmail']);
@@ -39,7 +40,7 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/auth/passkeys/login/options', [AuthController::class, 'passkeyLoginOptions']);
         Route::post('/auth/passkeys/login/verify', [AuthController::class, 'passkeyLoginVerify']);
 
-        Route::middleware('auth:sanctum')->group(function (): void {
+        Route::middleware(['auth:sanctum', 'demo.readonly'])->group(function (): void {
             Route::post('/auth/logout', [AuthController::class, 'logout']);
             Route::get('/auth/me', [AuthController::class, 'me']);
             Route::patch('/auth/profile', [AuthController::class, 'updateProfile']);
@@ -111,6 +112,7 @@ Route::prefix('v1')->group(function (): void {
 
                 Route::get('/api-request-logs', [ApiRequestLogController::class, 'index']);
                 Route::get('/api-request-logs/export', [ApiRequestLogController::class, 'export']);
+                Route::get('/api-request-logs/metrics', [ApiRequestLogController::class, 'metrics']);
                 Route::get('/api-request-logs/{logId}', [ApiRequestLogController::class, 'show']);
 
                 Route::get('/audit-logs', [AuditLogController::class, 'index']);

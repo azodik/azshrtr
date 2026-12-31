@@ -29,6 +29,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo account
+    |--------------------------------------------------------------------------
+    |
+    | A seeded, read-only demo account users can explore from the console login
+    | screen. Enable with AZSHRTR_DEMO_ENABLED=true and seed via
+    | `php artisan db:seed --class=ConsoleDemoSeeder` (or `azshrtr:setup --with-demo`).
+    |
+    */
+
+    'demo' => [
+        'enabled' => filter_var(env('AZSHRTR_DEMO_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'email' => 'demo@azshrtr.com',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Usage metering
     |--------------------------------------------------------------------------
     */

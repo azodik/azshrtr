@@ -11,6 +11,9 @@ use Illuminate\Support\Str;
 
 class SetupDodoCommand extends Command
 {
+    use Concerns\ConfiguresDodoProducts;
+    use Concerns\ConfiguresDodoWebhookEnvironment;
+
     protected $signature = 'setup:dodo
                             {--force : Recreate the Pro product even when DODO_PRODUCT_PRO is already set}
                             {--skip-seed : Do not re-seed / update billing_plans rows}
@@ -175,83 +178,13 @@ class SetupDodoCommand extends Command
         return self::SUCCESS;
     }
 
-    private function syncProduct(DodoPaymentsClient $dodo, string $productId): void
-    {
-        $dodo->updateProduct($productId, [
-            'name' => $this->pro['name'],
-            'description' => $this->pro['description'],
-            'price' => [
-                'type' => 'recurring_price',
-                'price' => $this->pro['price_cents'],
-                'currency' => strtoupper((string) config('billing.currency', 'USD')),
-                'discount' => 0,
-                'purchasing_power_parity' => false,
-                'payment_frequency_count' => 1,
-                'payment_frequency_interval' => 'Year',
-                'subscription_period_count' => 1,
-                'subscription_period_interval' => 'Year',
-                'trial_period_days' => 0,
-            ],
-            'metadata' => [
-                'azshrtr_plan_slug' => 'pro',
-                'azshrtr_product' => 'true',
-            ],
-        ]);
-    }
-
     /**
      * @param  list<array<string, mixed>>  $products
      */
-    private function findExistingProduct(array $products): ?string
-    {
-        foreach ($products as $product) {
-            $metadata = $product['metadata'] ?? [];
-            $metaSlug = is_array($metadata) ? ($metadata['azshrtr_plan_slug'] ?? null) : null;
-            $productName = $product['name'] ?? null;
-            $id = $product['product_id'] ?? $product['id'] ?? null;
-
-            if (! is_string($id) || $id === '') {
-                continue;
-            }
-
-            if ($metaSlug === 'pro' || $productName === $this->pro['name']) {
-                return $id;
-            }
-        }
-
-        return null;
-    }
 
     /**
      * @return array<string, mixed>
      */
-    private function productPayload(): array
-    {
-        $currency = strtoupper((string) config('billing.currency', 'USD'));
-
-        return [
-            'name' => $this->pro['name'],
-            'description' => $this->pro['description'],
-            'tax_category' => 'saas',
-            'price' => [
-                'type' => 'recurring_price',
-                'price' => $this->pro['price_cents'],
-                'currency' => $currency,
-                'discount' => 0,
-                'purchasing_power_parity' => false,
-                'payment_frequency_count' => 1,
-                'payment_frequency_interval' => 'Year',
-                'subscription_period_count' => 1,
-                'subscription_period_interval' => 'Year',
-                'trial_period_days' => 0,
-            ],
-            'metadata' => [
-                'azshrtr_plan_slug' => 'pro',
-                'azshrtr_product' => 'true',
-            ],
-        ];
-    }
-
     private function configureWebhook(DodoPaymentsClient $dodo, string $envPath, string $url): void
     {
         $url = trim($url);
@@ -338,109 +271,5 @@ class SetupDodoCommand extends Command
                 'Webhook saved without a secret in the API response. Copy the signing secret from the Dodo dashboard into DODO_PAYMENTS_WEBHOOK_SECRET.',
             );
         }
-    }
-
-    private function resolveExistingWebhookId(DodoPaymentsClient $dodo, string $envPath, string $url): ?string
-    {
-        $configuredId = trim((string) (
-            config('billing.dodo.webhook_id')
-            ?: $this->envValue($envPath, 'DODO_PAYMENTS_WEBHOOK_ID')
-            ?: ''
-        ));
-
-        $webhooks = $dodo->listWebhooks();
-
-        if ($configuredId !== '') {
-            foreach ($webhooks as $webhook) {
-                $id = $webhook['id'] ?? $webhook['webhook_id'] ?? null;
-                if (is_string($id) && $id === $configuredId) {
-                    return $id;
-                }
-            }
-        }
-
-        $normalizedUrl = rtrim($url, '/');
-        $urlMatches = [];
-        $azshrtrMatches = [];
-
-        foreach ($webhooks as $webhook) {
-            $id = $webhook['id'] ?? $webhook['webhook_id'] ?? null;
-            if (! is_string($id) || $id === '') {
-                continue;
-            }
-
-            $webhookUrl = is_string($webhook['url'] ?? null) ? rtrim($webhook['url'], '/') : '';
-            if ($webhookUrl !== '' && strcasecmp($webhookUrl, $normalizedUrl) === 0) {
-                $urlMatches[] = $id;
-            }
-
-            $metadata = is_array($webhook['metadata'] ?? null) ? $webhook['metadata'] : [];
-            if (($metadata['azshrtr'] ?? null) === 'true') {
-                $azshrtrMatches[] = $id;
-            }
-        }
-
-        if ($urlMatches !== []) {
-            if (count($urlMatches) > 1) {
-                $this->components->warn(
-                    'Multiple Dodo webhooks share this URL. Updating '.$urlMatches[0].' — disable duplicates in the Dodo dashboard.',
-                );
-            }
-
-            return $urlMatches[0];
-        }
-
-        if ($azshrtrMatches !== []) {
-            if (count($azshrtrMatches) > 1) {
-                $this->components->warn(
-                    'Multiple Azshrtr webhooks found. Updating '.$azshrtrMatches[0].' — disable extras in the Dodo dashboard.',
-                );
-            }
-
-            return $azshrtrMatches[0];
-        }
-
-        return null;
-    }
-
-    private function resolveEnvPath(): string
-    {
-        $custom = $this->option('env-file');
-        if (is_string($custom) && $custom !== '') {
-            return $custom;
-        }
-
-        return base_path('.env');
-    }
-
-    private function envValue(string $envPath, string $key): ?string
-    {
-        $contents = File::get($envPath);
-        if (! preg_match('/^'.preg_quote($key, '/').'=(.*)$/m', $contents, $matches)) {
-            return null;
-        }
-
-        $value = trim($matches[1]);
-        if (Str::startsWith($value, '"') && Str::endsWith($value, '"')) {
-            $value = substr($value, 1, -1);
-        }
-
-        return $value;
-    }
-
-    private function writeEnv(string $envPath, string $key, string $value): void
-    {
-        $contents = File::get($envPath);
-        $needsQuotes = str_contains($value, ' ') || str_contains($value, '#') || str_contains($value, '"');
-        $encoded = $needsQuotes ? '"'.str_replace('"', '\\"', $value).'"' : $value;
-        $line = $key.'='.$encoded;
-
-        if (preg_match('/^'.preg_quote($key, '/').'=.*/m', $contents) === 1) {
-            $contents = preg_replace('/^'.preg_quote($key, '/').'=.*/m', $line, $contents) ?? $contents;
-        } else {
-            $contents = rtrim($contents).PHP_EOL.$line.PHP_EOL;
-        }
-
-        File::put($envPath, $contents);
     }
 }

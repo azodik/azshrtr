@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Middleware\AuthenticateApiKey;
+use App\Http\Middleware\EnsureDemoReadOnly;
 use App\Http\Middleware\EnsureJsonRequest;
+use App\Http\Middleware\LogApiRequest;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -33,8 +35,13 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureJsonRequest::class,
         ]);
 
+        $middleware->api(append: [
+            LogApiRequest::class,
+        ]);
+
         $middleware->alias([
             'api.key' => AuthenticateApiKey::class,
+            'demo.readonly' => EnsureDemoReadOnly::class,
         ]);
 
         // Match Authzio: leave XSRF-TOKEN unencrypted so the SPA can prefer the

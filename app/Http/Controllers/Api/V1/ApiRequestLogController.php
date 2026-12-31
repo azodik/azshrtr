@@ -26,6 +26,28 @@ class ApiRequestLogController extends Controller
         return response()->json($logs);
     }
 
+    public function metrics(Request $request, string $organizationId): JsonResponse
+    {
+        $organization = $this->organization($request, $organizationId);
+        $query = $this->filteredQuery($request, $organization->id);
+        $requests = (clone $query)->count();
+        $billable = (clone $query)->where('billable', true)->count();
+        $errors = (clone $query)->where('status', '>=', 400)->count();
+        $averageLatency = (int) round((float) (clone $query)->avg('latency_ms'));
+        $bytes = (int) (clone $query)->sum('response_bytes');
+
+        return response()->json([
+            'metrics' => [
+                'requests' => $requests,
+                'billable_requests' => $billable,
+                'error_requests' => $errors,
+                'error_rate' => $requests > 0 ? round(($errors / $requests) * 100, 2) : 0.0,
+                'average_latency_ms' => $averageLatency,
+                'total_response_bytes' => $bytes,
+            ],
+        ]);
+    }
+
     public function show(Request $request, string $organizationId, string $logId): JsonResponse
     {
         $organization = $this->organization($request, $organizationId);
@@ -92,6 +114,10 @@ class ApiRequestLogController extends Controller
             'methods' => ['sometimes', 'array'],
             'methods.*' => ['string', 'max:16'],
             'path' => ['sometimes', 'string', 'max:255'],
+            'status_class' => ['sometimes', 'string', 'regex:/^[1-5]xx$/i'],
+            'billable' => ['sometimes', 'boolean'],
+            'request_id' => ['sometimes', 'string', 'max:64'],
+            'route_name' => ['sometimes', 'string', 'max:255'],
         ]);
 
         $query = ApiRequestLog::query()->where('organization_id', $organizationId);
@@ -117,6 +143,24 @@ class ApiRequestLogController extends Controller
                 static fn (string $method): string => strtoupper($method),
                 $methods,
             ));
+        }
+
+        $statusClass = strtolower((string) ($filters['status_class'] ?? ''));
+        if (preg_match('/^([1-5])xx$/', $statusClass, $matches) === 1) {
+            $base = ((int) $matches[1]) * 100;
+            $query->whereBetween('status', [$base, $base + 99]);
+        }
+
+        if (array_key_exists('billable', $filters)) {
+            $query->where('billable', (bool) $filters['billable']);
+        }
+
+        if (! empty($filters['request_id'])) {
+            $query->where('request_id', $filters['request_id']);
+        }
+
+        if (! empty($filters['route_name'])) {
+            $query->where('route_name', $filters['route_name']);
         }
 
         $search = $list['q'] ?? ($filters['path'] ?? null);

@@ -1,7 +1,10 @@
 @extends('layouts.marketing')
 
-@section('title', 'azshrtr — Short links. Claim or expire.')
-@section('meta_description', 'Paste a URL. Get a short link and QR. Claim it into an account or let it expire in 30 minutes. Open-source, self-hostable.')
+@section('title', 'Azshrtr — Short links, QR codes, and API tracing you can own')
+@section('meta_description', 'Open-source URL shortener and QR platform with scoped API keys, request-level API usage tracing, custom domains, and analytics. Shorten anonymously, claim into a workspace, or self-host forever.')
+@section('og_title', 'Azshrtr — Short links and QR with request-level API tracing')
+@section('og_description', 'Shorten anonymously, claim into a workspace, or self-host. Every API call carries a request ID and a persisted trace with latency, status, and billing.')
+@section('canonical', url('/'))
 
 @php
     /** @var array{short_url: string, destination_url: string, expires_at: ?string, claim_url: string, qr_svg: string}|null $shorten */
@@ -11,290 +14,469 @@
 @endphp
 
 @section('content')
-        {{-- Hero: one full-viewport composition — brand, tool, proof --}}
-        <section class="mkt-hero relative isolate overflow-hidden">
-            <div class="mkt-hero-grid absolute inset-0" aria-hidden="true"></div>
-            <div class="mkt-hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+<section class="relative overflow-hidden border-b border-mist">
+    <div class="mkt-hero-plane absolute inset-0" aria-hidden="true"></div>
+    <div class="mkt-hero-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-teal/10 blur-3xl" aria-hidden="true"></div>
 
-            <div class="mkt-shell mkt-hero-inner relative">
-                <div class="mkt-hero-main">
-                    <div class="az-hero-motion flex items-center justify-between gap-4">
-                        <p class="mkt-hero-eyebrow">Open-source URL shortener</p>
-                        <p class="mkt-hero-eyebrow hidden sm:block">MIT <span class="sep">·</span> Self-host or Cloud</p>
-                    </div>
+    <div class="mkt-shell relative grid gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-24">
+        <div>
+            <p class="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3 py-1.5 text-xs font-semibold tracking-wide text-teal-deep">
+                <span class="size-1.5 rounded-full bg-teal" aria-hidden="true"></span>
+                Azshrtr · {{ $ttl }}-minute guest links · {{ $demoHost }}
+            </p>
 
-                    <div>
-                        <p class="az-hero-motion mkt-hero-brand">azshrtr<span class="dot">.</span></p>
-                        <h1 class="az-hero-motion-delay mkt-hero-title mt-5">
-                            Short links. Claim or expire.
-                        </h1>
-                        <p class="az-hero-motion-delay mkt-hero-lead mt-4">
-                            Paste a URL, get a short link and a QR — no account needed.
-                            Claim it into a workspace to keep it forever, or let it expire.
-                        </p>
-                    </div>
+            <h1 class="mt-6 max-w-3xl font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+                Short links that stay <span class="text-teal">fast, visible,</span> and yours.
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft/80">
+                Paste a URL and get a short link with a matching QR — no account needed. Claim it into a workspace to keep it forever, manage your own domains, and trace every API request with latency, status, and billing classification.
+            </p>
 
-                    <form
-                        id="hero-shorten"
-                        class="az-shortener-motion w-full max-w-2xl"
-                        action="{{ route('shorten') }}"
-                        method="post"
-                        aria-label="Shorten a URL"
-                        data-shorten-form
+            <form
+                id="hero-shorten"
+                class="az-shortener-motion mt-9 w-full max-w-xl"
+                action="{{ route('shorten') }}"
+                method="post"
+                aria-label="Shorten a URL"
+                data-shorten-form
+            >
+                @csrf
+                <label for="destination" class="sr-only">Destination URL</label>
+                <div class="mkt-cmdbar">
+                    <input
+                        id="destination"
+                        name="url"
+                        type="url"
+                        required
+                        value="{{ old('url', $shorten['destination_url'] ?? '') }}"
+                        placeholder="https://azshrtr.com/very/long/path"
+                        autocomplete="url"
+                        class="mkt-cmdbar-input"
                     >
-                        @csrf
-                        <label for="destination" class="sr-only">Destination URL</label>
-                        <div class="mkt-cmdbar">
-                            <input
-                                id="destination"
-                                name="url"
-                                type="url"
-                                required
-                                value="{{ old('url', $shorten['destination_url'] ?? '') }}"
-                                placeholder="https://azshrtr.com/very/long/path"
-                                autocomplete="url"
-                                class="mkt-cmdbar-input"
-                            >
-                            <button type="submit" class="mkt-cmdbar-submit" data-shorten-submit>Shorten</button>
-                        </div>
-                        <p
-                            id="shorten-error"
-                            class="mkt-hero-note mt-3 {{ $errors->has('url') ? '' : 'hidden' }}"
-                            role="alert"
-                            data-shorten-error
-                        >{{ $errors->first('url') }}</p>
-                        <p class="mkt-hero-note mt-3">
-                            Expires in {{ $ttl }} minutes unless claimed.
-                            <a href="{{ route('console', ['any' => 'login']) }}">Sign in to keep forever</a>
-                        </p>
-                    </form>
-
-                    <div
-                        id="shorten-result"
-                        class="az-shortener-motion grid w-full max-w-2xl gap-5 border-t border-white/15 pt-7 sm:grid-cols-[7.5rem_1fr] sm:items-end {{ $shorten ? '' : 'hidden' }}"
-                        data-shorten-result
-                        data-expires-at="{{ $shorten['expires_at'] ?? '' }}"
-                    >
-                        <div class="w-[7.5rem] bg-paper-elevated p-2 text-ink">
-                            <div class="mkt-qr-box" data-shorten-qr>{!! $shorten['qr_svg'] ?? '' !!}</div>
-                        </div>
-                        <div class="min-w-0">
-                            <a
-                                id="result-url"
-                                href="{{ $shorten['short_url'] ?? '#' }}"
-                                class="block font-display text-xl font-semibold tracking-tight break-all text-paper-elevated underline-offset-4 hover:underline sm:text-2xl"
-                                target="_blank"
-                                rel="noopener"
-                                data-shorten-url
-                            >{{ $shorten['short_url'] ?? '' }}</a>
-                            <p id="result-countdown" class="mkt-hero-note mt-2" data-shorten-countdown></p>
-                            <div class="mt-4 flex flex-wrap gap-2">
-                                <button
-                                    type="button"
-                                    id="copy-btn"
-                                    class="inline-flex items-center justify-center rounded-[var(--radius-control)] bg-paper-elevated px-4 py-2.5 text-sm font-semibold text-teal-deep transition-colors hover:bg-fog"
-                                    data-copy="{{ $shorten['short_url'] ?? '' }}"
-                                    data-shorten-copy
-                                >Copy</button>
-                                <a
-                                    href="{{ $shorten['claim_url'] ?? '#' }}"
-                                    class="inline-flex items-center justify-center rounded-[var(--radius-control)] border border-white/40 px-4 py-2.5 text-sm font-semibold text-paper-elevated transition-colors hover:bg-white/10"
-                                    data-shorten-claim
-                                >Claim this link</a>
-                            </div>
-                        </div>
-                    </div>
+                    <button type="submit" class="mkt-cmdbar-submit" data-shorten-submit>Shorten</button>
                 </div>
-
-                <div class="mkt-hero-strip" aria-label="Highlights">
-                    <p class="mkt-hero-strip-item"><span>01</span> — {{ $ttl }}-min guest links</p>
-                    <p class="mkt-hero-strip-item"><span>02</span> — QR with every link</p>
-                    <p class="mkt-hero-strip-item"><span>03</span> — REST API &amp; keys</p>
-                    <p class="mkt-hero-strip-item"><span>04</span> — MIT self-host</p>
-                </div>
-            </div>
-        </section>
-
-        {{-- How it works --}}
-        <section class="border-t border-white/10">
-            <div class="mkt-shell py-20 sm:py-28">
-                <p class="mkt-label">How it works</p>
-                <h2 class="mkt-d-title mt-4">Three steps. No ceremony.</h2>
-
-                <div class="mt-14 grid grid-cols-1 gap-10 border-t border-white/10 pt-12 sm:grid-cols-3 sm:gap-8">
-                    <div>
-                        <p class="mkt-d-num">01</p>
-                        <h3 class="mkt-d-h3 mt-4">Paste</h3>
-                        <p class="mkt-d-body mt-2">
-                            Drop any long URL into the box above. No account, no email, no settings to tune.
-                        </p>
-                    </div>
-                    <div class="sm:border-l sm:border-white/10 sm:pl-8">
-                        <p class="mkt-d-num">02</p>
-                        <h3 class="mkt-d-h3 mt-4">Share</h3>
-                        <p class="mkt-d-body mt-2">
-                            Get a short link and a matching QR instantly. Copy it, print it, ship it anywhere.
-                        </p>
-                    </div>
-                    <div class="sm:border-l sm:border-white/10 sm:pl-8">
-                        <p class="mkt-d-num">03</p>
-                        <h3 class="mkt-d-h3 mt-4">Claim or expire</h3>
-                        <p class="mkt-d-body mt-2">
-                            Guest links live for {{ $ttl }} minutes. Sign in to claim them into a workspace and keep them forever.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        {{-- Product: QR + domains --}}
-        <section class="border-t border-white/10">
-            <div class="mkt-shell grid grid-cols-1 items-center gap-14 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
-                <div class="min-w-0">
-                    <p class="mkt-label">The product</p>
-                    <h2 class="mkt-d-title mt-4">QR built in. Your domain when you need it.</h2>
-                    <p class="mkt-d-lead mt-4">
-                        Every short link can ship a QR code out of the box. Pro unlocks custom domains with
-                        automatic SSL and password-protected destinations for a branded edge.
-                    </p>
-
-                    <dl class="mt-10 divide-y divide-white/10 border-y border-white/10">
-                        <div class="py-5">
-                            <dt class="mkt-d-h3 text-base">QR with every link</dt>
-                            <dd class="mkt-d-body mt-1">SVG or PNG, generated on demand — no third-party QR service.</dd>
-                        </div>
-                        <div class="py-5">
-                            <dt class="mkt-d-h3 text-base">Custom domains + SSL</dt>
-                            <dd class="mkt-d-body mt-1">Point your own domain, certificates are issued and renewed for you.</dd>
-                        </div>
-                        <div class="py-5">
-                            <dt class="mkt-d-h3 text-base">Password-protected links</dt>
-                            <dd class="mkt-d-body mt-1">Gate a destination behind a password when the audience is private.</dd>
-                        </div>
-                    </dl>
-
-                    <a href="{{ route('pricing') }}" class="mkt-d-link mt-8 text-base">See Free vs Pro</a>
-                </div>
-
-                <div class="mkt-linkcard w-full max-w-xl p-6 sm:p-8" aria-hidden="true">
-                    <div class="flex items-start justify-between gap-5 sm:gap-6">
-                        <div class="min-w-0">
-                            <p class="font-display text-lg font-semibold tracking-tight break-all sm:text-2xl" style="color:#f7fcfb">
-                                {{ $demoHost }}/r/<span style="color:#8fd4ce">launch</span>
-                            </p>
-                            <p class="mt-2 truncate font-mono text-xs" style="color:rgba(247,252,251,0.45)">
-                                → https://azshrtr.com/blog/2026/announcing-the-new-release
-                            </p>
-                        </div>
-                        <div class="w-24 shrink-0 border border-white/15 bg-paper-elevated p-1.5 text-ink sm:w-28">
-                            <div class="mkt-qr-box">{!! $demoQrSvg !!}</div>
-                        </div>
-                    </div>
-                    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/10 pt-4 text-xs" style="color:rgba(247,252,251,0.55)">
-                        <span><span class="font-semibold" style="color:#f7fcfb">1,248</span> clicks</span>
-                        <span>QR · SVG</span>
-                        <span>Expires {{ $ttl }}:00 unless claimed</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        {{-- Console walkthrough --}}
-        <section class="border-t border-white/10">
-            <div class="mkt-shell py-20 sm:py-28">
-                <div class="mx-auto max-w-2xl text-center">
-                    <p class="mkt-label">Console</p>
-                    <h2 class="mkt-d-title mt-4">Links, QR, domains, and API — one workspace.</h2>
-                    <p class="mkt-d-lead mt-4 mx-auto">
-                        Overview, analytics, keys, billing, and light/dark themes. Same product you self-host.
-                    </p>
-                </div>
-                <figure class="mx-auto mt-12 max-w-5xl overflow-hidden border border-white/10 bg-teal-deep/40 shadow-[0_24px_80px_rgba(0,0,0,0.35)]">
-                    <img
-                        src="{{ asset('images/demo/console-tour-light.gif') }}"
-                        alt="Azshrtr console walkthrough in light mode"
-                        width="960"
-                        height="600"
-                        class="block h-auto w-full"
-                        loading="lazy"
-                    >
-                </figure>
-                <p class="mt-4 text-center text-sm" style="color:rgba(247,252,251,0.5)">
-                    <a href="{{ asset('images/demo/console-tour-dark.gif') }}" class="mkt-d-link">Dark mode walkthrough</a>
-                    ·
-                    <a href="{{ route('console', ['any' => 'login']) }}" class="mkt-d-link">Open console</a>
+                <p
+                    id="shorten-error"
+                    class="mt-3 text-sm font-medium text-danger {{ $errors->has('url') ? '' : 'hidden' }}"
+                    role="alert"
+                    data-shorten-error
+                >{{ $errors->first('url') }}</p>
+                <p class="mt-3 text-sm text-ink-soft/65">
+                    Expires in {{ $ttl }} minutes unless claimed.
+                    <a href="{{ route('console', ['any' => 'login']) }}" class="mkt-link">Sign in to keep forever</a>
                 </p>
-            </div>
-        </section>
+            </form>
 
-        {{-- Pricing teaser --}}
-        <section class="border-t border-white/10">
-            <div class="mkt-shell py-20 sm:py-28">
-                <div class="flex flex-wrap items-end justify-between gap-6">
-                    <div class="min-w-0 flex-1">
-                        <p class="mkt-label">Pricing</p>
-                        <h2 class="mkt-d-title mt-4">Free to start. $20 a year to go Pro.</h2>
-                    </div>
-                    <a href="{{ route('pricing') }}" class="mkt-d-link shrink-0 text-base">Full comparison</a>
+            <div
+                id="shorten-result"
+                class="az-shortener-motion mt-8 grid w-full max-w-xl gap-5 rounded-2xl border border-mist bg-paper-elevated p-5 shadow-card sm:grid-cols-[7.5rem_1fr] sm:items-center {{ $shorten ? '' : 'hidden' }}"
+                data-shorten-result
+                data-expires-at="{{ $shorten['expires_at'] ?? '' }}"
+            >
+                <div class="w-[7.5rem] rounded-xl border border-mist bg-white p-2 text-ink">
+                    <div class="mkt-qr-box" data-shorten-qr>{!! $shorten['qr_svg'] ?? '' !!}</div>
                 </div>
-
-                <div class="mt-12 grid grid-cols-1 border-y border-white/10 sm:grid-cols-2">
-                    <div class="min-w-0 border-b border-white/10 py-10 sm:border-b-0 sm:border-r sm:py-12 sm:pr-10 lg:pr-14">
-                        <h3 class="mkt-d-h3">Free</h3>
-                        <p class="mkt-d-price mt-4">$0</p>
-                        <p class="mkt-d-body mt-2" style="color:rgba(247,252,251,0.5)">No credit card · start in seconds</p>
-                        <ul class="mt-8 space-y-3 mkt-d-body">
-                            <li class="mkt-d-feature">3,000 short URLs / month</li>
-                            <li class="mkt-d-feature">300 QR generations / month</li>
-                            <li class="mkt-d-feature">API access with 2 keys</li>
-                        </ul>
-                        <a href="{{ url('/console/register?plan=free') }}" class="mkt-btn-outline-light mt-9 w-full sm:w-auto">Start Free</a>
-                    </div>
-                    <div class="min-w-0 py-10 sm:py-12 sm:pl-10 lg:pl-14" style="background:linear-gradient(180deg, rgba(143,212,206,0.06), transparent 55%)">
-                        <h3 class="mkt-d-h3" style="color:#8fd4ce">Pro</h3>
-                        <p class="mkt-d-price mt-4">
-                            <span class="amount">$20</span><span class="per">/year</span>
-                        </p>
-                        <p class="mkt-d-body mt-2" style="color:rgba(247,252,251,0.5)">Billed yearly · cancel anytime</p>
-                        <ul class="mt-8 space-y-3 mkt-d-body">
-                            <li class="mkt-d-feature">Unlimited short URLs &amp; QR</li>
-                            <li class="mkt-d-feature">Custom domains + SSL, password links</li>
-                            <li class="mkt-d-feature">20 API keys · longer retention</li>
-                        </ul>
-                        <a href="{{ url('/console/register?plan=pro') }}" class="mkt-btn-light mt-9 w-full sm:w-auto">Start Pro</a>
-                    </div>
-                </div>
-                <p class="mkt-d-body mt-6" style="color:rgba(247,252,251,0.5)">
-                    Self-hosting? Turn billing off for unlimited local use —
-                    <a href="{{ route('docs.show', ['page' => 'billing']) }}" class="mkt-d-link">how billing works</a>.
-                </p>
-            </div>
-        </section>
-
-        {{-- Open source --}}
-        <section class="border-t border-white/10">
-            <div class="mkt-shell grid grid-cols-1 items-center gap-14 py-20 sm:py-28 lg:grid-cols-2 lg:gap-20">
                 <div class="min-w-0">
-                    <p class="mkt-label">Open source</p>
-                    <h2 class="mkt-d-title mt-4">Run it yourself. Same product.</h2>
-                    <p class="mkt-d-lead mt-4">
-                        azshrtr is MIT-licensed. Host it on your own stack with MariaDB and a one-minute cron —
-                        or use Azshrtr Cloud and never think about it.
-                    </p>
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <a href="{{ route('docs.show', ['page' => 'install']) }}" class="mkt-btn-light">Install docs</a>
-                        <a href="{{ config('marketing.github') }}" class="mkt-btn-outline-light" rel="noopener noreferrer" target="_blank">GitHub</a>
+                    <a
+                        id="result-url"
+                        href="{{ $shorten['short_url'] ?? '#' }}"
+                        class="block font-display text-xl font-semibold tracking-tight break-all text-ink underline-offset-4 hover:text-teal hover:underline sm:text-2xl"
+                        target="_blank"
+                        rel="noopener"
+                        data-shorten-url
+                    >{{ $shorten['short_url'] ?? '' }}</a>
+                    <p id="result-countdown" class="mt-2 text-sm text-ink-soft/65" data-shorten-countdown></p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            id="copy-btn"
+                            class="mkt-btn-primary px-4 py-2.5"
+                            data-copy="{{ $shorten['short_url'] ?? '' }}"
+                            data-shorten-copy
+                        >Copy</button>
+                        <a
+                            href="{{ $shorten['claim_url'] ?? '#' }}"
+                            class="mkt-btn-secondary px-4 py-2.5"
+                            data-shorten-claim
+                        >Claim this link</a>
                     </div>
                 </div>
+            </div>
 
-                <div class="mkt-terminal w-full max-w-2xl p-5 leading-loose sm:p-6" aria-label="Install commands">
+            <div class="mt-9 flex flex-wrap items-center gap-3.5">
+                <a href="{{ route('console', ['any' => 'register']) }}" class="mkt-btn-primary">
+                    Start free
+                </a>
+                <a href="{{ route('docs.index') }}" class="mkt-btn-secondary">
+                    Read the docs
+                </a>
+                <a href="{{ route('console', ['any' => 'demo']) }}" class="inline-flex items-center gap-1.5 px-2 py-3 text-sm font-medium text-ink-soft/70 transition-colors hover:text-ink">
+                    Explore the live demo
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+
+        <figure class="mkt-screen relative">
+            <div class="flex items-center gap-1.5 border-b border-mist bg-paper-elevated px-4 py-3">
+                <span class="size-2.5 rounded-full bg-danger/70" aria-hidden="true"></span>
+                <span class="size-2.5 rounded-full bg-amber-400/80" aria-hidden="true"></span>
+                <span class="size-2.5 rounded-full bg-teal/70" aria-hidden="true"></span>
+                <span class="ml-3 truncate rounded-md bg-fog px-2 py-1 font-mono text-[10px] text-ink-soft/60">console · overview</span>
+            </div>
+            <div class="aspect-[16/10] overflow-hidden bg-paper">
+                <img
+                    src="{{ asset('images/demo/console-overview-light.png') }}"
+                    alt="Azshrtr console overview with link metrics, click chart, and recent activity"
+                    width="1440"
+                    height="900"
+                    class="h-full w-full object-cover object-top dark:hidden"
+                    loading="eager"
+                    decoding="async"
+                >
+                <img
+                    src="{{ asset('images/demo/console-overview-dark.png') }}"
+                    alt=""
+                    width="1440"
+                    height="900"
+                    class="hidden h-full w-full object-cover object-top dark:block"
+                    loading="eager"
+                    decoding="async"
+                    aria-hidden="true"
+                >
+            </div>
+        </figure>
+    </div>
+</section>
+
+<section class="border-b border-mist bg-paper-elevated">
+    <div class="mkt-shell flex flex-wrap items-center justify-between gap-4 py-5 text-xs font-medium tracking-wide text-ink-soft/60 sm:gap-8">
+        <span>PHP 8.5 · Laravel 13 · Node 26 · React console</span>
+        <span class="hidden h-4 w-px bg-mist sm:block" aria-hidden="true"></span>
+        <span>Self-host under MIT or run Azshrtr Cloud</span>
+        <span class="hidden h-4 w-px bg-mist sm:block" aria-hidden="true"></span>
+        <span>Designed for teams that need to measure every request</span>
+    </div>
+</section>
+
+<section class="border-b border-mist bg-paper">
+    <div class="mkt-shell py-16 sm:py-20 lg:py-28">
+        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+                <p class="mkt-kicker">Product tour</p>
+                <h2 class="mkt-title mt-3">One console for links, QR, domains, and API health.</h2>
+            </div>
+            <p class="mkt-lede lg:mt-0">
+                Operate every workspace from the same place. Shorten links, render QR codes, verify custom domains, invite teammates, and see the exact API traffic your usage and limits are based on.
+            </p>
+        </div>
+
+        <div class="mt-16 grid gap-6 lg:grid-cols-2">
+            <article class="mkt-frame overflow-hidden">
+                <div class="p-6 sm:p-8">
+                    <p class="mkt-kicker">API usage &amp; tracing</p>
+                    <h3 class="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">
+                        Every request leaves a trace.
+                    </h3>
+                    <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-soft/75">
+                        Filter requests by API key, method, status class, or path. Read the request ID straight from the response header, inspect latency and response size, and export CSV for reconciliation.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-ink-soft/70">
+                        <span class="rounded-full border border-mist bg-fog px-2.5 py-1">X-Request-Id header</span>
+                        <span class="rounded-full border border-mist bg-fog px-2.5 py-1">Latency &amp; errors</span>
+                        <span class="rounded-full border border-mist bg-fog px-2.5 py-1">CSV export</span>
+                    </div>
+                </div>
+                <div class="border-t border-mist bg-fog/40 p-4 sm:p-6">
+                    <div class="aspect-[16/10] overflow-hidden rounded-xl border border-mist bg-paper shadow-card">
+                        <img
+                            src="{{ asset('images/demo/console-api-logs-light.png') }}"
+                            alt="Azshrtr console API logs with request metrics, latency and tracing"
+                            width="1440"
+                            height="900"
+                            class="h-full w-full object-cover object-top dark:hidden"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <img
+                            src="{{ asset('images/demo/console-api-logs-dark.png') }}"
+                            alt=""
+                            width="1440"
+                            height="900"
+                            class="hidden h-full w-full object-cover object-top dark:block"
+                            loading="lazy"
+                            decoding="async"
+                            aria-hidden="true"
+                        >
+                    </div>
+                </div>
+            </article>
+
+            <article class="mkt-frame overflow-hidden">
+                <div class="p-6 sm:p-8">
+                    <p class="mkt-kicker">Links &amp; QR</p>
+                    <h3 class="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">
+                        Shorten, claim, and share in seconds.
+                    </h3>
+                    <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-soft/75">
+                        Guest links expire in {{ $ttl }} minutes unless you claim them. Once claimed, links live in your workspace with click analytics, QR download, password protection, and custom domains.
+                    </p>
+                    <div class="mt-5 flex flex-wrap gap-2 text-xs font-medium text-ink-soft/70">
+                        <span class="rounded-full border border-mist bg-fog px-2.5 py-1">QR with every link</span>
+                        <span class="rounded-full border border-mist bg-fog px-2.5 py-1">Password links</span>
+                        <span class="rounded-full border border-mist bg-fog px-2.5 py-1">Custom domains + SSL</span>
+                    </div>
+                </div>
+                <div class="border-t border-mist bg-fog/40 p-4 sm:p-6">
+                    <div class="aspect-[16/10] overflow-hidden rounded-xl border border-mist bg-paper shadow-card">
+                        <img
+                            src="{{ asset('images/demo/console-links-light.png') }}"
+                            alt="Azshrtr links list in card view with search, filters, date range and pagination"
+                            width="1440"
+                            height="900"
+                            class="h-full w-full object-cover object-top dark:hidden"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                        <img
+                            src="{{ asset('images/demo/console-links-dark.png') }}"
+                            alt=""
+                            width="1440"
+                            height="900"
+                            class="hidden h-full w-full object-cover object-top dark:block"
+                            loading="lazy"
+                            decoding="async"
+                            aria-hidden="true"
+                        >
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="border-b border-mist bg-paper-elevated">
+    <div class="mkt-shell py-16 sm:py-20 lg:py-28">
+        <div class="max-w-2xl">
+            <p class="mkt-kicker">Everything in one platform</p>
+            <h2 class="mkt-title mt-3">Built for real link workloads.</h2>
+            <p class="mkt-lede">
+                Shortening at the edge, QR generation on demand, scoped API keys, and operational clarity for every call.
+            </p>
+        </div>
+
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach ([
+                ['icon' => 'link', 'title' => 'Anonymous & claimed links', 'body' => 'Paste a URL and share instantly. Claim guest links into a workspace before they expire to keep them forever.'],
+                ['icon' => 'qr', 'title' => 'QR with every link', 'body' => 'SVG or PNG generated on demand with no third-party QR service. Download per link in one click.'],
+                ['icon' => 'key', 'title' => 'Scoped API keys', 'body' => 'Create keys with links, QR, domain, and analytics scopes. Rotate or revoke any key without touching others.'],
+                ['icon' => 'activity', 'title' => 'API usage & traceability', 'body' => 'Every API call receives a request ID and a persisted trace with latency, status, path, key, and response size.'],
+                ['icon' => 'globe', 'title' => 'Custom domains + SSL', 'body' => 'Point your own domain, verify DNS from the console, and let certificates issue and renew automatically.'],
+                ['icon' => 'file', 'title' => 'Analytics, audit & exports', 'body' => 'Click analytics with referrers and devices, filterable audit trails, and CSV or JSON exports for links and logs.'],
+            ] as $feature)
+                <article class="group rounded-2xl border border-mist bg-paper p-6 shadow-card transition hover:-translate-y-0.5 hover:border-teal/30 hover:shadow-pop sm:p-7">
+                    <span class="inline-flex size-10 items-center justify-center rounded-xl bg-teal/10 text-teal-deep" aria-hidden="true">
+                        @switch($feature['icon'])
+                            @case('link')
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>
+                                @break
+                            @case('qr')
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+                                @break
+                            @case('key')
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8 3 3-3 3-2-2-3 3"/></svg>
+                                @break
+                            @case('activity')
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12h4l2.5-7 5 14L17 12h4"/></svg>
+                                @break
+                            @case('globe')
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                                @break
+                            @default
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+                        @endswitch
+                    </span>
+                    <h3 class="mt-4 font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                        {{ $feature['title'] }}
+                    </h3>
+                    <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-soft/70">
+                        {{ $feature['body'] }}
+                    </p>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<section id="api" class="relative overflow-hidden border-b border-mist bg-paper-elevated text-ink">
+    <div class="pointer-events-none absolute inset-0 opacity-25" aria-hidden="true">
+        <div class="absolute -left-20 top-10 h-72 w-72 rounded-full bg-teal/20 blur-3xl"></div>
+        <div class="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl"></div>
+    </div>
+    <div class="mkt-shell relative grid gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:items-center lg:py-24">
+        <div>
+            <p class="font-sans text-sm font-medium tracking-wide text-teal">Developer-first by default</p>
+            <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl">
+                Integrate once. Trace everything.
+            </h2>
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-soft/75 sm:text-lg">
+                Use scoped keys from the console, call the REST API, and read the request ID straight from the response. The same call appears in usage analytics with latency, status, and response size.
+            </p>
+            <ul class="mt-8 space-y-3 text-sm text-ink-soft/80">
+                @foreach ([
+                    'Create read-only keys for CI and internal dashboards',
+                    'Rotate keys without exposing old credentials',
+                    'Export usage, links, and audit data as CSV for billing or reviews',
+                ] as $item)
+                    <li class="flex gap-3">
+                        <span class="mt-2 size-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true"></span>
+                        <span>{{ $item }}</span>
+                    </li>
+                @endforeach
+            </ul>
+            <a href="{{ route('scramble.docs.ui') }}" class="mkt-btn-secondary mt-9">
+                Explore the API reference
+            </a>
+        </div>
+
+        <figure class="overflow-hidden rounded-2xl border border-mist bg-paper shadow-card">
+            <div class="flex items-center justify-between border-b border-mist px-5 py-3 text-xs text-ink-soft/60">
+                <span class="font-mono">terminal · trace a request</span>
+                <span class="inline-flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-emerald-500"></span> 200 OK</span>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-ink-soft/80"><code><span class="text-ink-soft/45"># create a short link with a scoped API key</span>
+<span class="text-teal">curl</span> -X POST "{{ rtrim(config('app.url'), '/') }}/api/v1/links" \
+  -H "Authorization: Bearer $AZSHRTR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"destination_url":"https://azshrtr.com","title":"Launch"}'
+
+<span class="text-ink-soft/45"># every response exposes a traceable request id</span>
+<span class="text-teal">curl</span> -i "{{ rtrim(config('app.url'), '/') }}/api/v1/me" \
+  -H "Authorization: Bearer $READ_ONLY_KEY"
+
+<span class="text-ink-soft/55">x-request-id: 4e8c1c8f-...</span>
+<span class="text-ink-soft/55">{"data":{"organization":{...},"usage":{...}}}</code></pre>
+        </figure>
+    </div>
+</section>
+
+<section id="deploy" class="relative overflow-hidden border-b border-mist bg-fog/60">
+    <div class="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-teal/[0.06] blur-3xl" aria-hidden="true"></div>
+    <div class="mkt-shell py-16 sm:py-20 lg:py-28">
+        <div class="max-w-2xl">
+            <p class="mkt-kicker">Deploy your way</p>
+            <h2 class="mkt-title mt-3">Run it yourself, or let us.</h2>
+            <p class="mkt-lede">
+                Same Azshrtr either way — Laravel on your infrastructure, or Azshrtr Cloud with managed billing and operations.
+            </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-2">
+            <article class="mkt-frame flex flex-col p-7 sm:p-9">
+                <p class="mkt-kicker">Self-hosted</p>
+                <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">
+                    Your infrastructure. MIT forever.
+                </h3>
+                <p class="mt-4 text-[0.95rem] leading-relaxed text-ink-soft/70">
+                    Composer, Docker, or Compose. MariaDB and an optional Redis. Turn off cloud billing with a single environment flag when you stay on-prem.
+                </p>
+                <ul class="mt-7 space-y-3 text-sm text-ink-soft/80">
+                    @foreach (['PHP 8.5 · Laravel 13 · Node 26', 'Docker multi-arch images', 'No vendor lock-in'] as $item)
+                        <li class="flex gap-3">
+                            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true"></span>
+                            <span>{{ $item }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <div class="mkt-terminal mt-8 p-4 text-xs leading-loose">
                     <p><span class="prompt">$</span> git clone https://github.com/azodik/azshrtr.git</p>
                     <p><span class="prompt">$</span> cd azshrtr &amp;&amp; composer install</p>
                     <p><span class="prompt">$</span> php artisan azshrtr:setup</p>
-                    <p class="pt-2" style="color:rgba(247,252,251,0.5)"># keep links expiring on schedule</p>
                     <p><span class="prompt">*</span> * * * * php artisan schedule:run</p>
                 </div>
-            </div>
-        </section>
+                <a href="{{ route('docs.show', ['page' => 'install']) }}" class="mkt-btn-secondary mt-8 self-start">
+                    Self-host guide
+                </a>
+            </article>
 
+            <article class="mkt-frame flex flex-col p-7 sm:p-9">
+                <p class="mkt-kicker">Azshrtr Cloud</p>
+                <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">
+                    Operations handled. Billing transparent.
+                </h3>
+                <p class="mt-4 text-[0.95rem] leading-relaxed text-ink-soft/70">
+                    Managed infrastructure with Free and Pro plans. Every API call is traced and visible in the same usage dashboard your team uses for control.
+                </p>
+                <ul class="mt-7 space-y-3 text-sm text-ink-soft/80">
+                    @foreach (['Free to start — $20/year Pro', 'Usage and API request exports', 'Custom domains with automatic SSL'] as $item)
+                        <li class="flex gap-3">
+                            <span class="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true"></span>
+                            <span>{{ $item }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <a href="{{ route('pricing') }}" class="mkt-btn-secondary mt-8 self-start">
+                    View pricing
+                </a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="border-b border-mist bg-paper">
+    <div class="mkt-shell py-16 sm:py-20 lg:py-28">
+        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <div>
+                <p class="mkt-kicker">Questions, answered</p>
+                <h2 class="mkt-title mt-3">Short links and API tracing, without the mystery.</h2>
+                <p class="mt-5 text-sm leading-relaxed text-ink-soft/70">
+                    More in the <a href="{{ route('docs.show', ['page' => 'faq']) }}" class="mkt-link">docs FAQ</a> and <a href="{{ route('docs.show', ['page' => 'billing']) }}" class="mkt-link">billing guide</a>.
+                </p>
+            </div>
+            <div class="space-y-3">
+                @foreach ([
+                    ['q' => 'Is self-hosting free?', 'a' => 'Yes. Self-hosting is free forever under MIT. Set AZSHRTR_BILLING_ENABLED=false when you run your own infrastructure. Azshrtr Cloud is optional and billed by monthly plan.'],
+                    ['q' => 'Can I trace every API call for billing?', 'a' => 'Yes. Azshrtr records API request metadata including organization, API key, method, path, status, latency, response size, and request ID. Usage and log endpoints expose filters and CSV exports.'],
+                    ['q' => 'Do guest links expire?', 'a' => 'Guest links live for a short claim window (default 30 minutes). Claim them into a workspace to keep them forever with analytics and QR downloads.'],
+                    ['q' => 'Which customization options are supported?', 'a' => 'Custom domains with automatic SSL, password-protected links, QR downloads, and scoped API keys are included on Pro.'],
+                ] as $item)
+                    <details class="group rounded-2xl border border-mist bg-paper shadow-card transition hover:border-teal/40 hover:shadow-pop open:bg-paper-elevated">
+                        <summary class="cursor-pointer list-none px-5 py-4 font-display text-base font-semibold text-ink marker:content-none sm:px-6 [&::-webkit-details-marker]:hidden">
+                            <span class="flex items-center justify-between gap-6">
+                                <span>{{ $item['q'] }}</span>
+                                <span class="mkt-faq-icon shrink-0 text-ink-soft/40 transition group-open:rotate-45 group-open:text-teal" aria-hidden="true">+</span>
+                            </span>
+                        </summary>
+                        <p class="px-5 pb-5 pr-12 text-[0.95rem] leading-relaxed text-ink-soft/75 sm:px-6">
+                            {{ $item['a'] }}
+                        </p>
+                    </details>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mkt-surface relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-1 bg-teal" aria-hidden="true"></div>
+    <div class="mkt-shell flex flex-col gap-10 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-24">
+        <div class="max-w-xl">
+            <p class="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                azshrtr
+            </p>
+            <p class="mt-5 text-lg leading-relaxed text-ink-soft/75">
+                Open-source short links. Cloud when you want operations handled.
+            </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('console', ['any' => 'demo']) }}" class="mkt-btn-primary">
+                Try the live demo
+            </a>
+            <a href="{{ route('console', ['any' => 'register']) }}" class="mkt-btn-secondary">
+                Open console
+            </a>
+        </div>
+    </div>
+</section>
 @endsection

@@ -3,11 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B6E6E">
-    @php
-        $isHome = request()->routeIs('home');
-    @endphp
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0F766E">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('azshrtr-mkt-theme') || 'system';
+                var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (dark) document.documentElement.classList.add('dark');
+            } catch (e) {}
+        })();
+    </script>
     <meta name="robots" content="@yield('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')">
     <meta name="author" content="{{ config('marketing.organization') }}">
     <meta name="keywords" content="{{ implode(', ', config('marketing.keywords', [])) }}">
@@ -15,8 +21,8 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     @php
-        $defaultTitle = 'azshrtr — Short links. Claim or expire.';
-        $defaultDescription = 'Open-source URL shortener and QR platform. Shorten anonymously, claim later, or self-host forever. Free & Pro on Azshrtr Cloud.';
+        $defaultTitle = 'Azshrtr — Short links, QR, and API tracing you can own';
+        $defaultDescription = 'Open-source URL shortener and QR platform. Shorten anonymously, claim it into a workspace, or self-host forever. Free & Pro on Azshrtr Cloud.';
         $pageTitle = trim($__env->yieldContent('title', $defaultTitle));
         $pageDescription = trim($__env->yieldContent('meta_description', $defaultDescription));
         $canonical = trim($__env->yieldContent('canonical', url()->current()));
@@ -24,12 +30,13 @@
         $ogDescription = trim($__env->yieldContent('og_description', $pageDescription));
         $ogImage = trim($__env->yieldContent('og_image', asset(ltrim((string) config('marketing.og_image'), '/'))));
         $twitterImage = trim($__env->yieldContent('twitter_image', asset(ltrim((string) config('marketing.twitter_image', config('marketing.og_image')), '/'))));
-        $ogImageAlt = trim($__env->yieldContent('og_image_alt', 'azshrtr — short links, claim or expire'));
+        $ogImageAlt = trim($__env->yieldContent('og_image_alt', 'Azshrtr — short links, QR codes, and API usage tracing'));
     @endphp
 
     <title>{{ $pageTitle }}</title>
     <meta name="description" content="{{ $pageDescription }}">
     <link rel="canonical" href="{{ $canonical }}">
+    <link rel="alternate" type="application/xml" title="Sitemap" href="{{ route('sitemap') }}">
 
     @if (filled(config('marketing.google_site_verification')))
         <meta name="google-site-verification" content="{{ config('marketing.google_site_verification') }}">
@@ -56,12 +63,12 @@
     <meta name="twitter:image" content="{{ $twitterImage }}">
     <meta name="twitter:image:alt" content="{{ $ogImageAlt }}">
 
-    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
-    <link rel="icon" href="{{ asset('favicon.svg') }}?v=2" type="image/svg+xml">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon.png') }}?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=3" sizes="any">
+    <link rel="icon" href="{{ asset('favicon.svg') }}?v=3" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon.png') }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=3">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}?v=2">
-    <meta name="msapplication-TileColor" content="#0B6E6E">
+    <meta name="msapplication-TileColor" content="#0F766E">
 
     @if (filled(config('marketing.gtm_id')))
         <script>
@@ -84,93 +91,149 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="mkt-home-body mkt-home-canvas min-h-screen">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-teal focus:px-3 focus:py-2 focus:text-paper-elevated">
+<body class="@yield('body_class') flex min-h-screen flex-col bg-paper text-ink antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
         Skip to content
     </a>
 
-    <header class="{{ $isHome ? 'absolute inset-x-0 top-0 z-30' : 'relative z-20 border-b border-white/10' }}">
-        <div class="mkt-shell flex items-center justify-between gap-4 py-4 sm:py-5">
-            <a href="{{ route('home') }}" class="group inline-flex items-center gap-2.5" aria-label="azshrtr home">
-                <img
-                    src="{{ asset('images/mark.svg') }}?v=2"
-                    alt=""
-                    width="28"
-                    height="28"
-                    class="h-7 w-7 brightness-0 invert"
-                >
-                @unless ($isHome)
-                    <span class="font-display text-[1.35rem] font-semibold tracking-tight text-paper-elevated transition-colors group-hover:text-mint">azshrtr</span>
-                @endunless
+    <header class="sticky top-0 z-40 border-b border-mist/80 bg-paper/80 backdrop-blur-md">
+        <div class="mkt-shell flex items-center justify-between gap-4 py-3 sm:py-3.5">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 text-ink" aria-label="azshrtr home">
+                <img src="{{ asset('images/mark.svg') }}?v=3" alt="azshrtr" class="size-7" width="32" height="32">
+                <span class="font-display text-lg font-bold tracking-tight">azshrtr</span>
             </a>
 
-            <nav class="hidden items-center gap-0.5 md:flex" aria-label="Primary">
-                <a href="{{ route('pricing') }}" class="mkt-nav-link">Pricing</a>
-                <a href="{{ route('docs.index') }}" class="mkt-nav-link">Docs</a>
-                <a href="{{ route('console') }}" class="mkt-nav-link">Console</a>
-                <a href="{{ config('marketing.sponsor') }}" class="mkt-nav-link" rel="noopener noreferrer" target="_blank">Sponsor</a>
-                <a href="{{ route('console', ['any' => 'login']) }}" class="mkt-nav-cta ml-2">Sign in</a>
+            <nav class="hidden items-center gap-8 text-[0.9rem] text-ink-soft/70 md:flex" aria-label="Primary">
+                <a href="{{ route('home') }}#features" class="transition-colors hover:text-ink">Features</a>
+                <a href="{{ route('home') }}#api" class="transition-colors hover:text-ink">API</a>
+                <a href="{{ route('home') }}#deploy" class="transition-colors hover:text-ink">Deploy</a>
+                <a href="{{ route('console', ['any' => 'demo']) }}" class="transition-colors hover:text-ink">Live demo</a>
+                <a href="{{ route('docs.index') }}" class="transition-colors hover:text-ink">Docs</a>
+                <a href="{{ route('scramble.docs.ui') }}" class="transition-colors hover:text-ink">API docs</a>
+                <a href="{{ route('pricing') }}" class="transition-colors hover:text-ink">Pricing</a>
             </nav>
 
-            <button
-                type="button"
-                class="mkt-nav-link md:hidden"
-                data-nav-toggle
-                aria-expanded="false"
-                aria-controls="mobile-nav"
-            >
-                Menu
-            </button>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button
+                    type="button"
+                    id="mkt-theme-toggle"
+                    class="inline-flex size-9 items-center justify-center rounded-lg text-ink-soft/60 transition-colors hover:bg-fog hover:text-ink"
+                    aria-label="Toggle dark mode"
+                    title="Toggle dark mode"
+                >
+                    <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+                    </svg>
+                    <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                    </svg>
+                </button>
+                <a
+                    href="{{ config('marketing.github') }}"
+                    class="hidden text-ink-soft/55 transition-colors hover:text-ink sm:inline-flex"
+                    aria-label="azshrtr on GitHub"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.03-.02-2.02-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.89-.01 3.28 0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0Z"/>
+                    </svg>
+                </a>
+                <a href="{{ route('console', ['any' => 'login']) }}" class="hidden text-sm text-ink-soft/70 transition-colors hover:text-ink sm:inline">
+                    Sign in
+                </a>
+                <a href="{{ route('console', ['any' => 'register']) }}" class="inline-flex items-center rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:opacity-90">
+                    Get started
+                </a>
+                <button
+                    type="button"
+                    id="mobile-nav-toggle"
+                    class="inline-flex size-11 items-center justify-center text-ink md:hidden"
+                    aria-expanded="false"
+                    aria-controls="mobile-nav"
+                    aria-label="Open menu"
+                >
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
         </div>
 
-        <div id="mobile-nav" class="mkt-shell hidden border-t border-paper-elevated/20 bg-teal-deep/95 py-3 backdrop-blur md:hidden" data-nav-panel data-open="false">
-            <nav class="flex flex-col gap-0.5" aria-label="Mobile">
-                <a href="{{ route('pricing') }}" class="mkt-nav-link justify-start">Pricing</a>
-                <a href="{{ route('docs.index') }}" class="mkt-nav-link justify-start">Docs</a>
-                <a href="{{ route('console') }}" class="mkt-nav-link justify-start">Console</a>
-                <a href="{{ config('marketing.sponsor') }}" class="mkt-nav-link justify-start" rel="noopener noreferrer" target="_blank">Sponsor</a>
-                <a href="{{ route('console', ['any' => 'login']) }}" class="mkt-nav-cta mt-2">Sign in</a>
+        <div id="mobile-nav" class="hidden border-t border-mist bg-paper md:hidden" hidden>
+            <nav class="mkt-shell flex flex-col gap-0.5 py-3" aria-label="Mobile">
+                <a href="{{ route('home') }}#features" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Features</a>
+                <a href="{{ route('home') }}#api" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">API</a>
+                <a href="{{ route('home') }}#deploy" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Deploy</a>
+                <a href="{{ route('console', ['any' => 'demo']) }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Live demo</a>
+                <a href="{{ route('docs.index') }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Docs</a>
+                <a href="{{ route('scramble.docs.ui') }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">API docs</a>
+                <a href="{{ route('pricing') }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Pricing</a>
+                <a href="{{ route('console', ['any' => 'login']) }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Sign in</a>
             </nav>
         </div>
     </header>
 
-    <main id="main">
+    <main id="main" class="flex-1">
         @yield('content')
     </main>
 
-    <footer class="mkt-footer-dark">
-        <div class="mkt-shell flex flex-col gap-10 py-12 sm:py-14 md:flex-row md:items-end md:justify-between">
-            <div class="max-w-sm">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-2">
-                    <img src="{{ asset('images/mark.svg') }}?v=2" alt="" width="22" height="22" class="h-5.5 w-5.5 brightness-0 invert">
-                    <span class="font-display text-lg font-semibold tracking-tight">azshrtr</span>
+    <footer class="border-t border-mist bg-paper-elevated">
+        <div class="mkt-shell grid gap-12 py-14 md:grid-cols-[1.6fr_1fr_1fr] md:gap-12 lg:py-16">
+            <div>
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 text-ink">
+                    <img src="{{ asset('images/mark.svg') }}?v=3" alt="azshrtr" class="size-8" width="32" height="32">
+                    <span class="font-display text-lg font-bold tracking-tight">azshrtr</span>
                 </a>
-                <p class="mt-4 text-sm leading-relaxed">
-                    Open-source URL shortener and QR platform. Self-host or use Azshrtr Cloud.
+                <p class="mt-5 max-w-sm text-sm leading-relaxed text-ink-soft/65">
+                    Open-source short links, QR codes, and request-level API usage tracing. Self-host under MIT or run Azshrtr Cloud.
                 </p>
             </div>
 
-            <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Footer">
-                <a href="{{ route('pricing') }}">Pricing</a>
-                <a href="{{ route('docs.index') }}">Docs</a>
-                <a href="{{ route('console') }}">Console</a>
-                <a href="{{ route('privacy') }}">Privacy</a>
-                <a href="{{ route('terms') }}">Terms</a>
-                <a href="{{ config('marketing.github') }}" rel="noopener noreferrer" target="_blank">GitHub</a>
-            </nav>
+            <div>
+                <p class="text-sm font-semibold text-ink">Product</p>
+                <ul class="mt-4 space-y-2.5 text-sm text-ink-soft/70">
+                    <li><a href="{{ route('home') }}#features" class="transition-colors hover:text-ink">Features</a></li>
+                    <li><a href="{{ route('pricing') }}" class="transition-colors hover:text-ink">Pricing</a></li>
+                    <li><a href="{{ route('console', ['any' => 'demo']) }}" class="transition-colors hover:text-ink">Live demo</a></li>
+                    <li><a href="{{ route('console') }}" class="transition-colors hover:text-ink">Console</a></li>
+                    <li><a href="{{ config('marketing.sponsor') }}" class="transition-colors hover:text-ink" rel="noopener noreferrer" target="_blank">Sponsor</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="text-sm font-semibold text-ink">Developers</p>
+                <ul class="mt-4 space-y-2.5 text-sm text-ink-soft/70">
+                    <li><a href="{{ route('docs.index') }}" class="transition-colors hover:text-ink">Documentation</a></li>
+                    <li><a href="{{ route('scramble.docs.ui') }}" class="transition-colors hover:text-ink">API reference</a></li>
+                    <li><a href="{{ config('marketing.github') }}" class="transition-colors hover:text-ink" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+                    <li><a href="{{ route('sitemap') }}" class="transition-colors hover:text-ink">Sitemap</a></li>
+                </ul>
+            </div>
         </div>
 
-        <div class="border-t">
-            <div class="mkt-shell flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-xs">
-                    &copy; {{ date('Y') }}
-                    <a
-                        href="{{ config('marketing.organization_url') }}"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                    >{{ config('marketing.organization') }}</a>
-                    · MIT
-                </p>
+        <div class="border-t border-mist">
+            <div class="mkt-shell flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+                    <p class="text-xs text-ink-soft/50">
+                        &copy; {{ date('Y') }}
+                        <a
+                            href="{{ config('marketing.organization_url') }}"
+                            class="transition-colors hover:text-ink"
+                            rel="noopener noreferrer"
+                            target="_blank"
+                        >{{ config('marketing.organization') }}</a>.
+                        MIT licensed.
+                    </p>
+                    <nav class="flex items-center gap-3 text-xs text-ink-soft/55" aria-label="Legal">
+                        <a href="{{ route('privacy') }}" class="transition-colors hover:text-ink">Privacy</a>
+                        <span class="text-ink-soft/30" aria-hidden="true">·</span>
+                        <a href="{{ route('terms') }}" class="transition-colors hover:text-ink">Terms</a>
+                        <span class="text-ink-soft/30" aria-hidden="true">·</span>
+                        <a href="{{ route('cookies') }}" class="transition-colors hover:text-ink">Cookies</a>
+                    </nav>
+                </div>
                 <div class="flex items-center gap-1" aria-label="Social">
                     <a href="{{ config('marketing.github') }}" class="mkt-social" aria-label="azshrtr on GitHub" rel="noopener noreferrer" target="_blank">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true">
@@ -191,5 +254,7 @@
             </div>
         </div>
     </footer>
+
+    @stack('scripts')
 </body>
 </html>

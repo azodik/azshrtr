@@ -2,6 +2,7 @@ import { KeyRound } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { SelectableCard } from '@/components/cards/SelectableCard';
 import { EmptyState } from '@/components/EmptyState';
 import { ListControls } from '@/components/ListControls';
 import { ListSkeleton } from '@/components/ListSkeleton';
@@ -12,8 +13,10 @@ import { SelectAllHeader, SelectableListRow } from '@/components/SelectableListR
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ViewModeToggle } from '@/components/ViewModeToggle';
 import { useListState } from '@/hooks/useListState';
 import { useSelection } from '@/hooks/useSelection';
+import { useViewMode } from '@/hooks/useViewMode';
 import { useI18n } from '@/i18n/useI18n';
 import { ApiError, apiDelete, apiGet, apiPost } from '@/lib/api';
 import { downloadFromApi } from '@/lib/download';
@@ -59,6 +62,7 @@ export function ApiKeysPage() {
         [canManage, keys],
     );
     const selection = useSelection(rowIds);
+    const [viewMode, setViewMode] = useViewMode('api-keys');
 
     useEffect(() => {
         if (!orgId) return;
@@ -254,6 +258,7 @@ export function ApiKeysPage() {
                         onApply={list.applyFilters}
                         onClear={list.clearFilters}
                         searchPlaceholder={t('console.api_keys.search_placeholder')}
+                        trailing={<ViewModeToggle mode={viewMode} onChange={setViewMode} />}
                         sortOptions={[
                             { value: 'created_at', label: t('common.sort.created_at') },
                             { value: 'name', label: t('common.sort.name') },
@@ -285,7 +290,53 @@ export function ApiKeysPage() {
                         />
                     ) : null}
 
-                    {!loading && hasRows ? (
+                    {!loading && hasRows && viewMode === 'grid' ? (
+                        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {keys.map((k) => (
+                                <SelectableCard
+                                    key={k.id}
+                                    to={`/${orgId}/api-keys/${k.id}`}
+                                    withCheckbox={canManage}
+                                    selected={selection.isSelected(k.id)}
+                                    onToggleSelect={() => selection.toggle(k.id)}
+                                    title={k.name}
+                                    subtitle={`${k.prefix}…${k.last_four}`}
+                                    meta={
+                                        <>
+                                            <span>
+                                                {t('common.detail.created')}{' '}
+                                                {formatWhen(k.created_at)}
+                                            </span>
+                                            {k.revoked_at ? (
+                                                <span className="text-danger">
+                                                    {t('console.api_keys.revoked')}
+                                                </span>
+                                            ) : null}
+                                        </>
+                                    }
+                                    actions={[
+                                        {
+                                            key: 'view',
+                                            label: t('common.view'),
+                                            to: `/${orgId}/api-keys/${k.id}`,
+                                        },
+                                        ...(canManage && !k.revoked_at
+                                            ? [
+                                                  {
+                                                      key: 'revoke',
+                                                      label: t('console.api_keys.revoke'),
+                                                      destructive: true,
+                                                      onSelect: () => setRevokeIds([k.id]),
+                                                  },
+                                              ]
+                                            : []),
+                                    ]}
+                                />
+                            ))}
+                        </div>
+                    ) : null}
+
+                    {!loading && hasRows && viewMode === 'list' ? (
                         <>
                             <div className="overflow-hidden console-panel">
                                 {canManage ? (

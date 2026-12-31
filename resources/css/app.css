@@ -1,29 +1,115 @@
 @import 'tailwindcss';
 
+@font-face {
+    font-family: 'Clash Display';
+    src: url('/fonts/azodik/clash-display-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Clash Display';
+    src: url('/fonts/azodik/clash-display-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Clash Display';
+    src: url('/fonts/azodik/clash-display-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/azodik/figtree-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/azodik/figtree-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/azodik/figtree-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Fira Code';
+    src: url('/fonts/azodik/fira-code-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Fira Code';
+    src: url('/fonts/azodik/fira-code-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Noto Sans Devanagari';
+    src: url('/fonts/azodik/noto-sans-devanagari-400.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 @source '../js/**/*.{js,ts,tsx}';
 
 @theme {
-    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Figtree', 'Noto Sans Devanagari', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Clash Display', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-    --color-ink: #121816;
-    --color-ink-soft: #3a4a45;
-    --color-paper: #e8f3f1;
-    --color-paper-elevated: #f7fcfb;
-    --color-mist: #a8c9c5;
-    --color-fog: #d0e8e5;
-    --color-teal: #0b6e6e;
-    --color-teal-deep: #085454;
-    --color-teal-bright: #0f8a8a;
-    --color-mint: #8fd4ce;
-    --color-danger: #b42318;
-    --color-success: #067647;
+    --color-ink: #0f172a;
+    --color-ink-soft: #64748b;
+    --color-paper: #f8fafc;
+    --color-paper-elevated: #ffffff;
+    --color-mist: #e2e8f0;
+    --color-fog: #f1f5f9;
+    --color-primary: #0f766e;
+    --color-primary-foreground: #ffffff;
+    --color-teal: #0d9488;
+    --color-teal-deep: #0f766e;
+    --color-teal-bright: #14b8a6;
+    --color-brand-deep: #0f766e;
+    --color-brand: #0d9488;
+    --color-brand-bright: #14b8a6;
+    --color-sand: #94a3b8;
+    --color-danger: #ef4444;
+    --color-success: #16a34a;
+
+    --shadow-card:
+        inset 0 1px 0 rgb(255 255 255 / 0.7),
+        0 1px 2px rgb(0 0 0 / 0.04),
+        0 1px 3px rgb(0 0 0 / 0.04);
+    --shadow-pop: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.12);
+    --shadow-overlay: 0 8px 24px -6px rgb(0 0 0 / 0.16), 0 24px 64px -16px rgb(0 0 0 / 0.2);
 
     --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-    --radius-control: 0.5rem;
 }
 
 @layer base {
@@ -33,27 +119,40 @@
 
     body {
         @apply bg-paper text-ink font-sans antialiased;
+        text-rendering: optimizeLegibility;
     }
 
     ::selection {
-        background: color-mix(in oklab, var(--color-teal) 28%, transparent);
+        background: color-mix(in oklab, var(--color-teal) 26%, transparent);
     }
 
     html.dark {
-        --color-ink: #edf4f2;
-        --color-ink-soft: #c2d4cf;
-        --color-paper: #0c1413;
-        --color-paper-elevated: #13201e;
-        --color-mist: #2a3d3a;
-        --color-fog: #1a2927;
-        --color-teal: #2ab5b5;
-        --color-teal-deep: #1d8f8f;
-        --color-teal-bright: #3dcece;
-        --color-mint: #5ebfb6;
-        --color-danger: #f97066;
-        --color-success: #47cd89;
+        --color-ink: #fafafa;
+        --color-ink-soft: #a1a1aa;
+        --color-paper: #09090b;
+        --color-paper-elevated: #121214;
+        --color-mist: #27272a;
+        --color-fog: #1c1c1f;
+        --color-primary: #14b8a6;
+        --color-primary-foreground: #ffffff;
+        --color-teal: #2dd4bf;
+        --color-teal-deep: #5eead4;
+        --color-teal-bright: #5eead4;
+        --color-brand-deep: #0f766e;
+        --color-brand: #14b8a6;
+        --color-brand-bright: #2dd4bf;
+        --color-sand: #a1a1aa;
+        --color-danger: #f87171;
+        --color-success: #34d399;
+
+        --shadow-card:
+            inset 0 1px 0 rgb(255 255 255 / 0.03),
+            0 1px 2px rgb(0 0 0 / 0.35);
+        --shadow-pop: 0 6px 18px -4px rgb(0 0 0 / 0.45), 0 16px 40px -12px rgb(0 0 0 / 0.5);
+        --shadow-overlay: 0 8px 24px -6px rgb(0 0 0 / 0.5), 0 24px 64px -16px rgb(0 0 0 / 0.6);
         color-scheme: dark;
     }
+
 }
 
 @layer components {
@@ -61,624 +160,1477 @@
         @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
     }
 
-    .mkt-btn-primary {
-        @apply inline-flex items-center justify-center rounded-[var(--radius-control)] bg-teal px-5 py-3 text-sm font-semibold tracking-wide text-paper-elevated transition-[background-color,transform] duration-200 hover:bg-teal-bright active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    .mkt-kicker {
+        @apply font-sans text-sm font-medium tracking-wide text-teal;
     }
 
-    /* Marketing home — one continuous dark canvas, hero → footer */
-    .mkt-home-body {
-        background-color: #0c1413;
+    .mkt-title {
+        @apply font-display text-3xl font-bold tracking-tight text-ink text-balance sm:text-4xl lg:text-[2.65rem];
     }
 
-    .mkt-home-canvas {
-        background: linear-gradient(168deg, #043434 0%, #0b6e6e 32%, #0a4341 56%, #082726 80%, #0c1413 100%);
-        color: #f7fcfb;
-    }
-
-    .mkt-home-canvas .mkt-label {
-        color: #8fd4ce;
-    }
-
-    .mkt-nav-link {
-        @apply inline-flex items-center justify-center rounded-[var(--radius-control)] px-3.5 py-2 text-sm font-medium transition-colors;
-        color: rgba(247, 252, 251, 0.85);
-    }
-
-    .mkt-nav-link:hover {
-        background-color: rgba(247, 252, 251, 0.1);
-        color: #f7fcfb;
-    }
-
-    .mkt-nav-cta {
-        @apply inline-flex items-center justify-center rounded-[var(--radius-control)] px-4 py-2 text-sm font-semibold transition-colors;
-        background-color: #f7fcfb;
-        color: #085454;
-    }
-
-    .mkt-nav-cta:hover {
-        background-color: #d0e8e5;
-    }
-
-    .mkt-side-link {
-        @apply flex items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium transition-colors;
-        color: rgba(247, 252, 251, 0.62);
-    }
-
-    .mkt-side-link:hover {
-        background-color: rgba(247, 252, 251, 0.08);
-        color: #f7fcfb;
-    }
-
-    .mkt-side-link.is-active {
-        background-color: rgba(143, 212, 206, 0.14);
-        color: #8fd4ce;
-    }
-
-    .mkt-compare {
-        @apply w-full min-w-full text-left text-sm;
-    }
-
-    .mkt-compare thead th {
-        @apply border-b px-4 py-3 font-semibold;
-        border-color: rgba(247, 252, 251, 0.14);
-        color: #f7fcfb;
-    }
-
-    .mkt-compare tbody td {
-        @apply border-b px-4 py-3;
-        border-color: rgba(247, 252, 251, 0.08);
-        color: rgba(247, 252, 251, 0.62);
-    }
-
-    .mkt-compare tbody tr:last-child td {
-        @apply border-b-0;
-    }
-
-    .mkt-compare tbody td.font-medium,
-    .mkt-compare tbody td.pl-0.font-medium {
-        color: #f7fcfb;
-    }
-
-    .mkt-d-title {
-        @apply font-display font-semibold tracking-tight text-balance;
-        color: #f7fcfb;
-        font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-        line-height: 1.25;
-        overflow: visible;
-    }
-
-    .mkt-d-lead {
-        @apply max-w-xl text-base leading-relaxed sm:text-lg;
-        color: rgba(247, 252, 251, 0.68);
-    }
-
-    .mkt-d-body {
-        @apply text-sm leading-relaxed;
-        color: rgba(247, 252, 251, 0.62);
-    }
-
-    .mkt-d-num {
-        @apply font-display font-bold;
-        color: #8fd4ce;
-        font-size: clamp(2.5rem, 5vw, 3.75rem);
-        line-height: 1;
-        letter-spacing: -0.02em;
-    }
-
-    .mkt-d-h3 {
-        @apply font-display text-lg font-semibold tracking-tight;
-        color: #f7fcfb;
-    }
-
-    .mkt-d-link {
-        @apply inline-flex font-medium underline-offset-4 transition-colors;
-        color: #8fd4ce;
-    }
-
-    .mkt-d-link:hover {
-        color: #c9efe9;
-        text-decoration: underline;
-    }
-
-    .mkt-d-rule {
-        border-color: rgba(247, 252, 251, 0.1);
-    }
-
-    /* Marketing home — hero */
-    .mkt-hero {
-        min-height: 100svh;
-    }
-
-    .mkt-hero-grid {
-        background-image:
-            linear-gradient(rgba(247, 252, 251, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(247, 252, 251, 0.05) 1px, transparent 1px);
-        background-size: 76px 76px;
-        mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
-        -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
-    }
-
-    .mkt-hero-glow {
-        background-image:
-            radial-gradient(circle at 16% 18%, rgba(247, 252, 251, 0.16), transparent 44%),
-            radial-gradient(circle at 92% 86%, rgba(4, 40, 40, 0.5), transparent 52%);
-    }
-
-    .mkt-hero-inner {
-        display: flex;
-        min-height: 100svh;
-        flex-direction: column;
-    }
-
-    .mkt-hero-main {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-        justify-content: center;
-        gap: 1.75rem;
-        padding-top: 6.5rem;
-        padding-bottom: 3rem;
-    }
-
-    @media (min-width: 640px) {
-        .mkt-hero-main {
-            gap: 2.25rem;
-            padding-top: 7rem;
-        }
-    }
-
-    .mkt-hero-eyebrow {
-        @apply font-display text-xs font-semibold tracking-[0.22em] uppercase;
-        color: rgba(247, 252, 251, 0.72);
-    }
-
-    .mkt-hero-eyebrow .sep {
-        color: rgba(143, 212, 206, 0.9);
-    }
-
-    .mkt-hero-brand {
-        @apply font-display font-bold;
-        color: #f7fcfb;
-        font-size: clamp(3.75rem, 12.5vw, 9.5rem);
-        line-height: 0.9;
-        letter-spacing: -0.035em;
-    }
-
-    .mkt-hero-brand .dot {
-        color: #8fd4ce;
-    }
-
-    .mkt-hero-title {
-        @apply font-display font-semibold tracking-tight text-balance;
-        color: #f7fcfb;
-        font-size: clamp(1.55rem, 3.4vw, 2.4rem);
-        line-height: 1.18;
-    }
-
-    .mkt-hero-lead {
-        @apply max-w-xl text-base leading-relaxed sm:text-lg;
-        color: rgba(247, 252, 251, 0.85);
-    }
-
-    .mkt-cmdbar {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375rem;
-        border-radius: calc(var(--radius-control) + 0.25rem);
-        background-color: #f7fcfb;
-        padding: 0.375rem;
-    }
-
-    @media (min-width: 640px) {
-        .mkt-cmdbar {
-            flex-direction: row;
-            align-items: stretch;
-        }
-    }
-
-    .mkt-cmdbar-input {
-        @apply w-full min-w-0 flex-1 border-0 bg-transparent px-4 py-3.5 text-base outline-none;
-        color: #121816;
-    }
-
-    .mkt-cmdbar-input::placeholder {
-        color: rgba(58, 74, 69, 0.42);
-    }
-
-    .mkt-cmdbar-input:focus {
-        outline: none;
-    }
-
-    .mkt-cmdbar:focus-within {
-        box-shadow: 0 0 0 2px rgba(247, 252, 251, 0.85);
-    }
-
-    .mkt-cmdbar-submit {
-        @apply inline-flex shrink-0 items-center justify-center px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors;
-        border-radius: var(--radius-control);
-        background-color: #121816;
-        color: #f7fcfb;
-    }
-
-    .mkt-cmdbar-submit:hover {
-        background-color: #043434;
-    }
-
-    .mkt-hero-note {
-        @apply text-sm;
-        color: rgba(247, 252, 251, 0.82);
-    }
-
-    .mkt-hero-note a {
-        @apply font-semibold underline underline-offset-4;
-        color: #f7fcfb;
-        text-decoration-color: rgba(247, 252, 251, 0.45);
-    }
-
-    .mkt-hero-note a:hover {
-        text-decoration-color: #f7fcfb;
-    }
-
-    .mkt-hero-demo {
-        @apply font-display font-semibold tracking-tight;
-        color: rgba(247, 252, 251, 0.9);
-        font-size: clamp(1.125rem, 2vw, 1.35rem);
-    }
-
-    .mkt-hero-strip {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem 1.5rem;
-        border-top: 1px solid rgba(247, 252, 251, 0.22);
-        padding-top: 1.25rem;
-        padding-bottom: 1.75rem;
-    }
-
-    @media (min-width: 768px) {
-        .mkt-hero-strip {
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-    }
-
-    .mkt-hero-strip-item {
-        @apply font-display text-xs font-semibold tracking-[0.14em] uppercase;
-        color: rgba(247, 252, 251, 0.78);
-    }
-
-    .mkt-hero-strip-item span {
-        color: #8fd4ce;
-    }
-
-    /* Marketing home — sections */
-    .mkt-label {
-        @apply font-display text-xs font-semibold tracking-[0.22em] text-teal uppercase;
-        display: flex;
-        align-items: center;
-        gap: 0.625rem;
-    }
-
-    .mkt-label::before {
-        content: '';
-        display: inline-block;
-        width: 0.5rem;
-        height: 0.5rem;
-        background-color: currentColor;
-        flex-shrink: 0;
-    }
-
-    .mkt-qr-box {
-        aspect-ratio: 1;
-        width: 100%;
-    }
-
-    .mkt-qr-box svg {
-        display: block;
-        width: 100%;
-        height: 100%;
-    }
-
-    .mkt-step-num {
-        @apply font-display font-bold text-teal;
-        font-size: clamp(2.5rem, 5vw, 3.75rem);
-        line-height: 1;
-        letter-spacing: -0.02em;
-    }
-
-    .mkt-linkcard {
-        border: 1px solid rgba(247, 252, 251, 0.13);
-        background-color: rgba(247, 252, 251, 0.045);
-        border-radius: calc(var(--radius-control) + 0.25rem);
-    }
-
-    .mkt-d-feature {
-        display: flex;
-        align-items: baseline;
-        gap: 0.625rem;
-    }
-
-    .mkt-d-feature::before {
-        content: '';
-        display: inline-block;
-        width: 0.375rem;
-        height: 0.375rem;
-        background-color: #8fd4ce;
-        flex-shrink: 0;
-        transform: translateY(-1px);
-    }
-
-    .mkt-d-price {
-        @apply font-display font-semibold tracking-tight;
-        color: #f7fcfb;
-        font-size: clamp(2rem, 3.5vw, 2.75rem);
-        line-height: 1.2;
-        overflow: visible;
-    }
-
-    .mkt-d-price .amount {
-        display: inline;
-    }
-
-    .mkt-d-price .per {
-        display: inline;
-        margin-left: 0.2em;
-        font-size: 0.4em;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        vertical-align: 0.35em;
-        color: rgba(247, 252, 251, 0.55);
-    }
-
-    .mkt-ink-band {
-        background-color: #121816;
-        color: #f7fcfb;
-    }
-
-    .mkt-terminal {
-        border: 1px solid rgba(247, 252, 251, 0.14);
-        border-radius: calc(var(--radius-control) + 0.25rem);
-        background-color: #0a100f;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        overflow-x: auto;
-        font-size: 0.8125rem;
-    }
-
-    @media (min-width: 640px) {
-        .mkt-terminal {
-            font-size: 0.875rem;
-        }
-    }
-
-    .mkt-terminal p {
-        white-space: nowrap;
-    }
-
-    .mkt-terminal .prompt {
-        color: #5ebfb6;
-    }
-
-    .mkt-btn-light {
-        @apply inline-flex items-center justify-center rounded-[var(--radius-control)] px-5 py-3 text-sm font-semibold tracking-wide transition-colors;
-        background-color: #f7fcfb;
-        color: #085454;
-    }
-
-    .mkt-btn-light:hover {
-        background-color: #d0e8e5;
-    }
-
-    .mkt-btn-outline-light {
-        @apply inline-flex items-center justify-center rounded-[var(--radius-control)] px-5 py-3 text-sm font-semibold tracking-wide transition-colors;
-        border: 1px solid rgba(247, 252, 251, 0.35);
-        color: #f7fcfb;
-    }
-
-    .mkt-btn-outline-light:hover {
-        background-color: rgba(247, 252, 251, 0.08);
-    }
-
-    .mkt-btn-ghost {
-        @apply inline-flex items-center justify-center rounded-[var(--radius-control)] px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-fog hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/40;
+    .mkt-lede {
+        @apply mt-4 max-w-xl text-base leading-relaxed text-ink-soft/75 sm:text-lg;
     }
 
     .mkt-link {
         @apply font-medium text-teal underline-offset-4 transition-colors hover:text-teal-deep hover:underline;
     }
 
-    .mkt-input {
-        @apply w-full min-w-0 rounded-[var(--radius-control)] border border-mist bg-paper-elevated px-4 py-3.5 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-soft/40 focus:border-teal focus:ring-2 focus:ring-teal/25;
+    .mkt-btn-primary {
+        @apply inline-flex items-center justify-center rounded-xl bg-teal px-5 py-3 text-sm font-semibold text-paper shadow-card transition-[background-color,transform,box-shadow] duration-200 hover:bg-teal-bright hover:shadow-pop active:translate-y-px;
     }
 
-    .az-atmosphere {
+    .mkt-btn-secondary {
+        @apply inline-flex items-center justify-center rounded-xl border border-mist bg-paper-elevated px-5 py-3 text-sm font-semibold text-ink shadow-card transition-[background-color,border-color,transform,box-shadow] duration-200 hover:border-ink/25 hover:bg-fog hover:shadow-pop active:translate-y-px;
+    }
+
+    .mkt-btn-on-dark {
+        @apply inline-flex items-center justify-center rounded-xl border border-paper/30 bg-transparent px-5 py-3 text-sm font-semibold text-paper transition-colors hover:bg-paper/10;
+    }
+
+    .mkt-btn-dark {
+        @apply inline-flex items-center justify-center rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-paper transition-[background-color,transform] duration-200 hover:bg-ink-soft active:translate-y-px;
+    }
+
+    .mkt-surface {
         background-color: var(--color-paper);
         background-image:
-            radial-gradient(ellipse 90% 60% at 8% -8%, color-mix(in oklab, var(--color-mint) 42%, transparent), transparent 58%),
-            radial-gradient(ellipse 70% 50% at 96% 4%, color-mix(in oklab, var(--color-teal) 18%, transparent), transparent 52%),
-            linear-gradient(165deg, var(--color-paper) 0%, var(--color-paper-elevated) 42%, color-mix(in oklab, var(--color-fog) 70%, var(--color-paper)) 100%);
-        background-attachment: fixed;
+            radial-gradient(ellipse 90% 55% at 12% -10%, color-mix(in oklab, var(--color-teal) 7%, transparent), transparent 55%),
+            linear-gradient(180deg, color-mix(in oklab, var(--color-fog) 55%, transparent), transparent 28%);
     }
 
-    .az-atmosphere::before {
-        content: '';
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        opacity: 0.035;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        background-repeat: repeat;
-        background-size: 180px 180px;
+    .mkt-hero-plane {
+        background-color: var(--color-paper);
+        background-image:
+            radial-gradient(ellipse 70% 55% at 8% 20%, color-mix(in oklab, var(--color-teal) 11%, transparent), transparent 60%),
+            radial-gradient(ellipse 50% 45% at 92% 78%, color-mix(in oklab, var(--color-sand) 12%, transparent), transparent 65%),
+            linear-gradient(165deg, var(--color-paper-elevated) 0%, var(--color-paper) 48%, var(--color-fog) 100%);
     }
 
-    .az-atmosphere > * {
-        position: relative;
-        z-index: 1;
-    }
-
-    .az-hero-plane {
-        background: linear-gradient(145deg, #064646 0%, #0b6e6e 46%, #1a9a8f 100%);
-    }
-
-    .az-hero-motion {
-        animation: az-rise 700ms var(--ease-out-quart) both;
-    }
-
-    .az-hero-motion-delay {
-        animation: az-rise 800ms var(--ease-out-quart) 100ms both;
-    }
-
-    .az-shortener-motion {
-        animation: az-rise 850ms var(--ease-out-quart) 180ms both;
-    }
-
-    .az-shell-motion {
-        animation: az-fade 500ms var(--ease-out-quart) both;
+    .mkt-hero-grid {
+        background-image:
+            linear-gradient(color-mix(in oklab, var(--color-mist) 55%, transparent) 1px, transparent 1px),
+            linear-gradient(90deg, color-mix(in oklab, var(--color-mist) 55%, transparent) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, black 20%, transparent 75%);
     }
 
     .mkt-social {
-        @apply inline-flex size-9 items-center justify-center text-ink-soft/50 transition-colors hover:text-ink;
+        @apply inline-flex size-9 items-center justify-center text-ink-soft/55 transition-colors hover:text-ink;
     }
 
-    .mkt-section-title {
-        @apply font-display font-semibold tracking-tight text-balance text-ink;
-        font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-        line-height: 1.12;
+    .mkt-frame {
+        @apply overflow-hidden rounded-2xl border border-mist bg-paper-elevated shadow-card;
     }
 
-    .mkt-section-lead {
-        @apply mt-3 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg;
+    .mkt-screen {
+        @apply overflow-hidden rounded-2xl border border-mist bg-ink/[0.03];
+        box-shadow:
+            0 0 0 1px color-mix(in oklab, var(--color-mist) 55%, transparent),
+            0 24px 48px -28px color-mix(in oklab, var(--color-ink) 18%, transparent);
     }
 
-    /* Console */
-    .console-shell {
-        @apply min-h-screen bg-paper text-ink;
+    .mkt-faq-icon {
+        @apply inline-flex size-7 items-center justify-center rounded-lg border border-mist bg-paper font-sans text-lg leading-none;
     }
 
-    .console-frame {
-        @apply mx-auto w-full max-w-6xl px-3 sm:px-6;
+    .legal-prose h2 {
+        @apply mt-8 font-display text-xl font-semibold tracking-tight text-ink first:mt-0;
     }
 
-    .console-shell main > section {
-        @apply max-w-full;
+    .legal-prose h3 {
+        @apply mt-5 text-base font-semibold text-ink;
     }
 
-    .console-shell .console-panel {
-        @apply max-w-full;
+    .legal-prose p,
+    .legal-prose li {
+        @apply mt-3 text-[0.95rem] leading-relaxed text-ink-soft/80;
     }
 
-    .console-nav-link {
-        @apply flex items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-fog hover:text-ink;
+    .legal-prose ul {
+        @apply my-3 list-disc pl-5;
     }
 
-    .console-nav-link[data-active='true'],
-    .console-nav-link.active,
-    .console-nav-link.is-active {
-        @apply bg-fog font-semibold text-teal-deep;
+    .legal-prose ol {
+        @apply my-3 list-decimal pl-5;
     }
 
-    .console-nav-link.is-active span {
-        opacity: 1;
+    .legal-prose li + li {
+        @apply mt-1.5;
     }
 
-    .console-panel {
-        @apply rounded-[var(--radius-control)] border border-mist/80 bg-paper-elevated;
+    .legal-prose a {
+        @apply font-medium text-teal underline-offset-4 hover:text-teal-deep hover:underline;
     }
 
-    /* react-day-picker themed to console tokens (keep default rdp class names for layout) */
-    .az-calendar.rdp-root,
-    .az-calendar {
-        --rdp-accent-color: var(--color-teal);
-        --rdp-accent-background-color: color-mix(in oklab, var(--color-teal) 22%, transparent);
-        --rdp-today-color: var(--color-teal);
-        --rdp-range_middle-background-color: color-mix(in oklab, var(--color-teal) 28%, transparent);
-        --rdp-range_middle-color: var(--color-ink);
-        --rdp-range_start-date-background-color: var(--color-teal);
-        --rdp-range_end-date-background-color: var(--color-teal);
-        /* Light text on teal — paper-elevated is dark in dark mode and was invisible */
-        --rdp-range_start-color: #f7fcfb;
-        --rdp-range_end-color: #f7fcfb;
-        --rdp-day-height: 2rem;
-        --rdp-day-width: 2rem;
-        --rdp-day_button-height: 2rem;
-        --rdp-day_button-width: 2rem;
-        --rdp-nav_button-height: 2rem;
-        --rdp-nav_button-width: 2rem;
-        --rdp-nav-height: 2.25rem;
-        --rdp-day_button-border-radius: 0.5rem;
-        --rdp-selected-border: 2px solid var(--color-teal);
-        --rdp-outside-opacity: 0.45;
+    .legal-prose strong {
+        @apply font-semibold text-ink;
+    }
+
+    /* Documentation */
+    body.docs-page > header,
+    body.docs-page > footer {
+        display: none !important;
+    }
+
+    body.docs-page {
+        background: var(--color-paper);
+    }
+
+    body.docs-page > main {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+    }
+
+    #docs-root {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .docs-header {
+        flex: none;
+        border-bottom: 1px solid var(--color-mist);
+        background: color-mix(in oklab, var(--color-paper) 92%, transparent);
+        backdrop-filter: blur(12px);
+    }
+
+    .docs-header-inner {
+        display: flex;
+        width: 100%;
+        max-width: 90rem;
+        min-height: 3.5rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 0 auto;
+        padding: 0.55rem 1.25rem;
+    }
+
+    .docs-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
         color: var(--color-ink);
-        background: var(--color-paper-elevated);
-        padding: 0.75rem;
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        text-decoration: none;
     }
 
-    .az-calendar .rdp-caption_label {
+    .docs-brand img {
+        width: 1.7rem;
+        height: 1.7rem;
+    }
+
+    .docs-brand-divider {
+        margin: 0 0.55rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 35%, transparent);
+    }
+
+    .docs-brand-section {
+        color: var(--color-ink-soft);
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .docs-brand-section:hover {
+        color: var(--color-ink);
+    }
+
+    .docs-header-nav {
+        display: none;
+        align-items: center;
+        gap: 0.1rem;
+        margin-left: 0.85rem;
+    }
+
+    .docs-header-nav a {
+        padding: 0.42rem 0.65rem;
+        border-radius: 0.5rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 80%, transparent);
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .docs-header-nav a:hover {
+        background: var(--color-fog);
+        color: var(--color-ink);
+    }
+
+    .docs-header-nav a.is-active {
+        background: color-mix(in oklab, var(--color-teal) 10%, transparent);
+        color: var(--color-teal);
+        font-weight: 600;
+    }
+
+    .docs-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .docs-version {
+        display: none;
+        margin-right: 0.25rem;
+        border: 1px solid var(--color-mist);
+        border-radius: 999px;
+        background: var(--color-fog);
+        padding: 0.18rem 0.55rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 70%, transparent);
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+    }
+
+    .docs-icon-button {
+        display: inline-flex;
+        width: 2.2rem;
+        height: 2.2rem;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 0.55rem;
+        background: transparent;
+        color: color-mix(in oklab, var(--color-ink-soft) 70%, transparent);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .docs-icon-button:hover {
+        background: var(--color-fog);
+        color: var(--color-ink);
+    }
+
+    .docs-theme-light {
+        display: block;
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    .docs-theme-dark {
+        display: none;
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    :root.dark .docs-theme-light {
+        display: none;
+    }
+
+    :root.dark .docs-theme-dark {
+        display: block;
+    }
+
+    .docs-console-link {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.2rem;
+        border-radius: 0.55rem;
+        background: var(--color-primary);
+        padding: 0.42rem 0.75rem;
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
+    }
+
+    .docs-console-link:hover {
+        opacity: 0.82;
+    }
+
+    .docs-body {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .docs-sidebar,
+    .docs-toc-rail {
+        display: none;
+    }
+
+    .docs-content-area {
+        min-width: 0;
+    }
+
+    .docs-content-wrap {
+        width: 100%;
+        max-width: 50rem;
+        margin: 0 auto;
+        padding: 1.35rem 1.25rem 2.5rem;
+    }
+
+    .docs-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 1.15rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 58%, transparent);
+        font-size: 0.76rem;
+    }
+
+    .docs-breadcrumb a {
+        color: color-mix(in oklab, var(--color-ink-soft) 75%, transparent);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .docs-breadcrumb a:hover {
+        color: var(--color-teal);
+    }
+
+    .docs-pagination-card {
+        display: block;
+        border: 1px solid var(--color-mist);
+        border-radius: 0.85rem;
+        background: var(--color-paper-elevated);
+        padding: 0.95rem 1rem;
+        text-decoration: none;
+        box-shadow: var(--shadow-card);
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .docs-pagination-card:hover {
+        border-color: color-mix(in oklab, var(--color-teal) 40%, var(--color-mist));
+        background: color-mix(in oklab, var(--color-fog) 55%, var(--color-paper-elevated));
+    }
+
+    .docs-pagination-label {
+        display: block;
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .docs-pagination-title {
+        display: block;
+        margin-top: 0.3rem;
+        color: var(--color-ink);
+        font-size: 0.86rem;
+        font-weight: 600;
+    }
+
+    .docs-pagination-card:hover .docs-pagination-title {
+        color: var(--color-teal);
+    }
+
+    .docs-sidebar-scroll {
+        display: flex;
+        height: 100%;
+        min-height: 0;
+        flex-direction: column;
+        gap: 0.85rem;
+        overflow: hidden;
+    }
+
+    .docs-nav {
+        display: flex;
+        min-height: 0;
+        flex: 1;
+        flex-direction: column;
+        gap: 1.05rem;
+        overflow: hidden;
+    }
+
+    .docs-nav-group-title {
+        margin: 0 0 0.3rem;
+        padding: 0 0.6rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 50%, transparent);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+    }
+
+    .docs-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.05rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .docs-nav-list li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .docs-nav-list a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-radius: 0.5rem;
+        padding: 0.36rem 0.6rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 82%, transparent);
+        font-size: 0.83rem;
+        line-height: 1.4;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .docs-nav-list a:hover {
+        background: var(--color-fog);
+        color: var(--color-ink);
+    }
+
+    .docs-nav-list a.is-active {
+        background: color-mix(in oklab, var(--color-teal) 10%, transparent);
+        color: var(--color-teal);
+        font-weight: 600;
+    }
+
+    .docs-nav-empty {
+        padding: 0 0.6rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 65%, transparent);
+        font-size: 0.8rem;
+    }
+
+    .docs-sidebar-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        border-top: 1px solid var(--color-mist);
+        padding-top: 0.8rem;
+    }
+
+    .docs-sidebar-footer a {
+        color: color-mix(in oklab, var(--color-ink-soft) 70%, transparent);
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .docs-sidebar-footer a:first-child {
+        color: var(--color-teal);
+    }
+
+    .docs-sidebar-footer a:hover {
+        color: var(--color-ink);
+    }
+
+    .docs-toc-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .docs-toc-label {
+        margin: 0;
+        color: color-mix(in oklab, var(--color-ink-soft) 50%, transparent);
+        font-size: 0.66rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+    }
+
+    .docs-toc-help {
+        border-top: 1px solid var(--color-mist);
+        padding-top: 0.85rem;
+    }
+
+    .docs-toc-help p {
+        margin: 0;
+        color: color-mix(in oklab, var(--color-ink-soft) 60%, transparent);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .docs-toc-help a {
+        display: inline-block;
+        margin-top: 0.35rem;
+        color: var(--color-teal);
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .docs-toc-help a:hover {
+        color: var(--color-teal-deep);
+    }
+
+    .docs-footer {
+        flex: none;
+        border-top: 1px solid var(--color-mist);
+        background: var(--color-paper-elevated);
+    }
+
+    .docs-footer-inner {
+        display: flex;
+        width: 100%;
+        max-width: 90rem;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem 1rem;
+        margin: 0 auto;
+        padding: 0.65rem 1.25rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 60%, transparent);
+        font-size: 0.7rem;
+    }
+
+    .docs-footer-inner p {
+        margin: 0;
+    }
+
+    .docs-footer-links {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .docs-footer-links a {
+        color: color-mix(in oklab, var(--color-ink-soft) 70%, transparent);
+        text-decoration: none;
+    }
+
+    .docs-footer-links a:hover {
+        color: var(--color-ink);
+    }
+
+    @media (min-width: 640px) {
+        .docs-version {
+            display: inline-flex;
+        }
+    }
+
+    @media (min-width: 900px) {
+        .docs-header-nav {
+            display: flex;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        body.docs-page {
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        body.docs-page > main {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .docs-body {
+            display: grid;
+            grid-template-columns: 16.5rem minmax(0, 1fr) 14rem;
+            width: 100%;
+            max-width: 90rem;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .docs-sidebar {
+            display: block;
+            min-height: 0;
+            overflow: hidden;
+            border-right: 1px solid var(--color-mist);
+            padding: 1rem 0.85rem;
+        }
+
+        .docs-content-area {
+            height: 100%;
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+        }
+
+        .docs-content-wrap {
+            padding: 2.15rem 2.5rem 3rem;
+        }
+
+        .docs-toc-rail {
+            display: block;
+            min-height: 0;
+            overflow: hidden;
+            border-left: 1px solid var(--color-mist);
+            padding: 2.15rem 1rem;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        .docs-body {
+            grid-template-columns: 17.5rem minmax(0, 1fr) 15rem;
+        }
+
+        .docs-content-wrap {
+            padding: 2.4rem 3.5rem 3.5rem;
+        }
+    }
+
+    .docs-prose {
+        color: var(--color-ink-soft);
+        font-size: 0.975rem;
+        line-height: 1.75;
+    }
+
+    .docs-prose > :first-child {
+        margin-top: 0;
+    }
+
+    .docs-prose h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 2.65rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        color: var(--color-ink);
+        margin: 0 0 0.9rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--color-mist);
+        text-wrap: balance;
+    }
+
+    .docs-prose h2 {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 650;
+        letter-spacing: -0.015em;
+        line-height: 1.3;
+        color: var(--color-ink);
+        margin: 2.4rem 0 0.75rem;
+        scroll-margin-top: 6rem;
+    }
+
+    .docs-prose h3 {
+        font-size: 1.08rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--color-ink);
+        margin: 1.7rem 0 0.55rem;
+        scroll-margin-top: 6rem;
+    }
+
+    .docs-prose p {
+        margin: 0.9rem 0;
+    }
+
+    .docs-prose .lead {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin: 0.9rem 0 1.6rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 82%, transparent);
+        max-width: 65ch;
+    }
+
+    .docs-prose ul,
+    .docs-prose ol {
+        margin: 0.85rem 0 1.2rem;
+        padding-left: 1.35rem;
+    }
+
+    .docs-prose ul {
+        list-style: disc;
+    }
+
+    .docs-prose ol {
+        list-style: decimal;
+    }
+
+    .docs-prose li {
+        margin: 0.35rem 0;
+        padding-left: 0.1rem;
+    }
+
+    .docs-prose li::marker {
+        color: var(--color-teal);
+    }
+
+    .docs-prose strong {
+        color: var(--color-ink);
+        font-weight: 650;
+    }
+
+    .docs-prose a:not(.mkt-btn-primary):not(.mkt-btn-secondary):not(.mkt-btn-dark):not(.mkt-btn-on-dark) {
+        color: var(--color-teal);
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in oklab, var(--color-teal) 35%, transparent);
+        text-underline-offset: 3px;
+        transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .docs-prose a:not(.mkt-btn-primary):not(.mkt-btn-secondary):not(.mkt-btn-dark):not(.mkt-btn-on-dark):hover {
+        color: var(--color-teal-deep);
+        text-decoration-color: currentColor;
+    }
+
+    .docs-prose code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.84em;
+        color: var(--color-ink);
+        background: var(--color-fog);
+        border: 1px solid var(--color-mist);
+        padding: 0.14em 0.4em;
+        border-radius: 0.4rem;
+    }
+
+    .docs-prose pre {
+        position: relative;
+        margin: 1.1rem 0 1.4rem;
+        padding: 1rem 1.15rem;
+        overflow-x: auto;
+        background: #0d1512;
+        color: #e7f0ec;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        border-radius: 0.85rem;
+        border: 1px solid color-mix(in oklab, var(--color-mist) 70%, transparent);
+        box-shadow: var(--shadow-card);
+    }
+
+    .docs-prose pre code {
+        background: transparent;
+        border: 0;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+        border-radius: 0;
+    }
+
+    .docs-prose blockquote {
+        margin: 1.25rem 0;
+        padding: 0.1rem 0 0.1rem 1rem;
+        border-left: 3px solid var(--color-mist);
+        color: color-mix(in oklab, var(--color-ink-soft) 82%, transparent);
+    }
+
+    .docs-prose table {
+        width: 100%;
+        margin: 1.1rem 0 1.6rem;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.88rem;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--color-mist);
+        border-radius: 0.75rem;
+    }
+
+    .docs-prose th,
+    .docs-prose td {
+        padding: 0.65rem 0.8rem;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--color-mist);
+    }
+
+    .docs-prose th {
+        background: var(--color-fog);
         font-weight: 600;
         color: var(--color-ink);
+        white-space: nowrap;
     }
 
-    .az-calendar .rdp-weekday {
+    .docs-prose tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .docs-prose .callout {
+        margin: 1.35rem 0;
+        padding: 0.95rem 1.1rem;
+        border: 1px solid color-mix(in oklab, var(--color-teal) 22%, var(--color-mist));
+        border-left: 3px solid var(--color-teal);
+        border-radius: 0 0.8rem 0.8rem 0;
+        background: color-mix(in oklab, var(--color-fog) 70%, transparent);
         color: var(--color-ink-soft);
-        font-size: 0.75rem;
+        font-size: 0.92rem;
+        line-height: 1.65;
     }
 
-    .az-calendar .rdp-button_previous,
-    .az-calendar .rdp-button_next {
-        border: 1px solid var(--color-mist);
-        border-radius: var(--radius-control);
-        background: var(--color-paper-elevated);
+    .docs-prose .callout strong {
         color: var(--color-ink);
     }
 
-    .az-calendar .rdp-day_button:hover:not([disabled]):not([aria-selected='true']) {
+    .docs-heading-anchor {
+        margin-left: 0.45rem;
+        color: var(--color-teal);
+        font-weight: 500;
+        text-decoration: none;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+
+    .docs-prose :is(h2, h3):hover .docs-heading-anchor,
+    .docs-heading-anchor:focus-visible {
+        opacity: 0.7;
+    }
+
+    .docs-copy-btn {
+        position: absolute;
+        top: 0.65rem;
+        right: 0.65rem;
+        border: 1px solid rgb(255 255 255 / 0.16);
+        border-radius: 0.45rem;
+        background: rgb(255 255 255 / 0.06);
+        color: #b8c9c4;
+        padding: 0.25rem 0.5rem;
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .docs-copy-btn:hover {
+        background: rgb(255 255 255 / 0.12);
+        color: #ffffff;
+    }
+
+    .docs-search-wrap {
+        position: relative;
+    }
+
+    .docs-search-icon {
+        position: absolute;
+        top: 50%;
+        left: 0.75rem;
+        width: 1rem;
+        height: 1rem;
+        transform: translateY(-50%);
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+        pointer-events: none;
+    }
+
+    .docs-search-input {
+        width: 100%;
+        border: 1px solid var(--color-mist);
+        border-radius: 0.75rem;
+        background: var(--color-paper-elevated);
+        padding: 0.62rem 2rem 0.62rem 2.3rem;
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        color: var(--color-ink);
+        box-shadow: var(--shadow-card);
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .docs-search-input::placeholder {
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+    }
+
+    .docs-search-input:focus {
+        border-color: color-mix(in oklab, var(--color-teal) 55%, var(--color-mist));
+        box-shadow:
+            0 0 0 3px color-mix(in oklab, var(--color-teal) 12%, transparent),
+            var(--shadow-card);
+    }
+
+    .docs-search-kbd {
+        position: absolute;
+        top: 50%;
+        right: 0.65rem;
+        transform: translateY(-50%);
+        border: 1px solid var(--color-mist);
+        border-radius: 0.35rem;
+        background: var(--color-fog);
+        padding: 0.05rem 0.35rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.65rem;
+        line-height: 1.4;
+        pointer-events: none;
+    }
+
+    .docs-search-results {
+        margin-top: 0.5rem;
+        overflow: hidden;
+        border: 1px solid var(--color-mist);
+        border-radius: 0.75rem;
+        background: var(--color-paper-elevated);
+        box-shadow: var(--shadow-card);
+    }
+
+    .docs-search-results a {
+        display: block;
+        padding: 0.55rem 0.7rem;
+        border-bottom: 1px solid var(--color-mist);
+        text-decoration: none;
+    }
+
+    .docs-search-results a:last-child {
+        border-bottom: 0;
+    }
+
+    .docs-search-results a:hover {
         background: var(--color-fog);
     }
 
-    .az-calendar .rdp-selected .rdp-day_button,
-    .az-calendar .rdp-range_start .rdp-day_button,
-    .az-calendar .rdp-range_end .rdp-day_button {
-        background-color: var(--color-teal) !important;
-        color: #f7fcfb !important;
-        border-color: var(--color-teal) !important;
-        opacity: 1 !important;
+    .docs-search-result-title {
+        display: block;
+        color: var(--color-ink);
+        font-size: 0.8rem;
         font-weight: 600;
     }
 
-    .az-calendar .rdp-range_middle .rdp-day_button {
-        color: var(--color-ink) !important;
-        opacity: 1 !important;
+    .docs-search-result-meta {
+        display: block;
+        margin-top: 0.1rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    .docs-search-result-snippet {
+        display: block;
+        margin-top: 0.25rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 78%, transparent);
+        font-size: 0.72rem;
+        line-height: 1.45;
+    }
+
+    .docs-search-empty {
+        padding: 0.7rem;
+        color: color-mix(in oklab, var(--color-ink-soft) 65%, transparent);
+        font-size: 0.78rem;
+    }
+
+    .docs-toc {
+        display: flex;
+        flex-direction: column;
+        gap: 0.05rem;
+        border-left: 1px solid var(--color-mist);
+        padding-left: 0.8rem;
+    }
+
+    .docs-toc a {
+        display: block;
+        padding: 0.3rem 0;
+        font-size: 0.8rem;
+        line-height: 1.35;
+        color: color-mix(in oklab, var(--color-ink-soft) 70%, transparent);
+        text-decoration: none;
+        transition: color 0.15s ease;
+    }
+
+    .docs-toc a[data-level='3'] {
+        padding-left: 0.7rem;
+        font-size: 0.76rem;
+    }
+
+    .docs-toc a:hover {
+        color: var(--color-ink);
+    }
+
+    .docs-toc a.is-active {
+        color: var(--color-teal);
+        font-weight: 600;
+    }
+
+    .docs-mobile-toc summary::-webkit-details-marker,
+    #docs-mobile-nav summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .docs-mobile-toc summary::after {
+        content: '+';
+        float: right;
+        color: color-mix(in oklab, var(--color-ink-soft) 45%, transparent);
+        font-weight: 400;
+    }
+
+    .docs-mobile-toc[open] summary::after {
+        content: '−';
+    }
+
+    /* Docs landing page */
+    .docs-index .docs-eyebrow {
+        color: var(--color-teal);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .docs-index-hero {
+        margin: 0 0 2.25rem;
+        padding: 0 0 1.75rem;
+        border-bottom: 1px solid var(--color-mist);
+    }
+
+    .docs-index .docs-index-hero h1 {
+        max-width: 18ch;
+        margin: 0.55rem 0 0;
+        padding: 0;
+        border: 0;
+        font-size: clamp(2rem, 4vw, 2.55rem);
+        line-height: 1.1;
+    }
+
+    .docs-index .docs-index-hero .lead {
+        max-width: 60ch;
+        margin: 0.9rem 0 0;
+        font-size: 1rem;
+    }
+
+    .docs-index-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 1.6rem;
+    }
+
+    .docs-index .mkt-btn-primary,
+    .docs-index .mkt-btn-secondary {
+        text-decoration: none;
+    }
+
+    .docs-index .mkt-btn-primary {
+        color: var(--color-paper);
+    }
+
+    .docs-index .mkt-btn-secondary {
+        color: var(--color-ink);
+    }
+
+    .docs-index-facts {
+        display: grid;
+        gap: 1rem;
+        margin: 2rem 0 0;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--color-mist);
+    }
+
+    @media (min-width: 640px) {
+        .docs-index-facts {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .docs-index-facts dt {
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .docs-index-facts dd {
+        margin: 0.3rem 0 0;
+        color: var(--color-ink);
+        font-size: 0.84rem;
+        line-height: 1.5;
+    }
+
+    .docs-index-section {
+        margin-top: 2.75rem;
+    }
+
+    .docs-section-head {
+        margin-bottom: 1.15rem;
+    }
+
+    .docs-index .docs-section-head h2 {
+        margin: 0.25rem 0 0;
+        font-size: 1.55rem;
+    }
+
+    .docs-index .docs-section-head p:not(.docs-eyebrow) {
+        margin: 0.4rem 0 0;
+        color: color-mix(in oklab, var(--color-ink-soft) 78%, transparent);
+        font-size: 0.92rem;
+    }
+
+    .docs-start-grid,
+    .docs-guide-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+        .docs-start-grid,
+        .docs-guide-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .docs-index .docs-card {
+        display: flex;
+        flex-direction: column;
+        padding: 1.1rem;
+        border: 1px solid var(--color-mist);
+        border-radius: 0.9rem;
+        background: var(--color-paper-elevated);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .docs-index a.docs-card:hover {
+        border-color: color-mix(in oklab, var(--color-teal) 40%, var(--color-mist));
+        background: color-mix(in oklab, var(--color-fog) 45%, var(--color-paper-elevated));
+    }
+
+    .docs-index .docs-card-icon {
+        display: inline-flex;
+        width: 2rem;
+        height: 2rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.6rem;
+        background: color-mix(in oklab, var(--color-teal) 10%, transparent);
+        color: var(--color-teal);
+        font-family: var(--font-display);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+    }
+
+    .docs-index .docs-card h3 {
+        margin: 0.9rem 0 0;
+        font-size: 1rem;
+        line-height: 1.35;
+        color: var(--color-ink);
+    }
+
+    .docs-index .docs-card p {
+        margin: 0.5rem 0 0;
+        color: color-mix(in oklab, var(--color-ink-soft) 78%, transparent);
+        font-size: 0.84rem;
+        line-height: 1.6;
+    }
+
+    .docs-index .docs-card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-top: auto;
+        padding-top: 1rem;
+        color: var(--color-teal);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .docs-index .docs-card-link span {
+        transition: transform 0.15s ease;
+    }
+
+    .docs-index a.docs-card:hover .docs-card-link span {
+        transform: translateX(2px);
+    }
+
+    .docs-index .docs-card-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+        margin: 0.9rem 0 0;
+        padding: 0.75rem 0 0;
+        border-top: 1px solid var(--color-mist);
+        list-style: none;
+    }
+
+    .docs-index .docs-card-links li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .docs-index .docs-card-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.32rem 0;
+        color: var(--color-ink-soft);
+        font-size: 0.81rem;
         font-weight: 500;
+        text-decoration: none;
     }
 
-    .az-calendar .rdp-outside.rdp-selected .rdp-day_button,
-    .az-calendar .rdp-outside.rdp-range_start .rdp-day_button,
-    .az-calendar .rdp-outside.rdp-range_end .rdp-day_button,
-    .az-calendar .rdp-outside.rdp-range_middle .rdp-day_button {
-        opacity: 1 !important;
+    .docs-index .docs-card-links a::after {
+        content: '→';
+        color: var(--color-teal);
+        opacity: 0;
+        transform: translateX(-2px);
+        transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
-    .console-table {
-        @apply w-full min-w-full text-left text-sm;
+    .docs-index .docs-card-links a:hover {
+        color: var(--color-teal);
     }
 
-    .console-table thead th {
-        @apply border-b border-mist/70 px-4 py-3 font-semibold text-ink;
+    .docs-index .docs-card-links a:hover::after {
+        opacity: 1;
+        transform: translateX(0);
     }
 
-    .console-table tbody td {
-        @apply border-b border-mist/40 px-4 py-3 text-ink-soft;
+    .docs-index .docs-api-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        margin-top: 2.75rem;
+        padding: 1.5rem;
+        border: 1px solid color-mix(in oklab, var(--color-teal) 24%, var(--color-mist));
+        border-radius: 1rem;
+        background: color-mix(in oklab, var(--color-fog) 75%, transparent);
     }
 
-    .console-table tbody tr:last-child td {
-        @apply border-b-0;
+    .docs-index .docs-api-banner h2 {
+        margin: 0.25rem 0 0;
+        font-size: 1.35rem;
     }
 
-    .az-focus-ring {
-        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/35 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    .docs-index .docs-api-banner p {
+        max-width: 58ch;
+        margin: 0.55rem 0 0;
+        font-size: 0.88rem;
     }
 
-    /* Docs */
+    .docs-index .docs-api-example {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        background: #0d1512;
+        color: #e7f0ec;
+        font-size: 0.78rem;
+        line-height: 1.4;
+    }
+
+    .docs-index .docs-api-example code {
+        background: transparent;
+        border: 0;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+    }
+
+    .docs-index .docs-support-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-mist);
+    }
+
+    .docs-index .docs-support-strip h2 {
+        margin: 0;
+        font-size: 1.15rem;
+    }
+
+    .docs-index .docs-support-strip p {
+        margin: 0.4rem 0 0;
+        font-size: 0.86rem;
+    }
+
+    .docs-support-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .docs-index .docs-text-link {
+        color: var(--color-teal);
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .docs-index .docs-text-link:hover {
+        color: var(--color-teal-deep);
+        text-decoration: underline;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .reveal {
+        animation: reveal-up 0.75s var(--ease-out-quart) both;
+    }
+
+    .reveal-delay-1 {
+        animation-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+        animation-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+        animation-delay: 0.32s;
+    }
+}
+
+@keyframes reveal-up {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mkt-rule {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes reveal-fade {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mkt-rule {
+    transform-origin: left center;
+    animation: mkt-rule 0.9s var(--ease-out-quart) 0.35s both;
+}
+
+.reveal-on-scroll {
+    animation: reveal-fade 0.9s var(--ease-out-quart) both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 28%;
+}
+
+@supports not (animation-timeline: view()) {
+    .reveal-on-scroll {
+        animation: reveal-fade 0.85s var(--ease-out-quart) 0.05s both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-delay-1,
+    .reveal-delay-2,
+    .reveal-delay-3,
+    .mkt-rule,
+    .reveal-on-scroll {
+        animation: none;
+    }
+}
+
+/* Email template visual editor: follow console theme, not OS prefers-color-scheme */
+.email-template-editor {
+    min-width: 0;
+}
+
+.email-template-editor [contenteditable] {
+    min-width: 0;
+}
+
+/* Keep OTP / verification code chips inside the editor (placeholders are longer than real codes). */
+.email-template-editor [contenteditable] table {
+    max-width: 100% !important;
+    table-layout: fixed;
+}
+
+.email-template-editor [contenteditable] .email-code {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+}
+
+.email-template-editor [contenteditable] .email-code span,
+.email-template-editor [contenteditable] .email-code-value {
+    display: inline-block !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    font-size: clamp(15px, 2.6vw, 28px) !important;
+    letter-spacing: 0.06em !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+}
+
+html.dark .email-template-editor [contenteditable] {
+    color: var(--color-ink);
+}
+
+html.dark .email-template-editor button,
+html.dark .email-template-editor button:disabled {
+    color: #b7c4bd;
+}
+
+html.dark .email-template-editor button:hover:not(:disabled) {
+    color: #edf2ef;
+    background: var(--color-fog);
+}
+
+html.dark .email-template-editor [contenteditable] .email-heading,
+html.dark .email-template-editor [contenteditable] .email-text,
+html.dark .email-template-editor [contenteditable] .email-brand,
+html.dark .email-template-editor [contenteditable] h1,
+html.dark .email-template-editor [contenteditable] h2,
+html.dark .email-template-editor [contenteditable] p,
+html.dark .email-template-editor [contenteditable] li,
+html.dark .email-template-editor [contenteditable] span:not(.email-muted) {
+    color: #e8eeec !important;
+}
+
+html.dark .email-template-editor [contenteditable] .email-muted {
+    color: #8b9a95 !important;
+}
+
+html.dark .email-template-editor [contenteditable] .email-code {
+    background: #1c2623 !important;
+    border-color: #2a3532 !important;
+}
+
+html.dark .email-template-editor [contenteditable] .email-code span {
+    color: #5ecfcf !important;
+}
+
+html.dark .email-template-editor [contenteditable] .email-btn,
+html.dark .email-template-editor [contenteditable] a.email-btn {
+    background: #0d8a8a !important;
+    color: #f5f6f4 !important;
+}
+
+html.dark .email-template-editor [contenteditable] a:not(.email-btn) {
+    color: #5ecfcf !important;
+}
+
+html.dark .email-template-editor [contenteditable] [style*='color:#14201E'],
+html.dark .email-template-editor [contenteditable] [style*='color: #14201E'],
+html.dark .email-template-editor [contenteditable] [style*='color:#14201e'],
+html.dark .email-template-editor [contenteditable] [style*='color: #14201e'] {
+    color: #e8eeec !important;
+}
+
+/* ——— azshrtr ——— */
+@layer components {
     .prose-az {
-        @apply max-w-none text-[0.975rem] leading-relaxed text-ink-soft;
+        @apply max-w-none text-[0.975rem] leading-relaxed text-ink-soft/80;
     }
 
     .prose-az h2 {
@@ -710,48 +1662,250 @@
     }
 
     .prose-az pre {
-        @apply my-4 overflow-x-auto rounded-[var(--radius-control)] border border-mist/60 bg-ink/[0.03] p-4 text-[0.85rem];
+        @apply my-4 overflow-x-auto rounded-xl border border-mist/60 bg-fog/60 p-4 text-[0.85rem];
     }
 
     .prose-az pre code {
         @apply bg-transparent p-0;
     }
 
-    .legal-prose h2 {
-        @apply mt-8 font-display text-xl font-semibold tracking-tight text-ink first:mt-0;
+    .mkt-cmdbar {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        border-radius: 1rem;
+        border: 1px solid var(--color-mist);
+        background-color: var(--color-paper-elevated);
+        padding: 0.375rem;
+        box-shadow: var(--shadow-card);
     }
 
-    .legal-prose h3 {
-        @apply mt-5 text-base font-semibold text-ink;
+    @media (min-width: 640px) {
+        .mkt-cmdbar {
+            flex-direction: row;
+            align-items: stretch;
+        }
     }
 
-    .legal-prose p,
-    .legal-prose li {
-        @apply mt-3 text-[0.95rem] leading-relaxed text-ink-soft;
+    .mkt-cmdbar:focus-within {
+        border-color: var(--color-teal);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-teal) 22%, transparent);
     }
 
-    .legal-prose ul {
-        @apply my-3 list-disc pl-5;
+    .mkt-cmdbar-input {
+        @apply w-full min-w-0 flex-1 border-0 bg-transparent px-4 py-3.5 text-base outline-none;
+        color: var(--color-ink);
     }
 
-    .legal-prose ol {
-        @apply my-3 list-decimal pl-5;
+    .mkt-cmdbar-input::placeholder {
+        color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
     }
 
-    .legal-prose li + li {
-        @apply mt-1.5;
+    .mkt-cmdbar-submit {
+        @apply inline-flex shrink-0 items-center justify-center rounded-xl px-7 py-3.5 text-sm font-semibold tracking-wide transition-colors;
+        background-color: var(--color-primary);
+        color: #ffffff;
     }
 
-    .legal-prose a {
-        @apply font-medium text-teal underline-offset-4 hover:text-teal-deep hover:underline;
+    .mkt-cmdbar-submit:hover {
+        filter: brightness(1.08);
     }
 
-    .legal-prose strong {
-        @apply font-semibold text-ink;
+    .mkt-qr-box {
+        aspect-ratio: 1;
+        width: 100%;
+    }
+
+    .mkt-qr-box svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .mkt-terminal {
+        border: 1px solid var(--color-mist);
+        border-radius: 1rem;
+        background-color: var(--color-ink);
+        color: color-mix(in oklab, var(--color-paper) 90%, transparent);
+        font-family: var(--font-mono);
+        overflow-x: auto;
+        font-size: 0.8125rem;
+    }
+
+    @media (min-width: 640px) {
+        .mkt-terminal {
+            font-size: 0.875rem;
+        }
+    }
+
+    .mkt-terminal p {
+        white-space: nowrap;
+    }
+
+    .mkt-terminal .prompt {
+        color: var(--color-teal-bright);
+    }
+
+    .mkt-hero-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem 1.5rem;
+        border-top: 1px solid var(--color-mist);
+        padding-top: 1.25rem;
+        padding-bottom: 1.75rem;
+    }
+
+    @media (min-width: 768px) {
+        .mkt-hero-strip {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+
+    .mkt-hero-strip-item {
+        @apply font-display text-xs font-semibold tracking-[0.14em] uppercase;
+        color: color-mix(in oklab, var(--color-ink-soft) 80%, transparent);
+    }
+
+    .mkt-hero-strip-item span {
+        color: var(--color-teal);
+    }
+
+    .mkt-btn-ghost {
+        @apply inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-fog hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/40;
+    }
+
+    .mkt-input {
+        @apply w-full min-w-0 rounded-xl border border-mist bg-paper-elevated px-4 py-3.5 text-base text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-soft/40 focus:border-teal focus:ring-2 focus:ring-teal/25;
+    }
+
+    .mkt-compare {
+        @apply w-full min-w-full text-left text-sm;
+    }
+
+    .mkt-compare thead th {
+        @apply border-b border-mist px-4 py-3 font-semibold text-ink;
+    }
+
+    .mkt-compare tbody td {
+        @apply border-b border-mist/60 px-4 py-3 text-ink-soft/80;
+    }
+
+    /* Console */
+    .console-shell {
+        @apply min-h-screen bg-paper text-ink;
+    }
+
+    .console-frame {
+        @apply mx-auto w-full max-w-6xl px-3 sm:px-6;
+    }
+
+    .console-shell main > section {
+        @apply max-w-full;
+    }
+
+    .console-shell .console-panel {
+        @apply max-w-full;
+    }
+
+    .console-nav-link {
+        @apply flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-ink-soft transition-colors hover:bg-fog hover:text-ink;
+    }
+
+    .console-nav-link[data-active='true'],
+    .console-nav-link.active,
+    .console-nav-link.is-active {
+        @apply bg-teal/10 font-semibold text-teal-deep;
+    }
+
+    .console-panel {
+        @apply rounded-2xl border border-mist/80 bg-paper-elevated shadow-card;
+    }
+
+    .console-table {
+        @apply w-full min-w-full text-left text-sm;
+    }
+
+    .console-table thead th {
+        @apply border-b border-mist/70 px-4 py-3 font-semibold text-ink;
+    }
+
+    .console-table tbody td {
+        @apply border-b border-mist/40 px-4 py-3 text-ink-soft;
+    }
+
+    .console-table tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .az-focus-ring {
+        @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/35 focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    }
+
+    .az-calendar.rdp-root,
+    .az-calendar {
+        --rdp-accent-color: var(--color-teal);
+        --rdp-accent-background-color: color-mix(in oklab, var(--color-teal) 22%, transparent);
+        --rdp-today-color: var(--color-teal);
+        --rdp-range_middle-background-color: color-mix(in oklab, var(--color-teal) 28%, transparent);
+        --rdp-range_middle-color: var(--color-ink);
+        --rdp-range_start-date-background-color: var(--color-teal);
+        --rdp-range_end-date-background-color: var(--color-teal);
+        --rdp-range_start-color: #ffffff;
+        --rdp-range_end-color: #ffffff;
+        --rdp-day-height: 2rem;
+        --rdp-day-width: 2rem;
+        --rdp-day_button-height: 2rem;
+        --rdp-day_button-width: 2rem;
+        --rdp-nav_button-height: 2rem;
+        --rdp-nav_button-width: 2rem;
+        --rdp-nav-height: 2.25rem;
+        --rdp-day_button-border-radius: 0.5rem;
+        --rdp-selected-border: 2px solid var(--color-teal);
+        --rdp-outside-opacity: 0.45;
+        color: var(--color-ink);
+        background: var(--color-paper-elevated);
+        padding: 0.75rem;
+    }
+
+    .az-calendar .rdp-caption_label {
+        font-weight: 600;
+        color: var(--color-ink);
+    }
+
+    .az-calendar .rdp-weekday {
+        color: var(--color-ink-soft);
+        font-size: 0.75rem;
+    }
+
+    .az-calendar .rdp-button_previous,
+    .az-calendar .rdp-button_next {
+        border: 1px solid var(--color-mist);
+        border-radius: 0.5rem;
+        background: var(--color-paper-elevated);
+        color: var(--color-ink);
+    }
+
+    .az-calendar .rdp-day_button:hover:not([disabled]):not([aria-selected='true']) {
+        background: var(--color-fog);
+    }
+
+    .az-calendar .rdp-selected .rdp-day_button,
+    .az-calendar .rdp-range_start .rdp-day_button,
+    .az-calendar .rdp-range_end .rdp-day_button {
+        background-color: var(--color-teal) !important;
+        color: #ffffff !important;
+        border-color: var(--color-teal) !important;
+        opacity: 1 !important;
+        font-weight: 600;
+    }
+
+    .az-calendar .rdp-range_middle .rdp-day_button {
+        color: var(--color-ink) !important;
+        opacity: 1 !important;
+        font-weight: 500;
     }
 }
 
-/* Console boot / auth hydrate */
 .az-boot-splash {
     display: flex;
     min-height: 100vh;
@@ -811,11 +1965,12 @@
     }
 }
 
+.az-shortener-motion {
+    animation: az-rise 850ms var(--ease-out-quart) 180ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .az-hero-motion,
-    .az-hero-motion-delay,
-    .az-shortener-motion,
-    .az-shell-motion {
+    .az-shortener-motion {
         animation: none;
     }
 
@@ -825,144 +1980,130 @@
     }
 }
 
-/* Unlayered so these win over Tailwind's utilities layer on the dark marketing site */
-.mkt-footer-dark {
-    background-color: #0c1413;
-    border-top: 1px solid rgba(247, 252, 251, 0.1);
+/* Console — modern dashboard refinements */
+.console-shell {
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--color-teal) 6%, transparent), transparent 70%);
 }
 
-.mkt-footer-dark .border-t {
-    border-color: rgba(247, 252, 251, 0.1);
+html.dark .console-shell {
+    background-image: none;
 }
 
-.mkt-footer-dark a,
-.mkt-footer-dark p {
-    color: rgba(247, 252, 251, 0.65);
+html.dark .console-panel {
+    background-color: var(--color-paper-elevated);
+    border-color: var(--color-mist);
 }
 
-.mkt-footer-dark a:hover {
-    color: #f7fcfb;
+html.dark .console-shell .bg-teal {
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
-.mkt-footer-dark .font-display {
-    color: #f7fcfb;
+html.dark .console-shell .bg-teal:hover {
+    background-color: #1aa696;
 }
 
-.mkt-footer-dark img {
-    filter: brightness(0) invert(1);
+html.dark .console-shell header {
+    background-color: color-mix(in oklab, var(--color-paper) 88%, transparent);
+    border-bottom-color: var(--color-mist);
 }
 
-.mkt-footer-dark .mkt-social {
-    color: rgba(247, 252, 251, 0.45);
+html.dark .console-nav-link.is-active,
+html.dark .console-nav-link[data-active='true'] {
+    background-color: color-mix(in oklab, var(--color-teal) 12%, transparent);
+    color: var(--color-teal-deep);
 }
 
-.mkt-footer-dark .mkt-social:hover {
-    color: #f7fcfb;
+.console-table tbody tr {
+    transition: background-color 0.15s ease;
 }
 
-/* Docs / legal content still uses light-theme utility classes — remap on dark canvas */
-.mkt-home-body .text-ink {
-    color: #f7fcfb;
+.console-table tbody tr:hover {
+    background-color: color-mix(in oklab, var(--color-ink) 3%, transparent);
 }
 
-.mkt-home-body .text-ink-soft {
-    color: rgba(247, 252, 251, 0.62);
+/* shadcn-style dark console */
+html.dark .console-shell {
+    background-color: #09090b;
 }
 
-.mkt-home-body .text-ink-soft\/70 {
-    color: rgba(247, 252, 251, 0.5);
+html.dark .console-shell aside,
+html.dark .console-sidebar-panel {
+    background-color: #09090b;
+    border-color: rgba(255, 255, 255, 0.08);
 }
 
-.mkt-home-body .text-teal,
-.mkt-home-body .text-teal-deep {
-    color: #8fd4ce;
+html.dark .console-nav-link {
+    color: #a1a1aa;
 }
 
-.mkt-home-body .border-mist,
-.mkt-home-body .border-mist\/40,
-.mkt-home-body .border-mist\/50,
-.mkt-home-body .border-mist\/60,
-.mkt-home-body .border-mist\/70 {
-    border-color: rgba(247, 252, 251, 0.12);
+html.dark .console-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #fafafa;
 }
 
-.mkt-home-body .bg-fog {
-    background-color: rgba(247, 252, 251, 0.1);
+html.dark .console-nav-link.is-active,
+html.dark .console-nav-link[data-active='true'],
+html.dark .console-nav-link.active {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #fafafa;
 }
 
-.mkt-home-body .bg-fog\/60 {
-    background-color: rgba(247, 252, 251, 0.08);
+html.dark .console-panel {
+    background-color: #0d0d0f;
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: none;
 }
 
-.mkt-home-body .bg-ink\/\[0\.03\],
-.mkt-home-body .bg-ink\/\[0\.04\] {
-    background-color: rgba(0, 0, 0, 0.35);
+html.dark .console-shell .bg-teal {
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
-.mkt-home-body table {
-    color: rgba(247, 252, 251, 0.68);
+html.dark .console-shell .bg-teal:hover {
+    background-color: #1aa696;
 }
 
-.mkt-home-body table thead {
-    color: #f7fcfb;
+html.dark .console-shell header {
+    background-color: rgba(9, 9, 11, 0.85);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-.mkt-home-body table th,
-.mkt-home-body table td {
-    border-color: rgba(247, 252, 251, 0.12);
+html.dark .console-shell .shadow-card,
+html.dark .console-shell [class*='shadow-card'] {
+    box-shadow: none;
 }
 
-.mkt-home-body .mkt-link {
-    color: #8fd4ce;
+
+/* Marketing & docs — simple neutral dark */
+html.dark .mkt-hero-plane {
+    background-color: #09090b;
+    background-image:
+        radial-gradient(ellipse 70% 55% at 12% 15%, rgba(255, 255, 255, 0.035), transparent 62%),
+        linear-gradient(180deg, #0c0c0e 0%, #09090b 100%);
 }
 
-.mkt-home-body .mkt-link:hover {
-    color: #c9efe9;
+html.dark .mkt-surface {
+    background-color: #09090b;
+    background-image: linear-gradient(180deg, #0c0c0e 0%, #09090b 40%);
 }
 
-.mkt-home-body .prose-az {
-    color: rgba(247, 252, 251, 0.68);
+html.dark .mkt-btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
-.mkt-home-body .prose-az h2,
-.mkt-home-body .prose-az h3 {
-    color: #f7fcfb;
+html.dark .mkt-btn-primary:hover {
+    background-color: #1aa696;
 }
 
-.mkt-home-body .prose-az a {
-    color: #8fd4ce;
+html.dark .docs-header-nav a.is-active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fafafa;
 }
 
-.mkt-home-body .prose-az a:hover {
-    color: #c9efe9;
-}
-
-.mkt-home-body .prose-az code {
-    background-color: rgba(247, 252, 251, 0.1);
-    color: #f7fcfb;
-}
-
-.mkt-home-body .prose-az pre {
-    border-color: rgba(247, 252, 251, 0.14);
-    background-color: rgba(0, 0, 0, 0.35);
-    color: rgba(247, 252, 251, 0.85);
-}
-
-.mkt-home-body .legal-prose h2,
-.mkt-home-body .legal-prose h3,
-.mkt-home-body .legal-prose strong {
-    color: #f7fcfb;
-}
-
-.mkt-home-body .legal-prose p,
-.mkt-home-body .legal-prose li {
-    color: rgba(247, 252, 251, 0.68);
-}
-
-.mkt-home-body .legal-prose a {
-    color: #8fd4ce;
-}
-
-.mkt-home-body .legal-prose a:hover {
-    color: #c9efe9;
+html.dark .docs-nav-list a.is-active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fafafa;
 }

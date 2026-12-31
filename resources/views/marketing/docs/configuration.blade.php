@@ -92,6 +92,11 @@ SESSION_DRIVER=database</code></pre>
                     <td class="px-3 py-2">Hostname treated as the primary short-link host (local: <code class="text-xs">azshrtr.test</code>).</td>
                 </tr>
                 <tr>
+                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_DEMO_ENABLED</td>
+                    <td class="px-3 py-2 font-mono text-xs">false</td>
+                    <td class="px-3 py-2">Enables the read-only demo account (<code class="text-xs">demo@azshrtr.com</code>) and the <code class="text-xs">/console/demo</code> entry. Seed it with <code class="text-xs">php artisan db:seed --class=ConsoleDemoSeeder</code>.</td>
+                </tr>
+                <tr>
                     <td class="px-3 py-2 font-mono text-xs">AZSHRTR_GUEST_LINK_TTL_MINUTES</td>
                     <td class="px-3 py-2 font-mono text-xs">30</td>
                     <td class="px-3 py-2">Anonymous homepage links expire unless claimed. Purge runs every minute.</td>

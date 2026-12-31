@@ -89,6 +89,23 @@ export function LoginPage() {
         }
     };
 
+    const onDemoLogin = async () => {
+        setPending(true);
+        setError(null);
+        try {
+            const data = await apiPost<AuthResponse>('/api/v1/auth/demo', {});
+            finishAuth(data);
+        } catch (err) {
+            setError(
+                err instanceof ApiError
+                    ? err.message
+                    : 'Demo mode is not enabled on this instance.',
+            );
+        } finally {
+            setPending(false);
+        }
+    };
+
     const onMfaSubmit = async (event: FormEvent) => {
         event.preventDefault();
         setPending(true);
@@ -237,6 +254,18 @@ export function LoginPage() {
                             </div>
                             <Button type="submit" className="w-full" disabled={pending}>
                                 {pending ? t('auth.login.submitting') : t('auth.login.submit')}
+                            </Button>
+                            <div className="relative py-1 text-center">
+                                <span className="text-xs text-ink-soft/60">or</span>
+                            </div>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="w-full"
+                                disabled={pending}
+                                onClick={() => void onDemoLogin()}
+                            >
+                                Explore the live demo
                             </Button>
                         </form>
                     ) : null}

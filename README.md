@@ -11,13 +11,13 @@ Laravel 13 · PHP 8.5+ · React console · MariaDB · OpenAPI
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/azodik)
 
 <p align="center">
-  <img src="public/images/demo/console-tour-light.gif" alt="Azshrtr console walkthrough (light mode) — overview, links, QR, analytics, API keys, billing" width="960" />
+  <img src="public/images/demo/console-overview-light.png" alt="Azshrtr console overview (light mode)" width="960" />
 </p>
 
 <details>
 <summary>Dark mode walkthrough</summary>
 <p align="center">
-  <img src="public/images/demo/console-tour-dark.gif" alt="Azshrtr console walkthrough (dark mode)" width="960" />
+  <img src="public/images/demo/console-overview-dark.png" alt="Azshrtr console overview (dark mode)" width="960" />
 </p>
 </details>
 
@@ -28,7 +28,7 @@ Laravel 13 · PHP 8.5+ · React console · MariaDB · OpenAPI
 - Console for links, QR, domains, API keys, audit log, import/export, billing
 - Free / Pro ($20/year) on Cloud; unlimited when billing is off (self-host)
 - First-class REST API (`/api/v1` Bearer `az_live_` / `az_test_` keys)
-- OpenAPI 3.1 at [`/openapi.yaml`](public/openapi.yaml) + Stoplight Elements explorer at `/docs/api-explorer`
+- OpenAPI 3.1 spec at [`/openapi.yaml`](public/openapi.yaml)
 - Cloudflare for SaaS custom domains; Dodo Payments
 - Shared-hosting friendly (database queue/cache; 1-minute cron)
 
@@ -45,7 +45,7 @@ Self-host remains free forever (`AZSHRTR_BILLING_ENABLED=false`).
 
 - PHP 8.5+
 - Composer 2
-- Node.js 24+
+- Node.js 26+
 - MariaDB 10.11+ (SQLite OK for local/demo only)
 - Redis optional
 
@@ -162,7 +162,7 @@ Local/testing only — the seeder refuses to run in production.
 |----------|-----|
 | OpenAPI 3.1 | [`/openapi.yaml`](public/openapi.yaml) |
 | API overview | `/docs/api` |
-| API explorer (Stoplight Elements) | `/docs/api-explorer` |
+| API reference (Scramble) | `/docs/api` |
 | Health | `GET /api/v1/health` |
 | Product API | Bearer `az_test_…` / `az_live_…` on `/api/v1/me`, `/api/v1/links…` |
 

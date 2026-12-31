@@ -63,6 +63,8 @@
     "console.nav.settings": "Einstellungen",
     "console.shell.open_navigation": "Navigation öffnen",
     "console.shell.sign_out": "Abmelden",
+    "console.shell.docs": "Dokumentation",
+    "console.shell.api_reference": "API-Referenz",
     "console.shell.create_org.title": "Organisation erstellen",
     "console.shell.create_org.description": "Neue Workspaces starten im Free-Tarif. Die Free-Nutzung wird auf alle Free-Organisationen verteilt, die dir gehören; Pro wird pro Organisation abgerechnet.",
     "console.shell.create_org.name_label": "Name",

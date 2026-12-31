@@ -63,6 +63,8 @@
     "console.nav.settings": "सेटिंग्स",
     "console.shell.open_navigation": "नेविगेशन खोलें",
     "console.shell.sign_out": "साइन आउट करें",
+    "console.shell.docs": "दस्तावेज़",
+    "console.shell.api_reference": "API संदर्भ",
     "console.shell.create_org.title": "संगठन बनाएँ",
     "console.shell.create_org.description": "नए वर्कस्पेस Free प्लान से शुरू होते हैं। Free उपयोग आपके सभी Free संगठनों में साझा होता है; Pro का बिल प्रति संगठन बनता है।",
     "console.shell.create_org.name_label": "नाम",
