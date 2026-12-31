@@ -2117,3 +2117,181 @@ html.dark .mkt-terminal {
 html.dark .mkt-terminal .prompt {
     color: var(--color-teal);
 }
+
+.mkt-faq-item {
+    border: 1px solid var(--color-mist);
+    border-radius: 1.15rem;
+    background: var(--color-paper-elevated);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.mkt-faq-item:hover {
+    border-color: color-mix(in oklab, var(--color-teal) 45%, var(--color-mist));
+}
+
+.mkt-faq-item[open] {
+    border-color: color-mix(in oklab, var(--color-teal) 55%, var(--color-mist));
+    box-shadow: var(--shadow-pop);
+}
+
+.mkt-faq-summary {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    list-style: none;
+}
+
+.mkt-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.mkt-faq-num {
+    display: inline-flex;
+    height: 1.85rem;
+    width: 1.85rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    border: 1px solid var(--color-mist);
+    background: var(--color-fog);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-ink-soft);
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.mkt-faq-item[open] .mkt-faq-num {
+    border-color: color-mix(in oklab, var(--color-teal) 45%, transparent);
+    background: color-mix(in oklab, var(--color-teal) 14%, transparent);
+    color: var(--color-teal-deep);
+}
+
+.mkt-faq-plus {
+    display: inline-flex;
+    height: 1.9rem;
+    width: 1.9rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--color-mist);
+    color: var(--color-ink-soft);
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: transform 0.2s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.mkt-faq-item[open] .mkt-faq-plus {
+    transform: rotate(45deg);
+    border-color: color-mix(in oklab, var(--color-teal) 45%, transparent);
+    background: color-mix(in oklab, var(--color-teal) 14%, transparent);
+    color: var(--color-teal-deep);
+}
+
+.mkt-faq-body {
+    padding: 0 1.25rem 1.25rem 4.1rem;
+}
+
+.mkt-faq-body p {
+    max-width: 60ch;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--color-ink-soft) 88%, transparent);
+}
+
+.mkt-cta {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    border: 1px solid var(--color-mist);
+    background:
+        linear-gradient(135deg, color-mix(in oklab, var(--color-teal) 10%, var(--color-paper-elevated)) 0%, var(--color-paper-elevated) 46%, var(--color-paper-elevated) 100%);
+    box-shadow: var(--shadow-pop);
+}
+
+.mkt-cta-glow {
+    position: absolute;
+    inset: -30% -10% auto auto;
+    height: 26rem;
+    width: 26rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, color-mix(in oklab, var(--color-teal) 26%, transparent), transparent 65%);
+    pointer-events: none;
+}
+
+.mkt-cta-trace {
+    border-radius: 1.1rem;
+    border: 1px solid var(--color-mist);
+    background: color-mix(in oklab, var(--color-paper) 70%, var(--color-paper-elevated));
+    padding: 1.1rem;
+    box-shadow: var(--shadow-card);
+}
+
+html.dark .mkt-faq-body p {
+    color: color-mix(in oklab, var(--color-ink-soft) 92%, transparent);
+}
+
+.mkt-feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-mist);
+    background: var(--color-paper);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mkt-feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-teal), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.mkt-feature-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--color-teal) 40%, var(--color-mist));
+    box-shadow: var(--shadow-pop);
+}
+
+.mkt-feature-card:hover::before {
+    opacity: 1;
+}
+
+.mkt-feature-icon {
+    display: inline-flex;
+    height: 2.6rem;
+    width: 2.6rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--color-teal) 22%, var(--color-mist));
+    background: color-mix(in oklab, var(--color-teal) 10%, transparent);
+    color: var(--color-teal-deep);
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mkt-feature-card:hover .mkt-feature-icon {
+    background: color-mix(in oklab, var(--color-teal) 16%, transparent);
+}
+
+.mkt-feature-index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+}
+
+.mkt-feature-card--wide {
+    flex-direction: column;
+}

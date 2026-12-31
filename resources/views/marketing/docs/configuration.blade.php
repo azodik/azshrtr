@@ -1,187 +1,169 @@
 @extends('layouts.docs')
 
 @section('title', 'Configuration — azshrtr docs')
-@section('meta_description', 'Configure Azshrtr: .env keys for MariaDB, Redis, billing, custom domains, and shared hosting.')
+@section('meta_description', 'Configure Azshrtr with .env: app URL, MariaDB, database drivers, product limits, billing, custom domains, OAuth, and scheduling.')
 
 @section('docs')
-    <p>
-        Copy <code>.env.example</code> to
-        <code>.env</code>, then run
-        <code>php artisan azshrtr:setup</code>.
-        Values below are the ones that matter for day-to-day operation.
+    <p class="lead">
+        Copy <code>.env.example</code> to <code>.env</code>, then run <code>php artisan azshrtr:setup</code>.
+        These are the variables that matter in day-to-day operation.
     </p>
 
-    <h2 class="font-display pt-4 text-xl font-semibold text-ink">Application</h2>
-    <div class="overflow-x-auto rounded-md border border-mist/60">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-fog/60 text-ink">
-                <tr>
-                    <th class="px-3 py-2 font-semibold">Variable</th>
-                    <th class="px-3 py-2 font-semibold">Notes</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-mist/50">
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">APP_URL</td>
-                    <td class="px-3 py-2">Public URL you open in the browser (e.g. <code>https://azshrtr.test</code> or <code>https://azshrtr.com</code>). Short links and claim URLs are built from this.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">APP_FORCE_URL</td>
-                    <td class="px-3 py-2">Set <code>true</code> in Docker Compose when the published host port differs from the container port.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">APP_DEBUG</td>
-                    <td class="px-3 py-2">Must be <code>false</code> in production.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">SANCTUM_STATEFUL_DOMAINS</td>
-                    <td class="px-3 py-2">Hosts allowed for cookie/session console auth (comma-separated). Include your Herd/production host without scheme.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <h2>Application</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Variable</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>APP_URL</code></td>
+                <td>Public URL used for short links, claim links, and redirects.</td>
+            </tr>
+            <tr>
+                <td><code>APP_FORCE_URL</code></td>
+                <td>Set <code>true</code> in Compose when the published port differs from the container port.</td>
+            </tr>
+            <tr>
+                <td><code>APP_ENV</code> / <code>APP_DEBUG</code></td>
+                <td>Use <code>production</code> and <code>false</code> in production.</td>
+            </tr>
+            <tr>
+                <td><code>SANCTUM_STATEFUL_DOMAINS</code></td>
+                <td>Comma-separated hosts allowed for console cookie auth, without the scheme.</td>
+            </tr>
+            <tr>
+                <td><code>SESSION_SECURE_COOKIE</code></td>
+                <td><code>true</code> on HTTPS. The console login needs it for secure cookies.</td>
+            </tr>
+        </tbody>
+    </table>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Database</h2>
-    <p>
-        <strong class="font-medium text-ink">MariaDB</strong> is the documented primary.
-        SQLite is fine for local demos and PHPUnit only.
-    </p>
+    <h2>Database</h2>
+    <p><strong>MariaDB</strong> is the documented default. SQLite is supported only for local demos and PHPUnit.</p>
     <pre><code>DB_CONNECTION=mariadb
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=azshrtr
 DB_USERNAME=root
 DB_PASSWORD=</code></pre>
-    <p>
-        Docker Compose maps MariaDB to host port <code>3307</code>
-        with user/password/database <code>azshrtr</code>.
-    </p>
+    <p>Compose exposes MariaDB on host port <code>3307</code> with database, user, and password <code>azshrtr</code>.</p>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Cache, queue, session (Redis optional)</h2>
-    <p>
-        Defaults work on shared hosting <strong class="font-medium text-ink">without Redis</strong>:
-    </p>
+    <h2>Cache, queue, session</h2>
+    <p>Defaults work on shared hosting without Redis:</p>
     <pre><code>CACHE_STORE=database
 QUEUE_CONNECTION=database
 SESSION_DRIVER=database</code></pre>
     <p>
-        On VPS/Docker you may switch any of these to <code>redis</code>
-        and set <code>REDIS_HOST</code> / <code>REDIS_PORT</code>.
-        Never require Redis for a minimum install.
+        On a VPS or in Docker you can switch any of them to <code>redis</code> with
+        <code>REDIS_HOST</code> and <code>REDIS_PORT</code>.
     </p>
     <p>
-        <code>AZSHRTR_CRON_QUEUE=true</code> (default) drains the database queue from the
-        1-minute scheduler via <code>queue:work --stop-when-empty --max-time=50</code>.
-        Set it to <code>false</code> if you run a dedicated worker (Supervisor).
+        <code>AZSHRTR_CRON_QUEUE=true</code> (default) drains the queue every minute through the scheduler using
+        <code>queue:work --stop-when-empty --max-time=50</code>. Set it to <code>false</code> when a supervised worker is running.
     </p>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Product</h2>
-    <div class="overflow-x-auto rounded-md border border-mist/60">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-fog/60 text-ink">
-                <tr>
-                    <th class="px-3 py-2 font-semibold">Variable</th>
-                    <th class="px-3 py-2 font-semibold">Default</th>
-                    <th class="px-3 py-2 font-semibold">Notes</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-mist/50">
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_DOMAIN_ROOT</td>
-                    <td class="px-3 py-2 font-mono text-xs">azshrtr.com</td>
-                    <td class="px-3 py-2">Hostname treated as the primary short-link host (local: <code>azshrtr.test</code>).</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_DEMO_ENABLED</td>
-                    <td class="px-3 py-2 font-mono text-xs">false</td>
-                    <td class="px-3 py-2">Enables the read-only demo account (<code>demo@azshrtr.com</code>) and the <code>/console/demo</code> entry. Seed it with <code>php artisan db:seed --class=ConsoleDemoSeeder</code>.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_GUEST_LINK_TTL_MINUTES</td>
-                    <td class="px-3 py-2 font-mono text-xs">30</td>
-                    <td class="px-3 py-2">Anonymous homepage links expire unless claimed. Purge runs every minute.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_USAGE_TIMEZONE</td>
-                    <td class="px-3 py-2 font-mono text-xs">UTC</td>
-                    <td class="px-3 py-2">Calendar month for Free plan link/QR counters.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_CUSTOM_DOMAIN_CNAME_TARGET</td>
-                    <td class="px-3 py-2 font-mono text-xs">customers.azshrtr.com</td>
-                    <td class="px-3 py-2">CNAME target shown to Pro users for custom short domains.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">AZSHRTR_DOMAIN_DNS_VERIFY</td>
-                    <td class="px-3 py-2 font-mono text-xs">true</td>
-                    <td class="px-3 py-2">When Cloudflare SaaS is off, Verify checks live TXT records.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <h2>Product</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Variable</th>
+                <th>Default</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>AZSHRTR_DOMAIN_ROOT</code></td>
+                <td><code>azshrtr.com</code></td>
+                <td>Hostname for the primary short-link domain (local: <code>azshrtr.test</code>).</td>
+            </tr>
+            <tr>
+                <td><code>AZSHRTR_DEMO_ENABLED</code></td>
+                <td><code>false</code></td>
+                <td>Enables the read-only demo account and <code>/console/demo</code>. Seed with <code>ConsoleDemoSeeder</code>.</td>
+            </tr>
+            <tr>
+                <td><code>AZSHRTR_GUEST_LINK_TTL_MINUTES</code></td>
+                <td><code>30</code></td>
+                <td>Expiry window for anonymous homepage links.</td>
+            </tr>
+            <tr>
+                <td><code>AZSHRTR_USAGE_TIMEZONE</code></td>
+                <td><code>UTC</code></td>
+                <td>Calendar month boundary for Free plan link and QR counters.</td>
+            </tr>
+            <tr>
+                <td><code>AZSHRTR_CUSTOM_DOMAIN_CNAME_TARGET</code></td>
+                <td><code>customers.azshrtr.com</code></td>
+                <td>CNAME target shown for custom domains.</td>
+            </tr>
+            <tr>
+                <td><code>AZSHRTR_DOMAIN_DNS_VERIFY</code></td>
+                <td><code>true</code></td>
+                <td>Verify ownership by checking live TXT records when Cloudflare SaaS is off.</td>
+            </tr>
+        </tbody>
+    </table>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Billing (Dodo Payments)</h2>
-    <p>
-        Self-host / OSS: leave billing off — usage is unlimited locally.
-    </p>
+    <h2>Billing (Dodo Payments)</h2>
+    <p>Self-hosting: leave billing disabled and usage is unlimited.</p>
     <pre><code>AZSHRTR_BILLING_ENABLED=false
 AZSHRTR_BILLING_CURRENCY=USD</code></pre>
-    <p>
-        Azshrtr Cloud: enable billing and configure Dodo. Sync the yearly Pro product with:
-    </p>
+    <p>Azshrtr Cloud: enable billing, then sync the yearly Pro product and webhook:</p>
     <pre><code>php artisan setup:dodo --webhook=https://azshrtr.com/api/v1/webhooks/dodo</code></pre>
-    <div class="overflow-x-auto rounded-md border border-mist/60">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-fog/60 text-ink">
-                <tr>
-                    <th class="px-3 py-2 font-semibold">Variable</th>
-                    <th class="px-3 py-2 font-semibold">Notes</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-mist/50">
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">DODO_PAYMENTS_API_KEY</td>
-                    <td class="px-3 py-2">Required when billing is enabled.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">DODO_PAYMENTS_WEBHOOK_SECRET</td>
-                    <td class="px-3 py-2">Webhook signature verification for <code>POST /api/v1/webhooks/dodo</code>.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">DODO_PAYMENTS_ENVIRONMENT</td>
-                    <td class="px-3 py-2"><code>test_mode</code> or live.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">DODO_PAYMENTS_BASE_URL</td>
-                    <td class="px-3 py-2">Default test: <code>https://test.dodopayments.com</code>.</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">DODO_PRODUCT_PRO</td>
-                    <td class="px-3 py-2">Yearly Pro product id (written by <code>setup:dodo</code>).</td>
-                </tr>
-                <tr>
-                    <td class="px-3 py-2 font-mono text-xs">DODO_PAYMENTS_RETURN_URL</td>
-                    <td class="px-3 py-2">Supports <code>{organization_id}</code> placeholder.</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    <p>See <a href="{{ route('docs.show', ['page' => 'billing']) }}" class="mkt-link">Billing</a> for plan limits and checkout behaviour.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Variable</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>DODO_PAYMENTS_API_KEY</code></td>
+                <td>Required when billing is enabled.</td>
+            </tr>
+            <tr>
+                <td><code>DODO_PAYMENTS_WEBHOOK_SECRET</code></td>
+                <td>Verifies signatures on <code>POST /api/v1/webhooks/dodo</code>.</td>
+            </tr>
+            <tr>
+                <td><code>DODO_PAYMENTS_ENVIRONMENT</code></td>
+                <td><code>test_mode</code> or live.</td>
+            </tr>
+            <tr>
+                <td><code>DODO_PAYMENTS_BASE_URL</code></td>
+                <td>Defaults to <code>https://test.dodopayments.com</code> in test mode.</td>
+            </tr>
+            <tr>
+                <td><code>DODO_PRODUCT_PRO</code></td>
+                <td>Yearly Pro product id written by <code>setup:dodo</code>.</td>
+            </tr>
+            <tr>
+                <td><code>DODO_PAYMENTS_RETURN_URL</code></td>
+                <td>Supports the <code>{organization_id}</code> placeholder.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>See <a href="{{ route('docs.show', ['page' => 'billing']) }}">Billing</a> for plan limits and cancellation behavior.</p>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Custom domains (Cloudflare for SaaS)</h2>
+    <h2>Custom domains</h2>
     <pre><code>CLOUDFLARE_CUSTOM_HOSTNAMES_ENABLED=false
-# CLOUDFLARE_API_TOKEN=   # Zone → SSL and Certificates → Edit (Custom Hostnames)
+# CLOUDFLARE_API_TOKEN=
 # CLOUDFLARE_ZONE_ID=
 # CLOUDFLARE_CUSTOM_HOSTNAME_SSL_METHOD=txt</code></pre>
     <p>
-        When enabled, adding a domain creates a Cloudflare Custom Hostname and stores CNAME / ownership / SSL TXT instructions.
-        When disabled, Verify uses DNS TXT via <code>AZSHRTR_DOMAIN_DNS_VERIFY</code>.
-        Details: <a href="{{ route('docs.show', ['page' => 'custom-domains']) }}" class="mkt-link">Custom domains</a>.
+        With Cloudflare for SaaS enabled, adding a domain creates a Custom Hostname and stores CNAME, ownership, and SSL instructions.
+        Without it, verification falls back to DNS TXT.
+        Details: <a href="{{ route('docs.show', ['page' => 'custom-domains']) }}">Custom domains</a>.
     </p>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Console social login</h2>
-    <p>Leave empty to disable. Callbacks:</p>
-    <ul class="list-disc space-y-1 pl-5">
+    <h2>Console social login</h2>
+    <p>Leave blank to disable. Redirect URIs:</p>
+    <ul>
         <li>Google → <code>{APP_URL}/console/auth/google/callback</code></li>
         <li>GitHub → <code>{APP_URL}/console/auth/github/callback</code></li>
     </ul>
@@ -190,32 +172,28 @@ CONSOLE_GOOGLE_CLIENT_SECRET=
 CONSOLE_GITHUB_CLIENT_ID=
 CONSOLE_GITHUB_CLIENT_SECRET=</code></pre>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Mail &amp; marketing</h2>
+    <h2>Mail and analytics</h2>
     <p>
-        Default mailer is <code>log</code>. Configure SMTP (or your provider) for password resets and usage alerts in production.
-        Optional SEO / analytics IDs:
-        <code>GOOGLE_SITE_VERIFICATION</code>,
-        <code>GOOGLE_TAG_MANAGER_ID</code>,
-        <code>GOOGLE_ANALYTICS_ID</code>.
-        Scripts load only when set.
+        The default mailer is <code>log</code>. Configure SMTP for password resets and usage alerts in production.
+        Optional tags — <code>GOOGLE_SITE_VERIFICATION</code>, <code>GOOGLE_TAG_MANAGER_ID</code>, and
+        <code>GOOGLE_ANALYTICS_ID</code> — load only when set.
     </p>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Scheduler</h2>
-    <p>Required cron (minimum every minute):</p>
-    <pre><code>* * * * * cd /path/to/azshrtr && php artisan schedule:run >> /dev/null 2>&1</code></pre>
-    <ul class="list-disc space-y-1 pl-5">
+    <h2>Scheduler</h2>
+    <pre><code>* * * * * cd /path/to/azshrtr &amp;&amp; php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1</code></pre>
+    <ul>
         <li><code>links:purge-expired</code> — every minute</li>
         <li><code>queue:work --stop-when-empty</code> — every minute when <code>AZSHRTR_CRON_QUEUE=true</code></li>
         <li><code>billing:apply-cancellations</code> — hourly</li>
         <li><code>domains:sync-cloudflare</code> — hourly</li>
-        <li><code>api-logs:aggregate</code> — hourly (rolls raw hits &gt;24h into hourly aggregates)</li>
-        <li><code>audit:prune</code> / <code>api-logs:prune</code> / <code>clicks:prune</code> — daily, batched, plan retention (Free: audit/API 7d, clicks 30d; Pro: audit/API 90d, clicks 365d)</li>
+        <li><code>api-logs:aggregate</code> — hourly (rolls raw hits older than 24h into aggregates)</li>
+        <li><code>audit:prune</code>, <code>api-logs:prune</code>, <code>clicks:prune</code> — daily, batched, plan retention (Free: audit/API 7d, clicks 30d; Pro: audit/API 90d, clicks 365d)</li>
     </ul>
 
-    <h2 class="font-display pt-6 text-xl font-semibold text-ink">Preflight</h2>
+    <h2>Preflight</h2>
     <pre><code>php artisan azshrtr:launch-check</code></pre>
     <p>
-        Checks PHP extensions, database connectivity, billing env, and reminds you about cron.
-        Full reference remains in the repo <code>.env.example</code>.
+        Checks PHP extensions, database connectivity, and billing environment, then reminds you about cron.
+        The complete list of variables lives in the repository's <code>.env.example</code>.
     </p>
 @endsection

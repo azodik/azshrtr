@@ -57,4 +57,48 @@ class OpenApiAndDocsTest extends TestCase
             ->assertSee('Checkout, cancel, or resume Pro billing', false)
             ->assertSee('How long are audit, API, and click logs kept?', false);
     }
+
+    #[Test]
+    public function api_reference_has_descriptions_examples_and_friendly_tags(): void
+    {
+        $spec = $this->get('/docs/api.json')->assertOk()->json();
+
+        $tags = collect($spec['tags'] ?? []);
+        $this->assertNotEmpty($tags);
+        foreach ($tags as $tag) {
+            $this->assertNotEmpty($tag['description'] ?? null, "Tag {$tag['name']} is missing a description.");
+        }
+
+        $operations = collect($spec['paths'])->reduce(function ($carry, $path) {
+            foreach ($path as $operation) {
+                if (is_array($operation)) {
+                    $carry->push($operation);
+                }
+            }
+
+            return $carry;
+        }, collect());
+
+        $linkStore = $operations->firstWhere('operationId', 'link.store');
+        $this->assertSame('Create a short link', $linkStore['summary']);
+        $this->assertNotEmpty($linkStore['description']);
+        $this->assertSame('https://example.com/launch', $linkStore['requestBody']['content']['application/json']['example']['destination_url']);
+        $this->assertArrayHasKey('example', $linkStore['responses']['201']['content']['application/json']);
+
+        foreach ($operations as $operation) {
+            $this->assertNotEmpty($operation['summary'] ?? null, "Missing summary for {$operation['operationId']}.");
+            foreach ($operation['responses'] ?? [] as $code => $response) {
+                if (! str_starts_with((string) $code, '2') || ! is_array($response)) {
+                    continue;
+                }
+                $media = $response['content']['application/json'] ?? null;
+                if (is_array($media)) {
+                    $this->assertTrue(
+                        isset($media['example']) || isset($media['examples']),
+                        "Missing response example for {$operation['operationId']} ({$code}).",
+                    );
+                }
+            }
+        }
+    }
 }

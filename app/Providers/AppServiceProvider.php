@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Support\OpenApi\ApiReferenceEnricher;
+use Dedoc\Scramble\Scramble;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
@@ -27,6 +29,8 @@ class AppServiceProvider extends ServiceProvider
         }
 
         Gate::define('viewApiDocs', static fn (): bool => true);
+
+        Scramble::afterOpenApiGenerated(new ApiReferenceEnricher);
 
         ResetPassword::createUrlUsing(function (mixed $notifiable, string $token): string {
             $email = $notifiable instanceof User ? $notifiable->email : '';

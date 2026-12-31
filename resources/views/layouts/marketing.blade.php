@@ -105,8 +105,6 @@
 
             <nav class="hidden items-center gap-8 text-[0.9rem] text-ink-soft/70 md:flex" aria-label="Primary">
                 <a href="{{ route('home') }}#features" class="transition-colors hover:text-ink">Features</a>
-                <a href="{{ route('home') }}#api" class="transition-colors hover:text-ink">API</a>
-                <a href="{{ route('home') }}#deploy" class="transition-colors hover:text-ink">Deploy</a>
                 <a href="{{ route('console', ['any' => 'demo']) }}" class="transition-colors hover:text-ink">Live demo</a>
                 <a href="{{ route('docs.index') }}" class="transition-colors hover:text-ink">Docs</a>
                 <a href="{{ route('scramble.docs.ui') }}" class="transition-colors hover:text-ink">API docs</a>
@@ -164,8 +162,6 @@
         <div id="mobile-nav" class="hidden border-t border-mist bg-paper md:hidden" hidden>
             <nav class="mkt-shell flex flex-col gap-0.5 py-3" aria-label="Mobile">
                 <a href="{{ route('home') }}#features" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Features</a>
-                <a href="{{ route('home') }}#api" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">API</a>
-                <a href="{{ route('home') }}#deploy" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Deploy</a>
                 <a href="{{ route('console', ['any' => 'demo']) }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Live demo</a>
                 <a href="{{ route('docs.index') }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">Docs</a>
                 <a href="{{ route('scramble.docs.ui') }}" class="px-2 py-3 text-base text-ink-soft/80 hover:text-ink">API docs</a>
