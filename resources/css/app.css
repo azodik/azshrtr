@@ -2234,3 +2234,64 @@ html.dark .mkt-terminal .prompt {
 html.dark .mkt-faq-body p {
     color: color-mix(in oklab, var(--color-ink-soft) 92%, transparent);
 }
+
+.mkt-feature-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-mist);
+    background: var(--color-paper);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mkt-feature-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-teal), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.mkt-feature-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--color-teal) 40%, var(--color-mist));
+    box-shadow: var(--shadow-pop);
+}
+
+.mkt-feature-card:hover::before {
+    opacity: 1;
+}
+
+.mkt-feature-icon {
+    display: inline-flex;
+    height: 2.6rem;
+    width: 2.6rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--color-teal) 22%, var(--color-mist));
+    background: color-mix(in oklab, var(--color-teal) 10%, transparent);
+    color: var(--color-teal-deep);
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.mkt-feature-card:hover .mkt-feature-icon {
+    background: color-mix(in oklab, var(--color-teal) 16%, transparent);
+}
+
+.mkt-feature-index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
+}
+
+.mkt-feature-card--wide {
+    flex-direction: column;
+}
