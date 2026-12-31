@@ -110,7 +110,7 @@ return [
             'authentication' => [
                 'preferredSecurityScheme' => 'bearerAuth',
             ],
-            'customCss' => ".t-doc__sidebar::before { content: ''; display: block; height: 36px; margin: 14px 16px 6px; background: url('/images/mark.svg') no-repeat left center / 32px auto; }",
+            'customCss' => ".t-doc__sidebar::before { content: 'azshrtr'; display: flex; align-items: center; height: 36px; margin: 14px 16px 6px; padding-left: 42px; background: url('/images/mark.svg') no-repeat left center / 32px auto; font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: var(--scalar-color-1, #0f172a); }",
         ],
         'fabric' => [
             'view' => 'scramble::fabric',
