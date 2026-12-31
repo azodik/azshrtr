@@ -1,3 +1,4 @@
+import { Copy, Download, ShieldCheck } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -147,6 +148,7 @@ export function MfaPanel() {
             </p>
             {!mfa?.mfa_enabled && !setupSecret ? (
                 <Button type="button" loading={mfaSetupPending} onClick={() => void beginMfa()}>
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     {mfaSetupPending
                         ? t('console.settings.mfa.setup_pending')
                         : t('console.settings.mfa.setup')}
@@ -170,6 +172,7 @@ export function MfaPanel() {
                         className="w-full max-w-xs rounded-md border border-mist bg-paper px-3 py-2 disabled:opacity-60"
                     />
                     <Button type="submit" loading={mfaConfirmPending}>
+                        <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                         {mfaConfirmPending
                             ? t('console.settings.mfa.confirm_pending')
                             : t('console.settings.mfa.confirm')}
@@ -193,6 +196,7 @@ export function MfaPanel() {
                             className="min-w-[16rem] flex-1 rounded-md border border-mist bg-paper px-3 py-2 disabled:opacity-60 sm:max-w-sm"
                         />
                         <Button type="submit" variant="danger" loading={mfaDisablePending}>
+                            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                             {mfaDisablePending
                                 ? t('console.settings.mfa.disable_pending')
                                 : t('console.settings.mfa.disable')}
@@ -216,6 +220,7 @@ export function MfaPanel() {
                     </ul>
                     <div className="flex flex-wrap gap-2">
                         <Button type="button" variant="secondary" onClick={downloadRecoveryCodes}>
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('console.settings.mfa.download_codes')}
                         </Button>
                         <Button
@@ -223,6 +228,7 @@ export function MfaPanel() {
                             variant="outline"
                             onClick={() => void copyRecoveryCodes()}
                         >
+                            <Copy className="h-4 w-4" aria-hidden="true" />
                             {codesCopied
                                 ? t('common.copied')
                                 : t('console.settings.mfa.copy_codes')}

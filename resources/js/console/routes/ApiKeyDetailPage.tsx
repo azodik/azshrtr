@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { DetailSkeleton } from '@/components/DetailSkeleton';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
@@ -39,7 +40,7 @@ export function ApiKeyDetailPage() {
     if (!org || !orgId || !apiKeyId) return null;
 
     if (!key) {
-        return <p className="text-sm text-ink-soft">{t('common.detail.loading')}</p>;
+        return <DetailSkeleton />;
     }
 
     return (

@@ -1,3 +1,4 @@
+import { UserPlus } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useAuth } from '@/auth/AuthContext';
@@ -152,6 +153,7 @@ export function RegisterPage() {
                     </span>
                 </label>
                 <Button type="submit" className="w-full" disabled={pending || !acceptedTerms}>
+                    <UserPlus className="h-4 w-4" aria-hidden="true" />
                     {pending ? t('auth.register.submitting') : t('auth.register.submit')}
                 </Button>
                 <p className="text-center text-sm text-ink-soft">

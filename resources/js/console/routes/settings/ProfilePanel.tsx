@@ -1,3 +1,4 @@
+import { Save } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useAuth } from '@/auth/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -60,6 +61,7 @@ export function ProfilePanel() {
                 {t('console.settings.profile.email', { email: user.email })}
             </p>
             <Button type="submit" loading={profilePending}>
+                <Save className="h-4 w-4" aria-hidden="true" />
                 {profilePending ? t('common.saving') : t('console.settings.profile.save')}
             </Button>
         </form>

@@ -1,4 +1,4 @@
-import { FileText } from 'lucide-react';
+import { Download, Eye, FileText, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { EmptyState } from '@/components/EmptyState';
@@ -134,6 +134,7 @@ export function AuditPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('csv')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         <Button
@@ -142,6 +143,7 @@ export function AuditPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('json')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('common.download_json')}
                         </Button>
                     </>
@@ -194,6 +196,7 @@ export function AuditPage() {
                                     </Button>
                                 ) : (
                                     <Button type="button" variant="outline" onClick={clearFilters}>
+                                        <X className="h-4 w-4" aria-hidden="true" />
                                         {t('common.clear_filters')}
                                     </Button>
                                 )
@@ -213,6 +216,7 @@ export function AuditPage() {
                                                 actions={[
                                                     {
                                                         key: 'view',
+                                                        icon: Eye,
                                                         label: t('common.view'),
                                                         to: `/${orgId}/audit/${r.id}`,
                                                     },

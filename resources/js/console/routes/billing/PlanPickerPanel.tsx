@@ -1,3 +1,4 @@
+import { Check, Crown, Sparkles } from 'lucide-react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
@@ -43,6 +44,7 @@ export function PlanPickerPanel({
                     variant={selected === 'free' ? 'default' : 'outline'}
                     onClick={() => onChoose('free')}
                 >
+                    <Check className="h-4 w-4" aria-hidden="true" />
                     {t('console.billing.plan_free')}
                 </Button>
                 <Button
@@ -50,6 +52,7 @@ export function PlanPickerPanel({
                     variant={selected === 'pro' ? 'default' : 'outline'}
                     onClick={() => onChoose('pro')}
                 >
+                    <Crown className="h-4 w-4" aria-hidden="true" />
                     {t('console.billing.plan_pro')}
                 </Button>
             </div>
@@ -62,6 +65,7 @@ export function PlanPickerPanel({
                         onClick={onCheckout}
                         className="w-full sm:w-auto"
                     >
+                        <Sparkles className="h-4 w-4" aria-hidden="true" />
                         {pending ? t('common.loading') : t('console.billing.continue_pro_checkout')}
                     </Button>
                 ) : (
@@ -71,6 +75,7 @@ export function PlanPickerPanel({
                 )
             ) : (
                 <Button type="button" onClick={onContinueFree} className="w-full sm:w-auto">
+                    <Check className="h-4 w-4" aria-hidden="true" />
                     {t('console.billing.continue_free')}
                 </Button>
             )}

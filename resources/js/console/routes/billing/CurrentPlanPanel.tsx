@@ -1,3 +1,4 @@
+import { Check, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
 import { formatWhen } from '@/lib/format';
@@ -51,6 +52,7 @@ export function CurrentPlanPanel({
                         onClick={onCheckout}
                         className="w-full sm:w-auto"
                     >
+                        <Sparkles className="h-4 w-4" aria-hidden="true" />
                         {pending ? t('common.loading') : t('console.billing.upgrade_pro')}
                     </Button>
                 ) : null}
@@ -66,6 +68,7 @@ export function CurrentPlanPanel({
                                 onClick={onDowngrade}
                                 className="w-full sm:w-auto"
                             >
+                                <Check className="h-4 w-4" aria-hidden="true" />
                                 {t('console.billing.downgrade_free')}
                             </Button>
                         ) : null}
@@ -84,6 +87,7 @@ export function CurrentPlanPanel({
                                 onClick={onKeepPro}
                                 className="w-full sm:w-auto"
                             >
+                                <Sparkles className="h-4 w-4" aria-hidden="true" />
                                 {pending ? t('common.loading') : t('console.billing.keep_pro')}
                             </Button>
                         ) : null}

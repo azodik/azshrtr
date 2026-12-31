@@ -1,4 +1,4 @@
-import { QrCode } from 'lucide-react';
+import { Download, Eye, QrCode, Trash2, X } from 'lucide-react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { SelectableCard } from '@/components/cards/SelectableCard';
 import { EmptyState } from '@/components/EmptyState';
@@ -108,6 +108,7 @@ export function QrHistory({
                             description={t('console.qr.history_no_results_description')}
                             action={
                                 <Button type="button" variant="outline" onClick={list.clearFilters}>
+                                    <X className="h-4 w-4" aria-hidden="true" />
                                     {t('common.clear_filters')}
                                 </Button>
                             }
@@ -149,16 +150,19 @@ export function QrHistory({
                                     actions={[
                                         {
                                             key: 'view',
+                                            icon: Eye,
                                             label: t('common.view'),
                                             to: `/${orgId}/qr/${row.id}`,
                                         },
                                         {
                                             key: 'download',
+                                            icon: Download,
                                             label: t('console.qr.history_download'),
                                             onSelect: () => onDownloadSvg(row.id),
                                         },
                                         {
                                             key: 'delete',
+                                            icon: Trash2,
                                             label: t('common.delete'),
                                             destructive: true,
                                             onSelect: () => onDeleteIds([row.id]),
@@ -190,16 +194,19 @@ export function QrHistory({
                                                     actions={[
                                                         {
                                                             key: 'view',
+                                                            icon: Eye,
                                                             label: t('common.view'),
                                                             to: `/${orgId}/qr/${row.id}`,
                                                         },
                                                         {
                                                             key: 'download',
+                                                            icon: Download,
                                                             label: t('console.qr.history_download'),
                                                             onSelect: () => onDownloadSvg(row.id),
                                                         },
                                                         {
                                                             key: 'delete',
+                                                            icon: Trash2,
                                                             label: t('common.delete'),
                                                             destructive: true,
                                                             onSelect: () => onDeleteIds([row.id]),

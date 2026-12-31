@@ -5,6 +5,7 @@ import {
     HorizontalTotalsChart,
     ShareDonutChart,
 } from '@/components/analytics/Charts';
+import { DashboardSkeleton } from '@/components/DashboardSkeleton';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -97,9 +98,7 @@ export function AnalyticsPage() {
                 }
             />
 
-            {data === null ? (
-                <p className="text-sm text-ink-soft">{t('console.analytics.loading')}</p>
-            ) : null}
+            {data === null ? <DashboardSkeleton /> : null}
 
             {empty ? (
                 <EmptyState

@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { type AuthOrganization, useAuth } from '@/auth/AuthContext';
@@ -81,6 +82,7 @@ export function InvitePage() {
                             disabled={pending}
                             onClick={() => void accept()}
                         >
+                            <Check className="h-4 w-4" aria-hidden="true" />
                             {pending ? t('auth.invite.accepting') : t('auth.invite.accept')}
                         </Button>
                     )}

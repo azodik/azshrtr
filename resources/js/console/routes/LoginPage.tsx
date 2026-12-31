@@ -1,3 +1,4 @@
+import { Check, LogIn, Send, Sparkles } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { type AuthUser, useAuth } from '@/auth/AuthContext';
@@ -253,6 +254,7 @@ export function LoginPage() {
                                 </Button>
                             </div>
                             <Button type="submit" className="w-full" disabled={pending}>
+                                <LogIn className="h-4 w-4" aria-hidden="true" />
                                 {pending ? t('auth.login.submitting') : t('auth.login.submit')}
                             </Button>
                             <div className="relative py-1 text-center">
@@ -265,6 +267,7 @@ export function LoginPage() {
                                 disabled={pending}
                                 onClick={() => void onDemoLogin()}
                             >
+                                <Sparkles className="h-4 w-4" aria-hidden="true" />
                                 Explore the live demo
                             </Button>
                         </form>
@@ -283,6 +286,7 @@ export function LoginPage() {
                                 />
                             </div>
                             <Button type="submit" className="w-full" disabled={pending}>
+                                <Check className="h-4 w-4" aria-hidden="true" />
                                 {pending
                                     ? t('auth.login.mfa_submitting')
                                     : t('auth.login.mfa_submit')}
@@ -303,6 +307,7 @@ export function LoginPage() {
                                 />
                             </div>
                             <Button type="submit" className="w-full" disabled={pending}>
+                                <Send className="h-4 w-4" aria-hidden="true" />
                                 {pending
                                     ? t('auth.login.email_code_sending')
                                     : t('auth.login.email_code_send')}
@@ -325,6 +330,7 @@ export function LoginPage() {
                                 />
                             </div>
                             <Button type="submit" className="w-full" disabled={pending}>
+                                <Check className="h-4 w-4" aria-hidden="true" />
                                 {pending
                                     ? t('auth.login.email_code_verifying')
                                     : t('auth.login.email_code_verify')}

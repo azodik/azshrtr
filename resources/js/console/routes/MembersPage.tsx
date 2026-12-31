@@ -1,3 +1,4 @@
+import { Download, UserPlus } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
 import { ListControls } from '@/components/ListControls';
@@ -177,6 +178,7 @@ export function MembersPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('csv')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         <Button
@@ -185,10 +187,12 @@ export function MembersPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('json')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('common.download_json')}
                         </Button>
                         {canManage ? (
                             <Button type="button" onClick={() => setInviteOpen(true)}>
+                                <UserPlus className="h-4 w-4" aria-hidden="true" />
                                 {t('console.members.invite')}
                             </Button>
                         ) : null}

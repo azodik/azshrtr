@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react';
+import { Ban, Copy, Send, Users } from 'lucide-react';
 import { EmptyState } from '@/components/EmptyState';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -68,6 +68,7 @@ export function InvitationsCard({
                                             disabled={resendingId === invite.id}
                                             onClick={() => onResend(invite)}
                                         >
+                                            <Send className="h-4 w-4" aria-hidden="true" />
                                             {resendingId === invite.id
                                                 ? t('console.members.resending')
                                                 : t('console.members.resend')}
@@ -84,6 +85,7 @@ export function InvitationsCard({
                                                 }
                                             }}
                                         >
+                                            <Copy className="h-4 w-4" aria-hidden="true" />
                                             {t('console.members.copy_link')}
                                         </Button>
                                     ) : null}
@@ -94,6 +96,7 @@ export function InvitationsCard({
                                             size="sm"
                                             onClick={() => onRevoke(invite.id)}
                                         >
+                                            <Ban className="h-4 w-4" aria-hidden="true" />
                                             {t('console.members.revoke')}
                                         </Button>
                                     ) : null}

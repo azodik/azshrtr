@@ -1,6 +1,8 @@
+import { ArrowLeft, Download, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { DetailSkeleton } from '@/components/DetailSkeleton';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/useI18n';
@@ -44,7 +46,7 @@ export function QrDetailPage() {
     if (!org || !orgId || !qrId) return null;
 
     if (!qr || svg === null) {
-        return <p className="text-sm text-ink-soft">{t('common.detail.loading')}</p>;
+        return <DetailSkeleton />;
     }
 
     const onDownload = async () => {
@@ -71,7 +73,10 @@ export function QrDetailPage() {
                 action={
                     <>
                         <Button asChild variant="outline">
-                            <Link to={`/${orgId}/qr`}>{t('common.back')}</Link>
+                            <Link to={`/${orgId}/qr`}>
+                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                                {t('common.back')}
+                            </Link>
                         </Button>
                         <Button
                             type="button"
@@ -79,6 +84,7 @@ export function QrDetailPage() {
                             disabled={downloading}
                             onClick={() => void onDownload()}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('console.qr.download_svg')}
                         </Button>
                         <Button
@@ -86,6 +92,7 @@ export function QrDetailPage() {
                             variant="danger"
                             onClick={() => setConfirmDelete(true)}
                         >
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
                             {t('common.delete')}
                         </Button>
                     </>

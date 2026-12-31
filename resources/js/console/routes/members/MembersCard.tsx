@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react';
+import { Eye, Trash2, Users, X } from 'lucide-react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { SelectableCard } from '@/components/cards/SelectableCard';
 import { EmptyState } from '@/components/EmptyState';
@@ -79,10 +79,11 @@ export function MembersCard({
                     <EmptyState
                         icon={Users}
                         className="border-0 bg-transparent px-0 py-6"
-                        title={t('console.members.team')}
-                        description={t('console.members.load_error')}
+                        title={t('console.members.no_results_title')}
+                        description={t('console.members.no_results_description')}
                         action={
                             <Button type="button" variant="outline" onClick={onClearFilters}>
+                                <X className="h-4 w-4" aria-hidden="true" />
                                 {t('common.clear_filters')}
                             </Button>
                         }
@@ -93,8 +94,8 @@ export function MembersCard({
                     <EmptyState
                         icon={Users}
                         className="border-0 bg-transparent px-0 py-6"
-                        title={t('console.members.team')}
-                        description={t('console.members.description')}
+                        title={t('console.members.empty_title')}
+                        description={t('console.members.empty_description')}
                     />
                 ) : null}
 
@@ -123,6 +124,7 @@ export function MembersCard({
                                 actions={[
                                     {
                                         key: 'view',
+                                        icon: Eye,
                                         label: t('common.view'),
                                         to: `/${orgId}/members/${member.id}`,
                                     },
@@ -130,6 +132,7 @@ export function MembersCard({
                                         ? [
                                               {
                                                   key: 'remove',
+                                                  icon: Trash2,
                                                   label: t('console.members.remove'),
                                                   destructive: true,
                                                   onSelect: () => onDeleteIds([member.id]),
@@ -171,6 +174,7 @@ export function MembersCard({
                                                 actions={[
                                                     {
                                                         key: 'view',
+                                                        icon: Eye,
                                                         label: t('common.view'),
                                                         to: `/${orgId}/members/${member.id}`,
                                                     },
@@ -178,6 +182,7 @@ export function MembersCard({
                                                         ? [
                                                               {
                                                                   key: 'remove',
+                                                                  icon: Trash2,
                                                                   label: t(
                                                                       'console.members.remove',
                                                                   ),
