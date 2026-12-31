@@ -68,7 +68,7 @@
     "src": "_syne-800-normal-EehdNYzx.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DjSgELcq.css",
+    "file": "assets/app-DTPfhsq2.css",
     "name": "app",
     "names": [
       "app.css"
@@ -83,7 +83,7 @@
     "isEntry": true
   },
   "resources/js/console/main.tsx": {
-    "file": "assets/main-CLCLz8fs.js",
+    "file": "assets/main-B8ZHP80m.js",
     "name": "main",
     "src": "resources/js/console/main.tsx",
     "isEntry": true,

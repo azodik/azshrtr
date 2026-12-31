@@ -1,3 +1,4 @@
+import { Check, Copy, Send, X } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -65,9 +66,11 @@ export function InviteDialog({
                                 variant="outline"
                                 onClick={() => onCopy(inviteUrl)}
                             >
+                                <Copy className="h-4 w-4" aria-hidden="true" />
                                 {t('console.members.copy_link')}
                             </Button>
                             <Button type="button" onClick={() => onOpenChange(false)}>
+                                <Check className="h-4 w-4" aria-hidden="true" />
                                 {t('common.done')}
                             </Button>
                         </div>
@@ -107,9 +110,11 @@ export function InviteDialog({
                                 variant="outline"
                                 onClick={() => onOpenChange(false)}
                             >
+                                <X className="h-4 w-4" aria-hidden="true" />
                                 {t('common.cancel')}
                             </Button>
                             <Button type="submit" disabled={pending}>
+                                <Send className="h-4 w-4" aria-hidden="true" />
                                 {pending
                                     ? t('console.members.sending')
                                     : t('console.members.send_invite')}

@@ -1,4 +1,4 @@
-import { ScrollText } from 'lucide-react';
+import { Download, Eye, ScrollText, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { EmptyState } from '@/components/EmptyState';
@@ -181,6 +181,7 @@ export function ApiLogsPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('csv')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         <Button
@@ -189,6 +190,7 @@ export function ApiLogsPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('json')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('common.download_json')}
                         </Button>
                     </>
@@ -198,10 +200,22 @@ export function ApiLogsPage() {
             {metrics ? (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {[
-                        { label: 'Requests', value: metrics.requests.toLocaleString() },
-                        { label: 'Billable', value: metrics.billable_requests.toLocaleString() },
-                        { label: 'Error rate', value: `${metrics.error_rate}%` },
-                        { label: 'Avg latency', value: `${metrics.average_latency_ms} ms` },
+                        {
+                            label: t('console.api_logs.metric_requests'),
+                            value: metrics.requests.toLocaleString(),
+                        },
+                        {
+                            label: t('console.api_logs.metric_billable'),
+                            value: metrics.billable_requests.toLocaleString(),
+                        },
+                        {
+                            label: t('console.api_logs.metric_error_rate'),
+                            value: `${metrics.error_rate}%`,
+                        },
+                        {
+                            label: t('console.api_logs.metric_avg_latency'),
+                            value: `${metrics.average_latency_ms} ms`,
+                        },
                     ].map((card) => (
                         <div key={card.label} className="console-panel px-4 py-3">
                             <p className="text-xs font-medium tracking-wide text-ink-soft/70 uppercase">
@@ -266,6 +280,7 @@ export function ApiLogsPage() {
                             action={
                                 !isEmpty ? (
                                     <Button type="button" variant="outline" onClick={clearFilters}>
+                                        <X className="h-4 w-4" aria-hidden="true" />
                                         {t('common.clear_filters')}
                                     </Button>
                                 ) : undefined
@@ -358,6 +373,7 @@ export function ApiLogsPage() {
                                                         actions={[
                                                             {
                                                                 key: 'view',
+                                                                icon: Eye,
                                                                 label: t('common.view'),
                                                                 to: `/${orgId}/api-logs/${r.id}`,
                                                             },

@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
@@ -210,6 +211,7 @@ export function QrPage() {
                             disabled={downloading}
                             onClick={() => void onDownloadList('csv')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         <Button
@@ -218,6 +220,7 @@ export function QrPage() {
                             disabled={downloading}
                             onClick={() => void onDownloadList('json')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('common.download_json')}
                         </Button>
                     </>

@@ -1,4 +1,4 @@
-import { MoreVertical } from 'lucide-react';
+import { type LucideIcon, MoreVertical } from 'lucide-react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,6 +13,7 @@ import { cn } from '@/lib/cn';
 export type RowAction = {
     key: string;
     label: string;
+    icon?: LucideIcon;
     onSelect?: () => void;
     to?: string;
     destructive?: boolean;
@@ -50,10 +51,15 @@ export function RowActions({ actions, label }: RowActionsProps) {
                         action.destructive && 'text-danger focus:bg-danger/5 focus:text-danger',
                     );
 
+                    const Icon = action.icon;
+
                     if (action.to) {
                         return (
                             <DropdownMenuItem key={action.key} asChild disabled={action.disabled}>
                                 <Link to={action.to} className={className}>
+                                    {Icon ? (
+                                        <Icon className="size-4 shrink-0" aria-hidden="true" />
+                                    ) : null}
                                     {action.label}
                                 </Link>
                             </DropdownMenuItem>
@@ -67,6 +73,7 @@ export function RowActions({ actions, label }: RowActionsProps) {
                             disabled={action.disabled}
                             onSelect={() => action.onSelect?.()}
                         >
+                            {Icon ? <Icon className="size-4 shrink-0" aria-hidden="true" /> : null}
                             {action.label}
                         </DropdownMenuItem>
                     );

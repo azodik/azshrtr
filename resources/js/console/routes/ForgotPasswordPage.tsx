@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
@@ -68,6 +69,7 @@ export function ForgotPasswordPage() {
                         />
                     </div>
                     <Button type="submit" className="w-full" disabled={pending}>
+                        <Send className="h-4 w-4" aria-hidden="true" />
                         {pending ? t('auth.forgot.submitting') : t('auth.forgot.submit')}
                     </Button>
                 </form>

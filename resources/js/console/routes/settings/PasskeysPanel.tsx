@@ -1,3 +1,4 @@
+import { KeyRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
 import { Button } from '@/components/ui/button';
@@ -92,6 +93,7 @@ export function PasskeysPanel() {
                         loading={passkeyPending}
                         onClick={() => void registerPasskey()}
                     >
+                        <KeyRound className="h-4 w-4" aria-hidden="true" />
                         {passkeyPending
                             ? t('console.settings.passkeys.adding')
                             : t('console.settings.passkeys.add')}

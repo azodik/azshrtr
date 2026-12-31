@@ -1,3 +1,4 @@
+import { Save } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { PasswordInput } from '@/components/PasswordInput';
 import { Button } from '@/components/ui/button';
@@ -66,6 +67,7 @@ export function PasswordPanel() {
                 onChange={(e) => setPasswordConfirmation(e.target.value)}
             />
             <Button type="submit" loading={passwordPending}>
+                <Save className="h-4 w-4" aria-hidden="true" />
                 {passwordPending ? t('common.saving') : t('console.settings.password.update')}
             </Button>
         </form>

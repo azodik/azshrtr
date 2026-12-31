@@ -1,6 +1,8 @@
+import { ArrowLeft, Save, Trash2 } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { DetailSkeleton } from '@/components/DetailSkeleton';
 import { PageHeader } from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -49,7 +51,7 @@ export function LinkDetailPage() {
     if (!org || !orgId || !linkId) return null;
 
     if (link === null) {
-        return <p className="text-sm text-ink-soft">{t('common.detail.loading')}</p>;
+        return <DetailSkeleton />;
     }
 
     const short = link.short_url ?? absoluteShortUrl(link.code);
@@ -100,13 +102,17 @@ export function LinkDetailPage() {
                 action={
                     <>
                         <Button asChild variant="outline">
-                            <Link to={`/${orgId}/links`}>{t('common.back')}</Link>
+                            <Link to={`/${orgId}/links`}>
+                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                                {t('common.back')}
+                            </Link>
                         </Button>
                         <Button
                             type="button"
                             variant="danger"
                             onClick={() => setConfirmDelete(true)}
                         >
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
                             {t('common.delete')}
                         </Button>
                     </>
@@ -166,6 +172,7 @@ export function LinkDetailPage() {
                     />
                 </div>
                 <Button type="submit" disabled={pending}>
+                    <Save className="h-4 w-4" aria-hidden="true" />
                     {pending ? t('common.saving') : t('common.save')}
                 </Button>
             </form>

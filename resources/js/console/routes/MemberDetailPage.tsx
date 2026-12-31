@@ -1,6 +1,8 @@
+import { ArrowLeft, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
+import { DetailSkeleton } from '@/components/DetailSkeleton';
 import { PageHeader } from '@/components/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -53,7 +55,7 @@ export function MemberDetailPage() {
     if (!org || !orgId || !memberId) return null;
 
     if (!member) {
-        return <p className="text-sm text-ink-soft">{t('common.detail.loading')}</p>;
+        return <DetailSkeleton />;
     }
 
     const roleLabel = (value: string): string =>
@@ -88,7 +90,10 @@ export function MemberDetailPage() {
                 action={
                     <>
                         <Button asChild variant="outline">
-                            <Link to={`/${orgId}/members`}>{t('common.back')}</Link>
+                            <Link to={`/${orgId}/members`}>
+                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                                {t('common.back')}
+                            </Link>
                         </Button>
                         {canManage && member.role !== 'owner' ? (
                             <Button
@@ -96,6 +101,7 @@ export function MemberDetailPage() {
                                 variant="danger"
                                 onClick={() => setConfirmDelete(true)}
                             >
+                                <Trash2 className="h-4 w-4" aria-hidden="true" />
                                 {t('console.members.remove')}
                             </Button>
                         ) : null}

@@ -1,5 +1,6 @@
-import { Share2 } from 'lucide-react';
+import { Download, Eye, Globe, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
 import { SelectableCard } from '@/components/cards/SelectableCard';
@@ -17,6 +18,7 @@ import { ViewModeToggle } from '@/components/ViewModeToggle';
 import { useListState } from '@/hooks/useListState';
 import { useSelection } from '@/hooks/useSelection';
 import { useViewMode } from '@/hooks/useViewMode';
+
 import { useI18n } from '@/i18n/useI18n';
 import { ApiError, apiDelete, apiGet, apiPost } from '@/lib/api';
 import { downloadFromApi } from '@/lib/download';
@@ -42,6 +44,7 @@ type DomainsResponse = Paginated<DomainRow> & { cname_target?: string };
 
 export function DomainsPage() {
     const { t } = useI18n();
+    const navigate = useNavigate();
     const org = useActiveOrg();
     const orgId = org?.id;
     const list = useListState('created_at', 'desc', 25);
@@ -49,6 +52,7 @@ export function DomainsPage() {
     const [meta, setMeta] = useState<PaginationMeta>(emptyPaginationMeta());
     const [loading, setLoading] = useState(true);
     const [hostname, setHostname] = useState('');
+    const [cnameTarget, setCnameTarget] = useState<string | null>(null);
     const [pending, setPending] = useState(false);
     const [showForm, setShowForm] = useState(false);
     const [deleteIds, setDeleteIds] = useState<string[] | null>(null);
@@ -68,6 +72,7 @@ export function DomainsPage() {
                 if (cancelled) return;
                 setDomains(data.data ?? []);
                 setMeta(metaFromPaginated(data));
+                if (data.cname_target) setCnameTarget(data.cname_target);
             })
             .finally(() => {
                 if (!cancelled) setLoading(false);
@@ -82,8 +87,14 @@ export function DomainsPage() {
         if (!orgId) return;
         setPending(true);
         try {
-            await apiPost(`/api/v1/organizations/${orgId}/domains`, { hostname });
+            const created = await apiPost<{ domain: DomainRow }>(
+                `/api/v1/organizations/${orgId}/domains`,
+                { hostname },
+            );
             setHostname('');
+            if (created.domain) {
+                navigate(`/${orgId}/domains/${created.domain.id}`);
+            }
             setShowForm(false);
             list.setPage(1);
             list.refresh();
@@ -99,6 +110,24 @@ export function DomainsPage() {
             });
         } finally {
             setPending(false);
+        }
+    };
+
+    const onVerify = async (domainId: string) => {
+        if (!orgId) return;
+        try {
+            await apiPost(`/api/v1/organizations/${orgId}/domains/${domainId}/verify`);
+            toast.success(t('console.domains.verify_success_title'), {
+                description: t('console.domains.verify_success_description'),
+            });
+            list.refresh();
+        } catch (err) {
+            toast.error(t('console.domains.verify_error'), {
+                description:
+                    err instanceof ApiError
+                        ? err.message
+                        : t('console.domains.verify_error_description'),
+            });
         }
     };
 
@@ -138,13 +167,19 @@ export function DomainsPage() {
                     placeholder={t('console.domains.hostname_placeholder')}
                 />
             </div>
-            <p className="text-xs text-ink-soft">{t('console.domains.dns_hint')}</p>
+            <p className="text-xs text-ink-soft">
+                {cnameTarget
+                    ? t('console.domains.dns_hint_target', { target: cnameTarget })
+                    : t('console.domains.dns_hint')}
+            </p>
             <div className="flex flex-wrap gap-2">
                 <Button type="submit" disabled={pending}>
+                    <Plus className="h-4 w-4" aria-hidden="true" />
                     {pending ? t('console.domains.adding') : t('console.domains.add')}
                 </Button>
                 {!isEmpty ? (
                     <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
+                        <X className="h-4 w-4" aria-hidden="true" />
                         {t('common.cancel')}
                     </Button>
                 ) : null}
@@ -165,10 +200,12 @@ export function DomainsPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('csv')}
                         >
-                            {t('common.download_csv')}
+                            <Download className="h-4 w-4" aria-hidden="true" />
+                            {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         {!isEmpty && !showForm ? (
                             <Button type="button" onClick={() => setShowForm(true)}>
+                                <Plus className="h-4 w-4" aria-hidden="true" />
                                 {t('console.domains.add')}
                             </Button>
                         ) : null}
@@ -181,7 +218,7 @@ export function DomainsPage() {
             {isEmpty ? (
                 <>
                     <EmptyState
-                        icon={Share2}
+                        icon={Globe}
                         title={t('console.domains.empty_title')}
                         description={t('console.domains.empty_description')}
                     />
@@ -221,11 +258,12 @@ export function DomainsPage() {
 
                     {!loading && noResults ? (
                         <EmptyState
-                            icon={Share2}
+                            icon={Globe}
                             title={t('console.domains.empty_title')}
                             description={t('console.domains.empty_description')}
                             action={
                                 <Button type="button" variant="outline" onClick={list.clearFilters}>
+                                    <X className="h-4 w-4" aria-hidden="true" />
                                     {t('common.clear_filters')}
                                 </Button>
                             }
@@ -257,12 +295,24 @@ export function DomainsPage() {
                                     actions={[
                                         {
                                             key: 'view',
+                                            icon: Eye,
                                             label: t('common.view'),
                                             to: `/${orgId}/domains/${d.id}`,
                                         },
+                                        ...(!d.verified_at
+                                            ? [
+                                                  {
+                                                      key: 'verify',
+                                                      icon: ShieldCheck,
+                                                      label: t('console.domains.verify'),
+                                                      onSelect: () => void onVerify(d.id),
+                                                  },
+                                              ]
+                                            : []),
                                         {
                                             key: 'delete',
                                             label: t('console.domains.remove'),
+                                            icon: Trash2,
                                             destructive: true,
                                             onSelect: () => setDeleteIds([d.id]),
                                         },
@@ -293,6 +343,7 @@ export function DomainsPage() {
                                                     actions={[
                                                         {
                                                             key: 'view',
+                                                            icon: Eye,
                                                             label: t('common.view'),
                                                             to: `/${orgId}/domains/${d.id}`,
                                                         },
@@ -300,50 +351,19 @@ export function DomainsPage() {
                                                             ? [
                                                                   {
                                                                       key: 'verify',
+                                                                      icon: ShieldCheck,
                                                                       label: t(
                                                                           'console.domains.verify',
                                                                       ),
                                                                       onSelect: () =>
-                                                                          void apiPost(
-                                                                              `/api/v1/organizations/${orgId}/domains/${d.id}/verify`,
-                                                                          )
-                                                                              .then(() => {
-                                                                                  toast.success(
-                                                                                      t(
-                                                                                          'console.domains.verify_success_title',
-                                                                                      ),
-                                                                                      {
-                                                                                          description:
-                                                                                              t(
-                                                                                                  'console.domains.verify_success_description',
-                                                                                              ),
-                                                                                      },
-                                                                                  );
-                                                                                  list.refresh();
-                                                                              })
-                                                                              .catch(
-                                                                                  (err: unknown) =>
-                                                                                      toast.error(
-                                                                                          t(
-                                                                                              'console.domains.verify_error',
-                                                                                          ),
-                                                                                          {
-                                                                                              description:
-                                                                                                  err instanceof
-                                                                                                  ApiError
-                                                                                                      ? err.message
-                                                                                                      : t(
-                                                                                                            'console.domains.verify_error_description',
-                                                                                                        ),
-                                                                                          },
-                                                                                      ),
-                                                                              ),
+                                                                          void onVerify(d.id),
                                                                   },
                                                               ]
                                                             : []),
                                                         {
                                                             key: 'delete',
                                                             label: t('console.domains.remove'),
+                                                            icon: Trash2,
                                                             destructive: true,
                                                             onSelect: () => setDeleteIds([d.id]),
                                                         },

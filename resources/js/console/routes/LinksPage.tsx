@@ -1,4 +1,4 @@
-import { Link2 } from 'lucide-react';
+import { Copy, Download, Eye, Link2, Plus, QrCode, Trash2, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
@@ -13,6 +13,13 @@ import { SelectAllHeader, SelectableListRow } from '@/components/SelectableListR
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import { ViewModeToggle } from '@/components/ViewModeToggle';
 import { useListState } from '@/hooks/useListState';
 import { useSelection } from '@/hooks/useSelection';
@@ -51,6 +58,10 @@ export function LinksPage() {
     const [loading, setLoading] = useState(true);
     const [url, setUrl] = useState('');
     const [title, setTitle] = useState('');
+    const [domainId, setDomainId] = useState('platform');
+    const [domains, setDomains] = useState<
+        Array<{ id: string; hostname: string; verified_at: string | null }>
+    >([]);
     const [pending, setPending] = useState(false);
     const [showForm, setShowForm] = useState(false);
     const [deleteIds, setDeleteIds] = useState<string[] | null>(null);
@@ -79,6 +90,21 @@ export function LinksPage() {
         };
     }, [orgId, list.applied, list.reloadToken]);
 
+    useEffect(() => {
+        if (!orgId) return;
+        let cancelled = false;
+        void apiGet<{ data: Array<{ id: string; hostname: string; verified_at: string | null }> }>(
+            `/api/v1/organizations/${orgId}/domains?per_page=100`,
+        )
+            .then((data) => {
+                if (!cancelled) setDomains((data.data ?? []).filter((d) => d.verified_at !== null));
+            })
+            .catch(() => undefined);
+        return () => {
+            cancelled = true;
+        };
+    }, [orgId]);
+
     const onCreate = async (event: FormEvent) => {
         event.preventDefault();
         if (!orgId) return;
@@ -87,9 +113,11 @@ export function LinksPage() {
             await apiPost(`/api/v1/organizations/${orgId}/links`, {
                 destination_url: url,
                 title: title.trim() === '' ? null : title.trim(),
+                domain_id: domainId === 'platform' ? null : domainId,
             });
             setUrl('');
             setTitle('');
+            setDomainId('platform');
             setShowForm(false);
             list.setPage(1);
             list.refresh();
@@ -169,12 +197,33 @@ export function LinksPage() {
                     placeholder={t('console.links.title_placeholder')}
                 />
             </div>
+            <div className="space-y-1.5">
+                <Label htmlFor="link-domain">{t('console.links.domain_label')}</Label>
+                <Select value={domainId} onValueChange={setDomainId}>
+                    <SelectTrigger id="link-domain">
+                        <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="platform">
+                            {t('console.links.domain_platform')}
+                        </SelectItem>
+                        {domains.map((domain) => (
+                            <SelectItem key={domain.id} value={domain.id}>
+                                {domain.hostname}
+                            </SelectItem>
+                        ))}
+                    </SelectContent>
+                </Select>
+                <p className="text-xs text-ink-soft">{t('console.links.domain_hint')}</p>
+            </div>
             <div className="flex flex-wrap gap-2">
                 <Button type="submit" disabled={pending}>
+                    <Plus className="h-4 w-4" aria-hidden="true" />
                     {pending ? t('console.links.creating') : t('console.links.create')}
                 </Button>
                 {!isEmpty ? (
                     <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
+                        <X className="h-4 w-4" aria-hidden="true" />
                         {t('common.cancel')}
                     </Button>
                 ) : null}
@@ -195,6 +244,7 @@ export function LinksPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('csv')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         <Button
@@ -203,10 +253,12 @@ export function LinksPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('json')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('common.download_json')}
                         </Button>
                         {!isEmpty && !showForm ? (
                             <Button type="button" onClick={() => setShowForm(true)}>
+                                <Plus className="h-4 w-4" aria-hidden="true" />
                                 {t('console.links.new')}
                             </Button>
                         ) : null}
@@ -265,6 +317,7 @@ export function LinksPage() {
                             description={t('console.links.no_results_description')}
                             action={
                                 <Button type="button" variant="outline" onClick={list.clearFilters}>
+                                    <X className="h-4 w-4" aria-hidden="true" />
                                     {t('common.clear_filters')}
                                 </Button>
                             }
@@ -289,7 +342,7 @@ export function LinksPage() {
                                                 target="_blank"
                                                 rel="noreferrer"
                                             >
-                                                /{link.code}
+                                                {short.replace(/^https?:\/\//, '')}
                                             </a>
                                         }
                                         subtitle={link.destination_url}
@@ -314,21 +367,25 @@ export function LinksPage() {
                                         actions={[
                                             {
                                                 key: 'view',
+                                                icon: Eye,
                                                 label: t('common.view'),
                                                 to: `/${orgId}/links/${link.id}`,
                                             },
                                             {
                                                 key: 'copy',
+                                                icon: Copy,
                                                 label: t('console.links.copy'),
                                                 onSelect: () => void onCopy(link),
                                             },
                                             {
                                                 key: 'qr',
+                                                icon: QrCode,
                                                 label: t('console.links.qr'),
                                                 to: `/${orgId}/qr?link=${link.id}`,
                                             },
                                             {
                                                 key: 'delete',
+                                                icon: Trash2,
                                                 label: t('console.links.delete'),
                                                 destructive: true,
                                                 onSelect: () => setDeleteIds([link.id]),
@@ -363,21 +420,25 @@ export function LinksPage() {
                                                         actions={[
                                                             {
                                                                 key: 'view',
+                                                                icon: Eye,
                                                                 label: t('common.view'),
                                                                 to: `/${orgId}/links/${link.id}`,
                                                             },
                                                             {
                                                                 key: 'copy',
+                                                                icon: Copy,
                                                                 label: t('console.links.copy'),
                                                                 onSelect: () => void onCopy(link),
                                                             },
                                                             {
                                                                 key: 'qr',
+                                                                icon: QrCode,
                                                                 label: t('console.links.qr'),
                                                                 to: `/${orgId}/qr?link=${link.id}`,
                                                             },
                                                             {
                                                                 key: 'delete',
+                                                                icon: Trash2,
                                                                 label: t('console.links.delete'),
                                                                 destructive: true,
                                                                 onSelect: () =>
@@ -396,7 +457,7 @@ export function LinksPage() {
                                                             rel="noreferrer"
                                                             onClick={(e) => e.stopPropagation()}
                                                         >
-                                                            /{link.code}
+                                                            {short.replace(/^https?:\/\//, '')}
                                                         </a>
                                                         <span className="rounded-md bg-fog px-1.5 py-0.5 text-xs tabular-nums text-ink-soft">
                                                             {t(

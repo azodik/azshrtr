@@ -1,4 +1,4 @@
-import { Ellipsis } from 'lucide-react';
+import { Ellipsis, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -13,6 +13,7 @@ import { cn } from '@/lib/cn';
 export type CardAction = {
     key: string;
     label: string;
+    icon?: LucideIcon;
     destructive?: boolean;
     onSelect?: () => void;
     to?: string;
@@ -83,10 +84,19 @@ export function SelectableCard({
                             </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                            {actions.map((action) =>
-                                action.to ? (
+                            {actions.map((action) => {
+                                const Icon = action.icon;
+                                const content = (
+                                    <>
+                                        {Icon ? (
+                                            <Icon className="size-4 shrink-0" aria-hidden="true" />
+                                        ) : null}
+                                        {action.label}
+                                    </>
+                                );
+                                return action.to ? (
                                     <DropdownMenuItem key={action.key} asChild>
-                                        <Link to={action.to}>{action.label}</Link>
+                                        <Link to={action.to}>{content}</Link>
                                     </DropdownMenuItem>
                                 ) : (
                                     <DropdownMenuItem
@@ -94,10 +104,10 @@ export function SelectableCard({
                                         className={action.destructive ? 'text-danger' : undefined}
                                         onSelect={() => action.onSelect?.()}
                                     >
-                                        {action.label}
+                                        {content}
                                     </DropdownMenuItem>
-                                ),
-                            )}
+                                );
+                            })}
                         </DropdownMenuContent>
                     </DropdownMenu>
                 ) : null}

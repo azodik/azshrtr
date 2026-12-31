@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { DetailSkeleton } from '@/components/DetailSkeleton';
 import { PageHeader } from '@/components/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -41,7 +42,7 @@ export function ApiLogDetailPage() {
     if (!org || !orgId || !logId) return null;
 
     if (!log) {
-        return <p className="text-sm text-ink-soft">{t('common.detail.loading')}</p>;
+        return <DetailSkeleton />;
     }
 
     return (

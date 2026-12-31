@@ -2,6 +2,7 @@ import { Activity, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '@/auth/AuthContext';
+import { DashboardSkeleton } from '@/components/DashboardSkeleton';
 import { EmptyState } from '@/components/EmptyState';
 import { PageHeader } from '@/components/PageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -286,7 +287,7 @@ export function OverviewPage() {
                     </div>
                 </>
             ) : error ? null : (
-                <p className="text-sm text-ink-soft">{t('console.overview.loading')}</p>
+                <DashboardSkeleton />
             )}
         </section>
     );

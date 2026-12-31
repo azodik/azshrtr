@@ -1,4 +1,4 @@
-import { KeyRound } from 'lucide-react';
+import { Ban, Download, Eye, KeyRound, Plus, X } from 'lucide-react';
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { ConfirmDelete } from '@/components/ConfirmDelete';
@@ -155,10 +155,12 @@ export function ApiKeysPage() {
             </div>
             <div className="flex flex-wrap gap-2">
                 <Button type="submit" disabled={pending}>
+                    <Plus className="h-4 w-4" aria-hidden="true" />
                     {pending ? t('console.api_keys.creating') : t('console.api_keys.create')}
                 </Button>
                 {!isEmpty ? (
                     <Button type="button" variant="outline" onClick={() => setShowForm(false)}>
+                        <X className="h-4 w-4" aria-hidden="true" />
                         {t('common.cancel')}
                     </Button>
                 ) : null}
@@ -179,6 +181,7 @@ export function ApiKeysPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('csv')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {downloading ? t('common.downloading') : t('common.download_csv')}
                         </Button>
                         <Button
@@ -187,10 +190,12 @@ export function ApiKeysPage() {
                             disabled={downloading}
                             onClick={() => void onDownload('json')}
                         >
+                            <Download className="h-4 w-4" aria-hidden="true" />
                             {t('common.download_json')}
                         </Button>
                         {canManage && !isEmpty && !showForm ? (
                             <Button type="button" onClick={() => setShowForm(true)}>
+                                <Plus className="h-4 w-4" aria-hidden="true" />
                                 {t('console.api_keys.new')}
                             </Button>
                         ) : null}
@@ -276,6 +281,7 @@ export function ApiKeysPage() {
                             description={t('console.api_keys.empty_description')}
                             action={
                                 <Button type="button" variant="outline" onClick={list.clearFilters}>
+                                    <X className="h-4 w-4" aria-hidden="true" />
                                     {t('common.clear_filters')}
                                 </Button>
                             }
@@ -317,6 +323,7 @@ export function ApiKeysPage() {
                                     actions={[
                                         {
                                             key: 'view',
+                                            icon: Eye,
                                             label: t('common.view'),
                                             to: `/${orgId}/api-keys/${k.id}`,
                                         },
@@ -324,6 +331,7 @@ export function ApiKeysPage() {
                                             ? [
                                                   {
                                                       key: 'revoke',
+                                                      icon: Ban,
                                                       label: t('console.api_keys.revoke'),
                                                       destructive: true,
                                                       onSelect: () => setRevokeIds([k.id]),
@@ -360,6 +368,7 @@ export function ApiKeysPage() {
                                                     actions={[
                                                         {
                                                             key: 'view',
+                                                            icon: Eye,
                                                             label: t('common.view'),
                                                             to: `/${orgId}/api-keys/${k.id}`,
                                                         },
@@ -367,6 +376,7 @@ export function ApiKeysPage() {
                                                             ? [
                                                                   {
                                                                       key: 'revoke',
+                                                                      icon: Ban,
                                                                       label: t(
                                                                           'console.api_keys.revoke',
                                                                       ),
