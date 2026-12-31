@@ -260,34 +260,3 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Regenerate CHANGELOG.md from tags/commits and open a PR (main is protected).
-      - name: Generate CHANGELOG.md
-        if: steps.version.outputs.create_release == 'true'
-        uses: orhun/git-cliff-action@v4
-        with:
-          config: .github/cliff.toml
-          args: --verbose
-        env:
-          OUTPUT: CHANGELOG.md
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Open PR for CHANGELOG.md
-        if: steps.version.outputs.create_release == 'true'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: main
-          commit-message: "docs: update CHANGELOG for ${{ steps.version.outputs.tag }}"
-          branch: changelog/${{ steps.version.outputs.version }}
-          delete-branch: true
-          title: "docs: update CHANGELOG for ${{ steps.version.outputs.version }}"
-          body: |
-            Auto-generated [`CHANGELOG.md`](../blob/main/CHANGELOG.md) for `${{ steps.version.outputs.tag }}`.
-
-            Source: git history via [git-cliff](https://git-cliff.org) (`.github/cliff.toml`).
-            GitHub Release notes are also generated for this tag.
-          add-paths: |
-            CHANGELOG.md
-          labels: |
-            documentation
-            skip-changelog
