@@ -424,15 +424,31 @@
     </div>
 </section>
 
-<section class="border-b border-mist bg-paper">
+<section id="faq" class="border-b border-mist bg-paper">
     <div class="mkt-shell py-16 sm:py-20 lg:py-28">
-        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-            <div>
+        <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div class="lg:sticky lg:top-28 lg:self-start">
                 <p class="mkt-kicker">Questions, answered</p>
                 <h2 class="mkt-title mt-3">Short links and API tracing, without the mystery.</h2>
-                <p class="mt-5 text-sm leading-relaxed text-ink-soft/70">
-                    More in the <a href="{{ route('docs.show', ['page' => 'faq']) }}" class="mkt-link">docs FAQ</a> and <a href="{{ route('docs.show', ['page' => 'billing']) }}" class="mkt-link">billing guide</a>.
+                <p class="mt-5 max-w-md text-[0.95rem] leading-relaxed text-ink-soft/75">
+                    Everything about self-hosting, usage tracing, guest links, and plans — condensed.
                 </p>
+                <div class="mt-8 rounded-2xl border border-mist bg-paper-elevated p-5 shadow-card">
+                    <div class="flex items-center gap-3">
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal/10 text-teal">
+                            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                        </span>
+                        <p class="font-display text-base font-semibold text-ink">Still deciding?</p>
+                    </div>
+                    <p class="mt-3 text-sm leading-relaxed text-ink-soft/75">
+                        Go deeper in the docs — setup details, billing, and API behavior.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <a href="{{ route('docs.show', ['page' => 'faq']) }}" class="mkt-btn-secondary !px-4 !py-2 text-xs">Docs FAQ</a>
+                        <a href="{{ route('docs.show', ['page' => 'billing']) }}" class="mkt-btn-secondary !px-4 !py-2 text-xs">Billing guide</a>
+                        <a href="{{ route('docs.show', ['page' => 'install']) }}" class="mkt-btn-secondary !px-4 !py-2 text-xs">Install guide</a>
+                    </div>
+                </div>
             </div>
             <div class="space-y-3">
                 @foreach ([
@@ -441,16 +457,15 @@
                     ['q' => 'Do guest links expire?', 'a' => 'Guest links live for a short claim window (default 30 minutes). Claim them into a workspace to keep them forever with analytics and QR downloads.'],
                     ['q' => 'Which customization options are supported?', 'a' => 'Custom domains with automatic SSL, password-protected links, QR downloads, and scoped API keys are included on Pro.'],
                 ] as $item)
-                    <details class="group rounded-2xl border border-mist bg-paper shadow-card transition hover:border-teal/40 hover:shadow-pop open:bg-paper-elevated">
-                        <summary class="cursor-pointer list-none px-5 py-4 font-display text-base font-semibold text-ink marker:content-none sm:px-6 [&::-webkit-details-marker]:hidden">
-                            <span class="flex items-center justify-between gap-6">
-                                <span>{{ $item['q'] }}</span>
-                                <span class="mkt-faq-icon shrink-0 text-ink-soft/40 transition group-open:rotate-45 group-open:text-teal" aria-hidden="true">+</span>
-                            </span>
+                    <details class="mkt-faq-item group" @if ($loop->first) open @endif>
+                        <summary class="mkt-faq-summary">
+                            <span class="mkt-faq-num">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <span class="min-w-0 flex-1 font-display text-base font-semibold text-ink sm:text-[1.05rem]">{{ $item['q'] }}</span>
+                            <span class="mkt-faq-plus" aria-hidden="true">+</span>
                         </summary>
-                        <p class="px-5 pb-5 pr-12 text-[0.95rem] leading-relaxed text-ink-soft/75 sm:px-6">
-                            {{ $item['a'] }}
-                        </p>
+                        <div class="mkt-faq-body">
+                            <p>{{ $item['a'] }}</p>
+                        </div>
                     </details>
                 @endforeach
             </div>
@@ -458,24 +473,58 @@
     </div>
 </section>
 
-<section class="mkt-surface relative overflow-hidden">
-    <div class="pointer-events-none absolute inset-y-0 left-0 w-1 bg-teal" aria-hidden="true"></div>
-    <div class="mkt-shell flex flex-col gap-10 py-16 sm:flex-row sm:items-end sm:justify-between sm:py-24">
-        <div class="max-w-xl">
-            <p class="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-                azshrtr
-            </p>
-            <p class="mt-5 text-lg leading-relaxed text-ink-soft/75">
-                Open-source short links. Cloud when you want operations handled.
-            </p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-            <a href="{{ route('console', ['any' => 'demo']) }}" class="mkt-btn-primary">
-                Try the live demo
-            </a>
-            <a href="{{ route('console', ['any' => 'register']) }}" class="mkt-btn-secondary">
-                Open console
-            </a>
+<section class="bg-paper">
+    <div class="mkt-shell py-16 sm:py-24">
+        <div class="mkt-cta">
+            <div class="mkt-cta-glow" aria-hidden="true"></div>
+            <div class="relative grid gap-10 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+                <div>
+                    <p class="mkt-kicker">Ready when you are</p>
+                    <h2 class="mt-4 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+                        Short links with full API visibility.
+                    </h2>
+                    <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft/75">
+                        Open-source short links. Cloud when you want operations handled.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="{{ route('console', ['any' => 'demo']) }}" class="mkt-btn-primary">
+                            Try the live demo
+                        </a>
+                        <a href="{{ route('console', ['any' => 'register']) }}" class="mkt-btn-secondary">
+                            Open console
+                        </a>
+                    </div>
+                    <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-ink-soft/70">
+                        <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-teal" aria-hidden="true"></span>MIT self-hosting</li>
+                        <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-teal" aria-hidden="true"></span>Request traces on every call</li>
+                        <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-teal" aria-hidden="true"></span>Custom domains &amp; QR</li>
+                    </ul>
+                </div>
+                <div class="mkt-cta-trace" aria-hidden="true">
+                    <div class="flex items-center justify-between gap-3 text-[0.7rem] font-medium tracking-wide text-ink-soft/60 uppercase">
+                        <span>Live request trace</span>
+                        <span class="inline-flex items-center gap-1.5 text-[0.7rem] text-success"><span class="size-1.5 rounded-full bg-success"></span>201</span>
+                    </div>
+                    <p class="mt-4 font-mono text-[0.8rem] text-ink"><span class="text-teal">POST</span> /api/v1/links</p>
+                    <dl class="mt-4 grid grid-cols-2 gap-3 text-[0.72rem]">
+                        <div class="rounded-lg border border-mist/80 bg-paper/70 px-3 py-2">
+                            <dt class="text-ink-soft/60">Latency</dt>
+                            <dd class="mt-0.5 font-mono text-sm text-ink">24 ms</dd>
+                        </div>
+                        <div class="rounded-lg border border-mist/80 bg-paper/70 px-3 py-2">
+                            <dt class="text-ink-soft/60">Billable</dt>
+                            <dd class="mt-0.5 font-mono text-sm text-ink">true</dd>
+                        </div>
+                    </dl>
+                    <p class="mt-4 truncate rounded-lg border border-mist/80 bg-paper/70 px-3 py-2 font-mono text-[0.72rem] text-ink-soft">
+                        X-Request-Id: req_9f2c…
+                    </p>
+                    <p class="mt-4 flex items-center justify-between rounded-lg bg-teal/10 px-3 py-2 font-mono text-[0.78rem] text-teal-deep">
+                        <span>https://azshrtr.com/launch</span>
+                        <span class="text-[0.68rem] font-sans font-semibold">COPY</span>
+                    </p>
+                </div>
+            </div>
         </div>
     </div>
 </section>
