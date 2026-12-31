@@ -13,7 +13,7 @@
     </p>
 
     <h2 class="font-display pt-2 text-xl font-semibold text-ink">Deploy</h2>
-    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm"><code>cd ~/domains/your-domain.com
+    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm text-ink"><code>cd ~/domains/your-domain.com
 ./deploy.sh
 # optional:
 #   PHP_CLI=/opt/alt/php85/usr/bin/php ./deploy.sh
@@ -26,7 +26,7 @@
         so <code class="text-sm">cd</code>, <code class="text-sm">&amp;&amp;</code>, and redirects break.
         Use the shipped helper every minute:
     </p>
-    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm"><code>/bin/bash /home/USER/domains/your-domain.com/scripts/run-scheduler.sh</code></pre>
+    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm text-ink"><code>/bin/bash /home/USER/domains/your-domain.com/scripts/run-scheduler.sh</code></pre>
     <p>
         That script <code class="text-sm">cd</code>s into the app root, picks PHP via
         <code class="text-sm">PHP_CLI</code>, <code class="text-sm">storage/scheduler-php-cli</code>, or
@@ -34,10 +34,10 @@
         <code class="text-sm">storage/logs/scheduler.log</code>.
     </p>
     <p>Optional — pin the PHP binary once (absolute path from the host):</p>
-    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm"><code>echo /opt/alt/php85/usr/bin/php > storage/scheduler-php-cli</code></pre>
+    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm text-ink"><code>echo /opt/alt/php85/usr/bin/php > storage/scheduler-php-cli</code></pre>
 
     <h2 class="font-display pt-6 text-xl font-semibold text-ink">Cron (shell / VPS)</h2>
-    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm"><code>* * * * * cd /path/to/azshrtr && php artisan schedule:run >> /dev/null 2>&1
+    <pre class="overflow-x-auto rounded-md bg-ink/[0.04] p-4 text-sm text-ink"><code>* * * * * cd /path/to/azshrtr && php artisan schedule:run >> /dev/null 2>&1
 # or:
 * * * * * /bin/bash /path/to/azshrtr/scripts/run-scheduler.sh</code></pre>
 
