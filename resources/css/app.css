@@ -2107,3 +2107,13 @@ html.dark .docs-nav-list a.is-active {
     background: rgba(255, 255, 255, 0.08);
     color: #fafafa;
 }
+
+html.dark .mkt-terminal {
+    border-color: #27272a;
+    background-color: #0b0b0d;
+    color: #e4e4e7;
+}
+
+html.dark .mkt-terminal .prompt {
+    color: var(--color-teal);
+}
