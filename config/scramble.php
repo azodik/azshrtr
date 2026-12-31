@@ -1,8 +1,6 @@
 <?php
 
 use Dedoc\Scramble\OpenApiVersion;
-use Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy;
-use Dedoc\Scramble\Support\Generator\SecurityScheme;
 
 return [
     /*
@@ -190,16 +188,7 @@ return [
 
     'extensions' => [],
 
-    'security_strategy' => [
-        MiddlewareAuthSecurityStrategy::class,
-        [
-            'middleware' => ['api.key', 'api.key:*'],
-            'scheme' => SecurityScheme::http('bearer', 'API key')
-                ->as('bearerAuth')
-                ->setDescription('Azshrtr organization API key. Create one in the console under API keys.')
-                ->default(),
-        ],
-    ],
+    'security_strategy' => App\Support\OpenApi\ApiKeySecurityStrategy::class,
 
     /*
      * Automatically document API security (OpenAPI `security` / `securitySchemes`) based on route
