@@ -7,14 +7,14 @@
     <h2 class="font-display text-xl font-semibold text-ink">Can one organization’s API access another organization’s data?</h2>
     <p>
         No. Product API keys are bound to a single organization. Every product API call
-        (<code class="rounded bg-fog px-1.5 py-0.5 text-sm">/api/v1/me</code>,
-        <code class="rounded bg-fog px-1.5 py-0.5 text-sm">/api/v1/links</code>, …)
+        (<code>/api/v1/me</code>,
+        <code>/api/v1/links</code>, …)
         uses the key’s organization — never a path parameter you can swap.
         Asking for another org’s link ID returns 404.
     </p>
     <p class="mt-2">
         Console (session) APIs require active membership in the
-        <code class="rounded bg-fog px-1.5 py-0.5 text-sm">{organizationId}</code> from the URL.
+        <code>{organizationId}</code> from the URL.
         Users who are not members of that workspace also get 404 — not a peek at another team’s data.
     </p>
 
@@ -92,8 +92,8 @@
     </ul>
     <p class="mt-2">
         Raw product API hits older than 24 hours are rolled into hourly aggregates first
-        (<code class="rounded bg-fog px-1.5 py-0.5 text-sm">api-logs:aggregate</code>), then both raw rows and aggregates
-        past plan retention are removed (<code class="rounded bg-fog px-1.5 py-0.5 text-sm">api-logs:prune</code>).
+        (<code>api-logs:aggregate</code>), then both raw rows and aggregates
+        past plan retention are removed (<code>api-logs:prune</code>).
     </p>
 
     <h2 class="font-display pt-4 text-xl font-semibold text-ink">Do I need Redis?</h2>
@@ -104,7 +104,7 @@
     <h2 class="font-display pt-4 text-xl font-semibold text-ink">What happens to anonymous links?</h2>
     <p>
         Homepage shortens create a guest link with a claim token and a TTL (default 30 minutes).
-        Claim it into an account to keep it; otherwise <code class="rounded bg-fog px-1.5 py-0.5 text-sm">links:purge-expired</code>
+        Claim it into an account to keep it; otherwise <code>links:purge-expired</code>
         hard-deletes it after expiry (runs every minute when cron is set up).
     </p>
 
@@ -119,8 +119,8 @@
 
     <h2 class="font-display pt-4 text-xl font-semibold text-ink">Shared hosting cron?</h2>
     <p>
-        <code class="rounded bg-fog px-1.5 py-0.5 text-sm">* * * * * php artisan schedule:run</code>.
-        Keep <code class="rounded bg-fog px-1.5 py-0.5 text-sm">AZSHRTR_CRON_QUEUE=true</code> unless you have a long-running worker.
+        <code>* * * * * php artisan schedule:run</code>.
+        Keep <code>AZSHRTR_CRON_QUEUE=true</code> unless you have a long-running worker.
         See <a href="{{ route('docs.show', ['page' => 'shared-hosting']) }}" class="mkt-link">Shared hosting</a>.
     </p>
 
@@ -132,16 +132,16 @@
     <h2 class="font-display pt-4 text-xl font-semibold text-ink">How large can import / export be?</h2>
     <p>
         Imports accept up to 10,000 rows or 5MB of payload per request
-        (<code class="rounded bg-fog px-1.5 py-0.5 text-sm">AZSHRTR_IMPORT_MAX_ROWS</code> /
-        <code class="rounded bg-fog px-1.5 py-0.5 text-sm">AZSHRTR_IMPORT_MAX_PAYLOAD_BYTES</code>).
+        (<code>AZSHRTR_IMPORT_MAX_ROWS</code> /
+        <code>AZSHRTR_IMPORT_MAX_PAYLOAD_BYTES</code>).
         Exports stream to disk in chunks so large workspaces don’t exhaust PHP memory.
-        Docker sets <code class="rounded bg-fog px-1.5 py-0.5 text-sm">post_max_size=12M</code>;
+        Docker sets <code>post_max_size=12M</code>;
         oversized HTTP bodies return JSON 413 when Laravel sees them.
     </p>
 
     <h2 class="font-display pt-4 text-xl font-semibold text-ink">Where do I configure everything?</h2>
     <p>
         <a href="{{ route('docs.show', ['page' => 'configuration']) }}" class="mkt-link">Configuration</a>
-        and the repo <code class="rounded bg-fog px-1.5 py-0.5 text-sm">.env.example</code>.
+        and the repo <code>.env.example</code>.
     </p>
 @endsection

@@ -50,7 +50,6 @@ Marketing pages, docs, and the console all ship with light and dark themes.
 - **Interactive API reference (Scramble / Scalar):** `/docs/api`
 - **OpenAPI JSON:** `/docs/api.json`
 - **Static spec:** `/openapi.yaml`
-- **API guide:** `/docs/api-guide`
 
 Every `/api/v1` response includes `X-Request-Id`. Request traces are available at:
 

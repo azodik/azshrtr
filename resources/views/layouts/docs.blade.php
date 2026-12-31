@@ -28,7 +28,7 @@
 
                 <nav class="docs-header-nav" aria-label="Documentation sections">
                     <a href="{{ route('docs.show', ['page' => 'install']) }}" @class(['is-active' => in_array($currentPage, ['install', 'configuration'], true)])>Documentation</a>
-                    <a href="{{ route('scramble.docs.ui') }}" @class(['is-active' => $currentPage === 'api-guide'])>API reference</a>
+                    <a href="{{ route('scramble.docs.ui') }}">API reference</a>
                     <a href="{{ route('docs.show', ['page' => 'billing']) }}" @class(['is-active' => $currentPage === 'billing'])>Billing</a>
                 </nav>
             </div>

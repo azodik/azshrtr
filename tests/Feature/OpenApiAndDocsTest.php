@@ -35,11 +35,7 @@ class OpenApiAndDocsTest extends TestCase
     #[Test]
     public function api_docs_and_explorer_pages_render(): void
     {
-        $this->get('/docs/api-guide')
-            ->assertOk()
-            ->assertSee('OpenAPI', false)
-            ->assertSee('/docs/api', false);
-
+        $this->get('/docs/api-guide')->assertNotFound();
         $this->get('/docs/api-explorer')->assertNotFound();
 
         $this->get('/docs/api')
