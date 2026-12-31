@@ -219,7 +219,7 @@ artisan event:cache --no-interaction
 artisan view:cache --no-interaction
 
 if [[ "${SKIP_PUBLIC_HTML_SYNC:-0}" != "1" ]]; then
-    DEPLOY_ROOT="$ROOT" ./scripts/sync-public-to-public-html.sh
+    DEPLOY_ROOT="$ROOT" bash ./scripts/sync-public-to-public-html.sh
 fi
 
 if [[ "${SKIP_SCHEDULER:-0}" != "1" ]]; then
