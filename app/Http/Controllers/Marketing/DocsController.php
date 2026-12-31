@@ -17,7 +17,6 @@ class DocsController extends Controller
     private const PAGES = [
         'install' => 'Install',
         'configuration' => 'Configuration',
-        'api-guide' => 'API guide',
         'custom-domains' => 'Custom domains',
         'billing' => 'Billing',
         'shared-hosting' => 'Shared hosting',
@@ -81,9 +80,7 @@ class DocsController extends Controller
     {
         abort_unless(array_key_exists($page, self::PAGES), 404);
 
-        $view = $page === 'api-guide' ? 'api' : $page;
-
-        return view('marketing.docs.'.$view, [
+        return view('marketing.docs.'.$page, [
             'docsPages' => self::PAGES,
             'currentPage' => $page,
             'pageTitle' => self::PAGES[$page],

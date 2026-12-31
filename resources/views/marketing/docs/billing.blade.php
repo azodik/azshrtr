@@ -6,7 +6,7 @@
 @section('docs')
     <p>
         Billing is <strong class="font-medium text-ink">optional</strong>. Self-host with
-        <code class="rounded bg-fog px-1.5 py-0.5 text-sm">AZSHRTR_BILLING_ENABLED=false</code>
+        <code>AZSHRTR_BILLING_ENABLED=false</code>
         for unlimited local use. Azshrtr Cloud turns billing on and meters Free plan caps.
     </p>
 
@@ -67,9 +67,9 @@
 
     <h2 class="font-display pt-6 text-xl font-semibold text-ink">Setup (Cloud)</h2>
     <ol class="list-decimal space-y-2 pl-5">
-        <li>Set <code class="rounded bg-fog px-1.5 py-0.5 text-sm">AZSHRTR_BILLING_ENABLED=true</code> and <code class="rounded bg-fog px-1.5 py-0.5 text-sm">DODO_PAYMENTS_API_KEY</code>.</li>
-        <li>Run <code class="rounded bg-fog px-1.5 py-0.5 text-sm">php artisan setup:dodo --webhook=https://your-host/api/v1/webhooks/dodo</code>.</li>
-        <li>Confirm <code class="rounded bg-fog px-1.5 py-0.5 text-sm">DODO_PRODUCT_PRO</code> and webhook secret are written to <code class="rounded bg-fog px-1.5 py-0.5 text-sm">.env</code>.</li>
+        <li>Set <code>AZSHRTR_BILLING_ENABLED=true</code> and <code>DODO_PAYMENTS_API_KEY</code>.</li>
+        <li>Run <code>php artisan setup:dodo --webhook=https://your-host/api/v1/webhooks/dodo</code>.</li>
+        <li>Confirm <code>DODO_PRODUCT_PRO</code> and webhook secret are written to <code>.env</code>.</li>
         <li>Owners upgrade from Console → Billing (hosted checkout). Cancel keeps Pro until period end, then Free caps apply — data is not deleted.</li>
     </ol>
 
