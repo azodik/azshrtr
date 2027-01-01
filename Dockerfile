@@ -48,7 +48,7 @@ RUN composer dump-autoload --optimize --no-dev --no-interaction
 # -----------------------------------------------------------------------------
 # Runtime: Alpine nginx + php-fpm + queue + scheduler
 # -----------------------------------------------------------------------------
-FROM php:8.5-fpm-alpine AS runtime
+FROM php:8.6-fpm-alpine AS runtime
 
 ARG AZSHRTR_VERSION=0.0.1
 ARG AZSHRTR_BUILD=1
